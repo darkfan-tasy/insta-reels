@@ -5,9 +5,10 @@ AI-made explainer reels for edtech Instagram pages, found and pitched directly. 
 ## Phase 1 — Set up the page (once)
 1. Create @explainframestudio (fallback @explainframe.studio) as a **Business** account, category "Video creator", contact email on.
    It is a separate account from @reeltohire (Instagram app → add account).
-2. Logo + brand kit (Claude designs, like Ping for Reel to Hire): a simple mark that reads at 110 px — a viewfinder
-   frame (four corner brackets) around a play triangle / spark. Own palette, different from Reel to Hire's navy/cyan.
-   Deliver: profile picture 1080x1080, 3 highlight covers (Samples · How it works · Contact), cover template for reels.
+2. Brand (FINAL, chosen 3 Dec 2026): stacked lowercase wordmark "explain / frame." + STUDIO on cream, coral full stop.
+   Palette cream #F5F1EA · ink #14161C · coral #FF6B4A (accent only) · grey #6B6660; font Space Grotesk.
+   Files: agency/brand/final/ (profile-picture, wordmark-horizontal[-dark], highlight-samples/how-it-works/pricing/contact,
+   profile-preview). Source: agency/brand/src/final.py. Rounds 1-3 concepts kept in agency/brand/ for reference only.
 3. Bio:
    ExplainFrame Studio 🎬
    Explainer reels for edtech brands
