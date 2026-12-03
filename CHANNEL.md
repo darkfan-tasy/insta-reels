@@ -29,3 +29,7 @@ Goal (set by Claude, approved 3 Dec): build an audience first, monetise later (b
 Current phase: RESTART TEST (3-11 Dec)
 - Reel 07 (73 s, posted 3 Dec 20:05) vs Reel 08 (47 s short format, auto-posted 4 Dec 10:00).
 - Decision after Reel 08's +24 h read (Sat 5 Dec 10:05): format, hook style, length -> plan for the next 7 reels.
+
+Competitor tracking (Metricool > Competitors > Instagram)
+- The Metricool API can only READ competitors (IGCO02 handle, IGCO07 followers, IGCO12 reels, IGCO10 engagement/1k); adding is done in
+  the Metricool app by Anupam. None added yet (3 Dec). Weekly report compares us with them once they're in.
