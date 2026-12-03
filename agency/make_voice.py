@@ -12,7 +12,7 @@ Key: $ELEVENLABS_API_KEY (cloud: a placeholder; the proxy adds the real xi-api-k
 Cuts snap to the longest silence near each inter-line gap (same idea as template/split_whole_take.py), then each line
 is trimmed to its speech +-80 ms, faded 15 ms at both edges and gained linearly so the whole take sits at -16 LUFS.
 """
-import array, base64, json, os, pathlib, re, subprocess, sys, urllib.request
+import array, base64, json, os, pathlib, re, shutil, subprocess, sys, urllib.request
 
 HERE = pathlib.Path.cwd()
 sys.path.insert(0, str(HERE))
@@ -111,7 +111,8 @@ def split():
     cuts = [max(0, seg[0][0] - .15)]
     for i in range(len(seg) - 1):
         mid = (seg[i][1] + seg[i + 1][0]) / 2
-        cuts.append(snap(mid, max(cuts[-1] + .5, mid - 1.4), mid + 1.4))
+        near = snap(None, max(cuts[-1] + .5, mid - .6), mid + .6)   # prefer a silence close to the timestamp gap
+        cuts.append(near if near is not None else snap(mid, max(cuts[-1] + .5, mid - 1.4), mid + 1.4))
     cuts.append(total + 1)
     g = gain_for(D / "full.mp3")
     (D / "gain.txt").write_text(f"{g:.2f}")
@@ -121,6 +122,27 @@ def split():
         d = export(D / "full.mp3", cuts[i], cuts[i + 1], g, dst)
         subprocess.run(["cp", str(dst), str(HERE / "voice" / "check" / dst.name)])
         print(i + 1, f"{cuts[i]:.2f}-{cuts[i+1]:.2f} -> {d:.2f}s")
+    level_lines()
+
+
+def level_lines(target=-18.5):  # mono lines; the stereo render reads ~3 dB louder -> ~-15.5 LUFS
+    """the take's loudness includes its long pauses; measure the trimmed lines back to back and pull them to target."""
+    vos = [HERE / "voice" / f"vo{i+1:02d}.wav" for i in range(len(LINES))]
+    lst = D / "_list.txt"; lst.write_text("".join(f"file '{v}'\n" for v in vos))
+    cat = D / "_cat.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), str(cat)], check=True)
+    corr = target - lufs(cat)
+    peak = float(re.findall(r"max_volume: (-?[\d.]+) dB", subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(cat), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
+    corr = min(corr, -1.5 - peak)
+    if abs(corr) > .3:
+        for v in vos:
+            tmp = v.with_suffix(".tmp.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-af", f"volume={corr:.2f}dB", "-c:a", "pcm_s16le", str(tmp)], check=True)
+            tmp.replace(v)
+            if (HERE / "voice" / "check").exists(): shutil.copy(v, HERE / "voice" / "check" / v.name)
+    print(f"lines levelled by {corr:+.2f} dB -> {target} LUFS")
+    lst.unlink(); cat.unlink()
 
 
 def reroll(n, text=None):
