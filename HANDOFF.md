@@ -143,3 +143,6 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - .claude/settings.json SessionStart hook -> .claude/hooks/prefetch-whisper.sh (background, cloud only).
 - Voice audio + mp4 are gitignored: old reels 01-07 can't be re-rendered in the cloud without regenerating their voice.
   From Reel 08: `git add -f` the picked voNN.wav lines.
+- Drive storage (3 Dec): template/drive_put.py (adapted from intraday-system/drive_sync.py) -> My Drive/Reel to Hire/ (app-owned,
+  drive.file). Needs env GDRIVE_OAUTH_JSON on "reels" (Anupam adds it, same value as intraday). Env hosts: + oauth2/www.googleapis.com,
+  - cdn-lfs(-us-1).huggingface.co (unused). Metricool connector needs a reconnect at claude.ai/customize/connectors.
