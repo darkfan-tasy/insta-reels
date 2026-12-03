@@ -143,3 +143,16 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - .claude/settings.json SessionStart hook -> .claude/hooks/prefetch-whisper.sh (background, cloud only).
 - Voice audio + mp4 are gitignored: old reels 01-07 can't be re-rendered in the cloud without regenerating their voice.
   From Reel 08: `git add -f` the picked voNN.wav lines.
+
+## 3 Dec 2026 — channel restart: analysis, short format, Drive storage
+- Analysis (METRICS.md): 62-70 % swipe before 3 s; avg watch 9-14 s on 69-74 s reels; Caching = best saves/shares; no post since 23 Oct
+  (reach lasts ~48 h per post) -> account is cold. Decisions (Anupam): reels 35-45 s / 8 lines from R08; 1 reel a day at a fixed time.
+- Reel 07: mp4 + voice lived only on the Mac -> rebuild in the cloud (regenerate Bunty whole take, re-rolls 1=r2 7=r3 9=r2 texts in
+  voice/elevenlabs/override_r*.json). BLOCKED 3 Dec: ElevenLabs 401 payment_issue (open invoice; Anupam to pay). Cover + caption already in Drive.
+- Reel 08 CDN: 8-line script drafted (warehouse/godown analogy, ~43 s), waiting for Anupam's OK. voice/tags.json written.
+- Metricool connector shows needs_reconnect -> Anupam reconnects in claude.ai connector settings.
+
+### Drive storage (permanent archive)
+- Root: "Reel to Hire" 18EEiLksDJ1D7roY6rTutcJPEacgxDwMo — https://drive.google.com/drive/folders/18EEiLksDJ1D7roY6rTutcJPEacgxDwMo
+- reel07-message-queues 1bwkBQXe4e42qx09VjgNeiscuFIZ_rUIP (cover + caption uploaded) · reel08-cdn 1Vq8_hoHANoczo5f1NVn6T8y1Ng3EmaCy
+- Per reel upload: reelNN.mp4, reelNN-cover.png, reelNN-caption.txt, voice/bunty-full/full.mp3 (+ align.json). New reel -> create its subfolder, add the id here.
