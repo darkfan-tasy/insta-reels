@@ -33,3 +33,12 @@ Current phase: RESTART TEST (3-11 Dec)
 Competitor tracking (Metricool > Competitors > Instagram)
 - The Metricool API can only READ competitors (IGCO02 handle, IGCO07 followers, IGCO12 reels, IGCO10 engagement/1k); adding is done in
   the Metricool app by Anupam. None added yet (3 Dec). Weekly report compares us with them once they're in.
+
+Growth ideas backlog (from 2 vendor blogs read 3 Dec: octupie.com "Short-form IG strategy India 2026", sociomeeai.com
+"IG growth blueprint India 2026" — both sell tools; treat as hypotheses, test one variable at a time)
+- Already doing: hook in first 3 s, on-screen captions (works on mute), Save CTA, Hinglish, 3-5 hashtags, reply in first hour.
+- To test: (1) 25-30 s single-idea reels vs our 45 s; (2) caption line 1 = searchable phrase ("CDN kya hai | system design
+  interview Hindi"); (3) share CTA ("interview prep wale dost ko bhejo") for DM shares; (4) one carousel/week as a saveable
+  recap (frames from the reel, schedulable via Metricool); (5) daily Story re-sharing the reel; (6) competitor outlier
+  study: posts that beat the creator's OWN average -> copy the structure, not the content; (7) a 6 PM slot vs 10 AM.
+- Anupam (manual): 10-15 real comments/day on niche accounts.
