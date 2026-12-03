@@ -1,6 +1,7 @@
 # Reel to Hire cover generator (1080x1920, all text + Ping inside the 3:4 grid crop y 240..1680)
 #   python3 make_cover.py <fontdir> <out.png> <LINE1> [LINE2 or ""] [EP]
 #   two lines: LINE1 white, LINE2 cyan (e.g. "LOAD" "BALANCER");  one line: "" for LINE2 (e.g. "CACHING" "" 02) -> cyan
+import os
 import sys, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 fd, out = sys.argv[1], sys.argv[2]
@@ -71,7 +72,7 @@ for p in tri: d.ellipse([p[0]-10*sc*S,p[1]-10*sc*S,p[0]+10*sc*S,p[1]+10*sc*S],fi
 d.rounded_rectangle([T(570,518),T(670,550)],radius=8*sc*S,fill=WHITE)
 ping_bottom=oy+(720+90)*sc
 # subtitle + green pill
-sf=F("sg700.ttf",50); ctext(ping_bottom+40,"1 minute  •  Hinglish mein",sf,WHITE)
+sf=F("sg700.ttf",50); ctext(ping_bottom+40,os.environ.get("COVER_SUB","Under 1 minute  •  Hinglish mein"),sf,WHITE)
 gf=F("sg700.ttf",42); gt="Interview-ready"
 gw=d.textlength(gt,font=gf)/S+36+80; gx=(W-gw)/2; gy=ping_bottom+130
 d.rounded_rectangle([gx*S,gy*S,(gx+gw)*S,(gy+80)*S],radius=40*S,fill=GREEN)

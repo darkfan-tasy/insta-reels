@@ -1,0 +1,14 @@
+Website slow kyun? CDN explained in Hinglish, 40 seconds mein | System Design Interview 🎯
+
+Ek godown vs har shehar mein chhota godown — isi analogy se poora CDN:
+✅ Edge servers = content user ke paas
+✅ Pehli baar: cache miss → origin se laao, copy rakh lo
+✅ Agli baar: cache hit → page turant, origin pe load kam
+✅ Purani copy? TTL se expire, ya turant purge
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Tumhari site kaunsa CDN use karti hai? 👇 Cloudflare, CloudFront ya Akamai?
+
+#systemdesign #cdn #codinginterview #softwareengineer #techhindi

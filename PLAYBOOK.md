@@ -210,3 +210,8 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
 - R07: v3 often swallows "ऑर्डर" at a line start (Whisper: "और") — Roman "Order" in the re-roll text fixed it. Per-line re-rolls: template/elevenlabs_sample.py + voice/elevenlabs/override_rN.json; replace voNN.wav and move voice/bunty-full/_tight aside (can't rm) before building.
 - R07: ChatGPT critique caught real accuracy gaps (Kafka ≠ RabbitMQ ack semantics, redelivery only after consumer failure, idempotency needs order-ID dedupe). Keep the 2b review step for every reel.
 - Dec 2026: moved to cloud sessions (environment "reels"): plain python3, ElevenLabs key via a network secret (never in files), Whisper prefetched by a SessionStart hook, final mp4 sent to the phone from chat.
+- R08: short format (8 lines, ~45 s) — budget ~2.9 words/s of Bunty incl. gaps (124 words -> 44 s speech, 47 s reel).
+- R08: v3 whole-take timestamps drift late (~0.9 s by line 7) -> split_whole_take.py snaps cuts to real silences. If Whisper drops a line's last words, check the cut before re-rolling.
+- R08: Roman spelling beats Devanagari for short English tech words in v3 ("edge", "purge"); a lone short word in a re-roll can still go wrong ("edge" -> "H"): give it context ("edge server") and keep it off the line's last word.
+- R08: Google Drive connector uploads max ~7.5 MB per file -> keep short reels under that (47 s = 6.3 MB); longer renders need another route.
+

@@ -156,3 +156,15 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - Root: "Reel to Hire" 18EEiLksDJ1D7roY6rTutcJPEacgxDwMo — https://drive.google.com/drive/folders/18EEiLksDJ1D7roY6rTutcJPEacgxDwMo
 - reel07-message-queues 1bwkBQXe4e42qx09VjgNeiscuFIZ_rUIP (cover + caption uploaded) · reel08-cdn 1Vq8_hoHANoczo5f1NVn6T8y1Ng3EmaCy
 - Per reel upload: reelNN.mp4, reelNN-cover.png, reelNN-caption.txt, voice/bunty-full/full.mp3 (+ align.json). New reel -> create its subfolder, add the id here.
+
+## 3 Dec 2026 ~20:00 IST — Reel 07 rebuilt + Reel 08 (CDN) rendered, both sent to Anupam
+- ElevenLabs invoice paid by Anupam; Metricool reconnected (connector tools only load in a NEW session).
+- Reel 07: new whole take (lines 1, 7 clean this time), re-roll 9=c2 (Roman "idempotent"). out/reel07.mp4 73.7 s, verify OK, -16.3 LUFS.
+  Drive: mp4 NOT uploaded (9.7 MB > connector limit ~7.5 MB per file); cover, caption, voice full.mp3 are there. Ask Anupam: save the mp4 to Drive from the phone, or re-encode under 7.5 MB.
+- Reel 08 CDN (first short-format reel): 8 lines, out/reel08.mp4 47.2 s, verify OK (-16.3 LUFS, 0 clipped); review_voice flags L4 FAST/PITCH (261 wpm) — accepted.
+  Voice: whole take 2 (Roman "edge"/"purge" — Devanagari "एज" came back as "S", "पर्ज" as "purse"), re-rolls 3=r1 ("godaam" was clipped to an
+  embarrassing word), 6=r7 ("edge server pe … purge karo": "edge" alone in a short take read as "H"). Caption 6 now says "edge server pe … karo".
+  One map scene (origin USA | sea | India edge godowns) for lines 2-6 + recap. Cover sub-line via COVER_SUB env ("40 seconds • Hinglish mein").
+  All four files in Drive reel08-cdn (the 6.3 MB mp4 fits).
+- split_whole_take.py now snaps each cut to the nearest real silence: v3 timestamps drifted ~0.9 s late by line 7 and cut line endings.
+- Posting plan: Reel 07 first (its CTA says "Next: CDN"), Reel 08 the next day; then one reel a day at a fixed time.
