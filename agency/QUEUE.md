@@ -1,0 +1,43 @@
+# ExplainFrame Studio — build queue (for cloud sessions on the "reels" environment)
+
+Rules for every agency reel: client-style, the PROSPECT's own brand look (colours/logo style taken from their Instagram), never
+Ping / @reeltohire / Reel to Hire branding. Copy the standalone structure of `sample01-codenest-api/` (script.py + build.py,
+own CSS/SVG, estimated timing until voice exists). Voice = ElevenLabs eleven_v3 (pick the voice that fits the brand), Whisper-check,
+render, LOOK at frames from every scene, send the mp4 to Anupam, `git add -f` the voice wavs, commit + push, note in HANDOFF.md.
+Personalised reels (P1, P2) are sent privately to that brand only — never posted on the agency page.
+
+## Order
+1. Finish sample01 (CodeNest, "What is an API?") — in progress.
+2. P1 IELTS Ninja — personalised.
+3. P2 PurpleTutor — personalised.
+4. Portfolio samples S2-S6 (made-up brands, for the @explainframestudio page).
+
+## P1 — IELTS Ninja (@ielts.ninja, 25k, Mumbai) — "Word of the Day", animated (~20 s, English, Indian-English voice)
+Their feed has static "Word of the Day" cards (orange/white/navy, word + definition). Turn one into a reel. Look: their orange
+header band + navy, big word, IELTS Ninja wordmark as plain text (no copied logo art).
+Lines (6):
+1. "Want a Band 7 in IELTS Speaking? Stop saying 'sad'."  (big crossed-out SAD)
+2. "Say 'melancholy' instead."  (word pops, phonetic MEL-uhn-kol-ee)
+3. "It means a deep, quiet sadness that stays for a while."  (meaning card, rain-cloud doodle)
+4. "In the exam: 'Rainy evenings make me a little melancholy.'"  (speaking-test chat bubbles)
+5. "Examiners reward words like this under Lexical Resource."  (score bar fills toward 7+)
+6. "Follow IELTS Ninja for a new word every day."  (CTA, handle @ielts.ninja)
+
+## P2 — PurpleTutor (@purpletutor, 12.1k, Mumbai, kids coding + maths 6-15) — "What is a variable?" (~30 s)
+Look: their purple/white palette, rounded friendly shapes, a kid character. Simple English with light Hinglish OK; parents are the buyers.
+Lines (7):
+1. "Your kid's first coding word: variable. What is it?"
+2. "Think of a lunch box with a name sticker: 'snack'."
+3. "Today it holds a sandwich. Tomorrow, an apple. Same box, new value."  (food swaps inside the box)
+4. "In code: snack = 'apple'. The name stays, the value can change."  (Python-style line types out)
+5. "That's why it's called a VARIABLE — it can vary!"
+6. "Games use variables for score, lives and level."  (mini game HUD: SCORE 120, LIVES ♥♥♥)
+7. "Live coding classes for ages 6-15 — follow PurpleTutor."  (CTA, @purpletutor)
+
+## Portfolio samples S2-S6 (made-up brands; ~30-45 s each; one per sub-segment, vary the visual style)
+- S2 Exam coaching (JEE/NEET) — "Newton's 3rd law in 40 seconds" (rocket / boat push analogy), brand "Rankora Classes", doodle style.
+- S3 Test prep — "3 IELTS Speaking mistakes that cost you a band", brand "BandUp IELTS", bold kinetic-typography style.
+- S4 Upskilling — "AI vs ML vs Deep Learning" (nested circles + chai analogy), brand "SkillSetu", clean flat style.
+- S5 Language — "'I am having a car' — 3 common English mistakes", brand "BolEnglish", Hinglish, chat-bubble style.
+- S6 Kids learning — "How does a robot 'see'? (sensors)", brand "Botbuddy Labs", colourful character style.
+Write each script in that sample's script.py first and send all five scripts to Anupam for one OK before generating voice.
