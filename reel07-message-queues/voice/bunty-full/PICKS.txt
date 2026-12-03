@@ -1,1 +1,1 @@
-whole take + re-rolls: 1=r2 7=r3 9=r2 (Whisper)
+cloud rebuild 3 Dec: whole take + re-roll 9=c2 (Roman idempotent; Whisper OK). 1, 7 clean in the new whole take.
