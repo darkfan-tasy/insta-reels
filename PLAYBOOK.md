@@ -21,9 +21,13 @@ ElevenLabs: `ELEVENLABS_API_KEY=injected-by-proxy` is a placeholder — the envi
 | 6 | Verify (gate) | reel folder: `python3 ../template/verify_render.py out/reel08.mp4 && python3 ../template/review_voice.py render out/reel08.mp4`; look at `out/reel08-check.jpg` + a few mid-reel frames |
 | 7 | Cover + caption | `python3 template/cover/make_cover.py template/cover reel08-cdn/out/reel08-cover.png CDN "" 08`; caption → `out/reel08-caption.txt` |
 | 8 | **Send to Anupam** | Send `out/reel08.mp4` (+ cover png + caption txt) to him as files in the chat — he saves them on the phone and posts. To judge the voice alone: `ffmpeg -i out/reel08.mp4 -vn -b:a 128k out/reel08-voice.mp3` and send that |
-| 8b | **Archive to Drive** | Upload mp4 + cover + caption + `voice/bunty-full/full.mp3` to the reel's subfolder in Drive "Reel to Hire" (ids in HANDOFF.md "Drive storage") with the Google Drive connector |
-| 9 | Save + close out | `git add -f reel08-cdn/voice/bunty-full/vo??.wav` (picked lines, so a later session can rebuild/re-render; other audio + mp4 stay ignored), commit script/build/index/json, update HANDOFF.md, push |
+| 9 | **Save to Drive** (permanent storage) | `python3 template/drive_put.py put reel08-cdn/out/reel08.mp4 reel08-cdn/out/reel08-cover.png reel08-cdn/out/reel08-caption.txt --dest reel08-cdn` and `python3 template/drive_put.py put reel08-cdn/voice/bunty-full --dest reel08-cdn/voice` → My Drive/Reel to Hire/reel08-cdn/ (any size, resumable, md5-skips repeats). Restore later: `drive_put.py pull` / `ls` |
+| 10 | Commit + close out | `git add -f reel08-cdn/voice/bunty-full/vo??.wav` (picked lines, so a later session can rebuild without Drive), commit script/build/index/json, update HANDOFF.md, push |
+| 11 | Measure | Metricool connector (claude.ai connector "Metricool Social Media Management") at +24 h / +7 d → METRICS.md (step 10 below) |
 
+Drive login: env var `GDRIVE_OAUTH_JSON` on the "reels" environment (same value as intraday-system; scope drive.file, so the
+script only sees the "Reel to Hire" folder it created). `python3 template/drive_put.py check` → "Drive OK". If it says the
+refresh token expired: run intraday-system's `python3 drive_auth.py --device` and paste the new JSON into the env var.
 Credits check: `python3 template/elevenlabs_usage.py` from a reel folder. Quick key check: `curl -s -o /dev/null -w '%{http_code}\n' https://api.elevenlabs.io/v1/user/subscription` → 200.
 Old reels (01-07) have no voice audio in git; re-rendering one in the cloud means regenerating its voice first.
 Legacy Mac route (Parler/OmniVoice venvs, `.command` launchers, `Keep Mac awake.command`, computer-use double-clicks) is kept below for reference only.

@@ -143,6 +143,9 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - .claude/settings.json SessionStart hook -> .claude/hooks/prefetch-whisper.sh (background, cloud only).
 - Voice audio + mp4 are gitignored: old reels 01-07 can't be re-rendered in the cloud without regenerating their voice.
   From Reel 08: `git add -f` the picked voNN.wav lines.
+- Drive storage (3 Dec): template/drive_put.py (adapted from intraday-system/drive_sync.py) -> My Drive/Reel to Hire/ (app-owned,
+  drive.file). Needs env GDRIVE_OAUTH_JSON on "reels" (Anupam adds it, same value as intraday). Env hosts: + oauth2/www.googleapis.com,
+  - cdn-lfs(-us-1).huggingface.co (unused). Metricool connector needs a reconnect at claude.ai/customize/connectors.
 
 ## 3 Dec 2026 — channel restart: analysis, short format, Drive storage
 - Analysis (METRICS.md): 62-70 % swipe before 3 s; avg watch 9-14 s on 69-74 s reels; Caching = best saves/shares; no post since 23 Oct
@@ -152,10 +155,11 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - Reel 08 CDN: 8-line script drafted (warehouse/godown analogy, ~43 s), waiting for Anupam's OK. voice/tags.json written.
 - Metricool connector shows needs_reconnect -> Anupam reconnects in claude.ai connector settings.
 
-### Drive storage (permanent archive)
-- Root: "Reel to Hire" 18EEiLksDJ1D7roY6rTutcJPEacgxDwMo — https://drive.google.com/drive/folders/18EEiLksDJ1D7roY6rTutcJPEacgxDwMo
+### Drive storage — SUPERSEDED by template/drive_put.py (main fb06ae9); connector uploads below were a stopgap
+- The connector made these subfolders inside "Reel to Hire"; drive_put (drive.file scope) can't see them and makes its own. Root: "Reel to Hire" 18EEiLksDJ1D7roY6rTutcJPEacgxDwMo — https://drive.google.com/drive/folders/18EEiLksDJ1D7roY6rTutcJPEacgxDwMo
 - reel07-message-queues 1bwkBQXe4e42qx09VjgNeiscuFIZ_rUIP (cover + caption uploaded) · reel08-cdn 1Vq8_hoHANoczo5f1NVn6T8y1Ng3EmaCy
-- Per reel upload: reelNN.mp4, reelNN-cover.png, reelNN-caption.txt, voice/bunty-full/full.mp3 (+ align.json). New reel -> create its subfolder, add the id here.
+- TODO next session (GDRIVE_OAUTH_JSON only reaches new sessions): re-upload reel07 + reel08 with drive_put (re-render reel07/08 first:
+  mp4s are not in git — `python3 build.py && npx --yes hyperframes@0.8.162 render …` from the committed voice lines).
 
 ## 3 Dec 2026 ~20:00 IST — Reel 07 rebuilt + Reel 08 (CDN) rendered, both sent to Anupam
 - ElevenLabs invoice paid by Anupam; Metricool reconnected (connector tools only load in a NEW session).

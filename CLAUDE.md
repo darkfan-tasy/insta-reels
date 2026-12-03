@@ -14,9 +14,8 @@ Cloud sessions (the default now — Anupam works from the phone):
   `/tmp/whisper-prefetch.done` exists when it's ready (log: /tmp/whisper-prefetch.log).
 - Voice audio (`*.wav`, `*.mp3`) and renders (`*.mp4`) are gitignored. Send the final mp4 (+ cover + caption) to Anupam as files;
   force-add the picked `voice/<voice>/voNN.wav` lines so later sessions can rebuild/re-render (see PLAYBOOK "Cloud workflow").
-- Permanent storage = Anupam's Google Drive (Google Drive connector), folder "Reel to Hire" (id 18EEiLksDJ1D7roY6rTutcJPEacgxDwMo),
-  one subfolder per reel (reelNN-slug). Upload every final mp4, cover png, caption txt and the voice take (full.mp3) there
-  with mcp__Google_Drive__create_file (base64Content = file reference `sha256:<hash>:<abs path>`, disableConversionToGoogleType=true).
-  Folder ids are in HANDOFF.md "Drive storage". Drive is the archive; git keeps sources + picked voNN.wav lines.
-- Metricool (connector, brand 7447061) for metrics + best time; if its tools are missing, ask Anupam to reconnect it in claude.ai connector settings.
+- Permanent storage = Google Drive, My Drive/Reel to Hire/<reel folder>/ via `python3 template/drive_put.py put … --dest reelNN-slug`
+  (env GDRIVE_OAUTH_JSON; any file size). Upload the final mp4, cover, caption and picked voice lines for every reel.
+  The claude.ai Google Drive connector can't see that folder (different app) and caps uploads at ~7.5 MB: don't use it for reels.
+- Metrics: Metricool connector (claude.ai connector, brand 7447061); if its tools are missing, ask Anupam to reconnect it.
 - This repo works directly on `main` (no feature branches); cloud containers are wiped, so commit + push anything worth keeping.
