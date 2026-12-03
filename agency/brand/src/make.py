@@ -23,6 +23,11 @@ def mark(variant="A", bg=True):
         inner = brackets() + PLAY + SPARK(735, 265, 62)
     elif variant == "B": # viewfinder + EF monogram
         inner = brackets() + f'<text x="500" y="575" text-anchor="middle" font-family="UB" font-weight="900" font-size="230" fill="{C["cream"]}">E<tspan fill="{C["coral"]}">F</tspan></text>' + SPARK(735, 265, 55)
+    elif variant == "D":  # "frame buddy": the viewfinder becomes a friendly face (mascot energy, like owl/character marks)
+        inner = (brackets() + f'<circle cx="420" cy="460" r="38" fill="{C["cream"]}"/><circle cx="580" cy="460" r="38" fill="{C["cream"]}"/>'
+                 f'<path d="M405 560 Q500 650 595 560" fill="none" stroke="{C["coral"]}" stroke-width="46" stroke-linecap="round"/>' + SPARK(735, 265, 55))
+    elif variant == "A2": # A, simplified: no spark, single accent
+        inner = brackets() + PLAY
     else:                # viewfinder + speech bubble with play (explainer = talk + video)
         inner = (brackets() + f'<path d="M340 360 h320 a40 40 0 0 1 40 40 v170 a40 40 0 0 1 -40 40 h-200 l-70 60 v-60 h-50 a40 40 0 0 1 -40 -40 v-170 a40 40 0 0 1 40 -40 Z" fill="{C["cream"]}"/>'
                  f'<path d="M455 420 L580 485 L455 550 Z" fill="{C["coral"]}" stroke="{C["coral"]}" stroke-width="24" stroke-linejoin="round"/>' + SPARK(735, 265, 55))
@@ -38,7 +43,7 @@ def shoot(name, html, w, h):
     print("wrote", out.name)
 
 # profile pictures (one per variant) — IG crops to a circle, the mark sits inside it
-for v in "ABC":
+for v in ["A", "A2", "B", "C", "D"]:
     shoot(f"profile-{v}", f'<div style="width:1080px;height:1080px">{mark(v)}</div>', 1080, 1080)
 
 # options sheet
@@ -57,3 +62,13 @@ ICONS = {
 }
 for k, ic in ICONS.items():
     shoot(f"highlight-{k}", f'<div style="width:1080px;height:1080px"><svg viewBox="0 0 1000 1000" width="100%" height="100%"><circle cx="500" cy="500" r="500" fill="{C["ink"]}"/>{ic}</svg></div>', 1080, 1080)
+
+# lowercase lockups (pattern seen on explainer studios: simple single-colour mark + lowercase wordmark)
+for v in ["A", "D"]:
+    shoot(f"lockup-{v}", f'<div style="width:1400px;height:420px;background:{C["cream"]};display:flex;align-items:center;gap:40px;padding-left:70px;box-sizing:border-box">'
+          f'<div style="width:260px;height:260px">{mark(v)}</div><div><div style="font:900 104px UB;color:{C["ink"]};letter-spacing:-3px">explain<span style="color:{C["coral"]}">frame</span></div>'
+          f'<div style="font:700 40px SG;color:{C["ink2"]};letter-spacing:14px;margin-top:6px">STUDIO</div></div></div>', 1400, 420)
+cells = "".join(f'<div style="text-align:center"><div style="width:240px;height:240px;margin:0 auto">{mark(v)}</div>'
+                f'<div style="font:700 28px SG;color:{C["cream"]};margin-top:14px">{v}</div>'
+                f'<div style="width:56px;height:56px;margin:12px auto 0">{mark(v)}</div></div>' for v in ["A", "A2", "D"])
+shoot("logo-options-2", f'<div style="width:1200px;height:520px;background:{C["ink2"]};display:flex;justify-content:space-around;align-items:center">{cells}</div>', 1200, 520)
