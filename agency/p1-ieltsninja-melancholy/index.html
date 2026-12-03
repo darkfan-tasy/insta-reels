@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>IELTS Ninja — Word of the Day: melancholy (ExplainFrame Studio, private sample)</title>
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; inset:0; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.cap p { text-wrap:balance; }
+
+@font-face { font-family: IN; src: local('Inter Black'), local('Inter'); font-weight: 900; }
+@font-face { font-family: IN; src: local('Inter ExtraBold'); font-weight: 800; }
+@font-face { font-family: IN; src: local('Inter SemiBold'); font-weight: 600; }
+@font-face { font-family: IND; src: local('Inter Display Black'); font-weight: 900; }
+body { background:#FFF8F0; font-family: IN, 'Noto Color Emoji', sans-serif; color:#14213D; }
+#root { background: radial-gradient(circle at 80% 70%, #FFEBD3 0, transparent 50%), #FFF8F0; }
+.band { position:absolute; left:0; top:0; width:100%; height:330px; background:#F7931E; border-bottom:10px solid #14213D; }
+.band .wm { position:absolute; left:64px; top:150px; font-weight:800; font-size:44px; color:#14213D; }
+.band .wm b { font-weight:900; color:#fff; }
+.band .wotd { position:absolute; left:64px; top:216px; font-family:IND; font-weight:900; font-size:70px; color:#fff; letter-spacing:1px; }
+.band .day { position:absolute; right:64px; top:158px; font-weight:800; font-size:28px; color:#F7931E; background:#14213D; padding:8px 20px; border-radius:30px; }
+.cap p { position:absolute; bottom:560px; left:64px; right:64px; margin:0 auto; width:fit-content; max-width:900px; text-align:center;
+         background:#14213D; color:#fff; font-weight:800; font-size:52px; line-height:1.2; padding:18px 30px; border-radius:22px; }
+.hl { color:#F7931E; } .ok { color:#F7931E; }
+#hook .chip { position:absolute; left:64px; top:400px; font-weight:800; font-size:46px; background:#fff; border:5px solid #14213D; padding:14px 30px; border-radius:50px; }
+#hook .chip b { color:#F7931E; }
+#hook .stop { position:absolute; left:0; right:0; top:600px; text-align:center; font-weight:900; font-size:76px; }
+#hook .sad { position:absolute; left:140px; right:140px; top:710px; text-align:center; }
+#hook .sad span { font-family:IND; font-weight:900; font-size:290px; line-height:1; }
+#hook .strike { position:absolute; left:20px; right:20px; top:150px; height:30px; background:#E63946; border-radius:15px; transform-origin:0 50%; transform:rotate(-6deg); }
+#hook .stamp { position:absolute; right:120px; top:650px; width:150px; height:150px; border-radius:50%; background:#E63946; color:#fff;
+               font-size:100px; font-weight:900; text-align:center; line-height:150px; border:6px solid #14213D; }
+#word .was { position:absolute; left:64px; top:420px; font-weight:800; font-size:52px; color:#9AA3B5; text-decoration:line-through; text-decoration-color:#E63946; text-decoration-thickness:6px; }
+#word .was b { text-decoration:none; color:#F7931E; display:inline-block; }
+#word .big { position:absolute; left:0; right:0; top:560px; text-align:center; font-family:IND; font-weight:900; font-size:168px; color:#F7931E;
+             -webkit-text-stroke:6px #14213D; paint-order:stroke fill; letter-spacing:-2px; }
+#word .big .l { display:inline-block; }
+#word .ph { position:absolute; left:0; right:0; top:790px; text-align:center; font-weight:800; font-size:54px; }
+#word .ph i { font-style:normal; color:#9AA3B5; margin:0 8px; }
+#word .pos { position:absolute; left:0; right:0; top:885px; text-align:center; font-weight:600; font-size:38px; color:#6B7790; font-style:italic; }
+#word .card { position:absolute; left:90px; right:90px; top:700px; height:470px; background:#fff; border:6px solid #14213D; border-radius:36px;
+              box-shadow: 0 14px 0 #14213D; text-align:center; }
+#word .cloud { margin-top:26px; }
+#word .mean { font-weight:800; font-size:56px; line-height:1.3; margin-top:6px; }
+#word .mean b { font-weight:900; background: linear-gradient(#F7931E66, #F7931E66) no-repeat 0 85% / 0% 40%; }
+#exam .tag { position:absolute; left:64px; top:400px; font-weight:800; font-size:40px; background:#14213D; color:#fff; padding:12px 28px; border-radius:40px; }
+#exam .row { position:absolute; left:64px; right:64px; display:flex; align-items:flex-end; gap:20px; }
+#exam .ex { top:520px; }
+#exam .me { top:720px; justify-content:flex-end; }
+#exam .av { flex:none; width:100px; height:100px; border-radius:50%; background:#14213D; color:#fff; font-weight:900; font-size:36px; text-align:center; line-height:100px; }
+#exam .me .av { background:#F7931E; color:#14213D; font-size:30px; }
+#exam .bub { font-weight:800; font-size:48px; line-height:1.25; padding:26px 34px; border-radius:36px; }
+#exam .ex .bub { background:#E6EAF2; border-bottom-left-radius:8px; max-width:760px; }
+#exam .me .bub { background:#F7931E; color:#fff; border-bottom-right-radius:8px; max-width:760px; border:5px solid #14213D; }
+#exam .typing { padding:30px 40px; margin-right:120px; }
+#exam .typing i { display:inline-block; width:18px; height:18px; border-radius:50%; background:#fff; margin:0 6px; }
+#exam .key { display:inline-block; color:#14213D; background:#fff; padding:0 12px; border-radius:12px; }
+#exam .tick { position:absolute; left:64px; top:1030px; font-weight:900; font-size:46px; color:#fff; background:#22A861; padding:14px 30px; border-radius:40px; border:5px solid #14213D; }
+#score .sh { position:absolute; left:64px; top:400px; font-weight:900; font-size:58px; }
+#score .crit { position:absolute; left:64px; right:64px; top:510px; background:#fff; border:6px solid #14213D; border-radius:36px; padding:30px 40px 20px; box-shadow:0 14px 0 #14213D; }
+#score .cr { margin-bottom:26px; padding:8px 14px; border-radius:20px; }
+#score .cn { font-weight:800; font-size:40px; margin-bottom:10px; }
+#score .track { height:34px; border-radius:17px; background:#E6EAF2; overflow:hidden; }
+#score .fill { height:100%; background:#9AA3B5; border-radius:17px; }
+#score .lr { background:#FFF1E0; outline:5px solid #F7931E; }
+#score .lr .cn { color:#F7931E; font-weight:900; }
+#score .lr .fill { background:#F7931E; }
+#score .scale { display:flex; justify-content:space-between; padding:0 14px; font-weight:800; font-size:30px; color:#9AA3B5; }
+#score .b7 { position:absolute; right:80px; top:1100px; font-weight:900; font-size:56px; background:#22A861; color:#fff; padding:14px 34px; border-radius:50px; border:6px solid #14213D; }
+#cta .flood { position:absolute; inset:0; background:#F7931E; }
+#cta > div:not(.flood) { position:absolute; left:0; right:0; text-align:center; }
+#cta .c1 { top:440px; font-family:IND; font-weight:900; font-size:150px; color:#14213D; }
+#cta .c1 b { color:#fff; -webkit-text-stroke:6px #14213D; paint-order:stroke fill; }
+#cta .c2 { top:640px; font-weight:800; font-size:54px; color:#fff; }
+#cta .chips { top:760px; }
+#cta .chips span { display:inline-block; font-weight:800; font-size:38px; background:#fff; color:#14213D; padding:10px 24px; border-radius:30px; margin:0 8px; border:4px solid #14213D; }
+#cta .c3 { top:900px; left:330px !important; right:330px !important; font-family:IND; font-weight:900; font-size:64px; color:#fff; background:#14213D; padding:20px 0; border-radius:60px; }
+#cta .c4 { top:1060px; font-weight:900; font-size:52px; color:#14213D; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.91" data-width="1080" data-height="1920">
+
+<div id="band" class="clip " data-start="0.000" data-duration="17.850" data-track-index="1"><div class="band"><div class="wm">IELTS <b>Ninja</b></div><div class="wotd">WORD OF THE DAY</div><div class="day">Speaking · Band 7+</div></div></div>
+<div id="hook" class="clip scene" data-start="0.0" data-duration="4.070" data-track-index="2"><div class="chip">🎯 Want <b>Band 7</b> in Speaking?</div><div class="stop">Stop saying</div><div class="sad"><span>“sad”</span><div class="strike"></div></div><div class="stamp">✗</div></div>
+<div id="word" class="clip scene" data-start="4.07" data-duration="6.120" data-track-index="2"><div class="was">sad <b>→</b></div><div class="big"><span class="l">m</span><span class="l">e</span><span class="l">l</span><span class="l">a</span><span class="l">n</span><span class="l">c</span><span class="l">h</span><span class="l">o</span><span class="l">l</span><span class="l">y</span></div><div class="ph">/ <span class="s">MEL</span><i>·</i><span class="s">uhn</span><i>·</i><span class="s">kol</span><i>·</i><span class="s">ee</span> /</div><div class="pos">adjective · noun</div><div class="card"><svg class="cloud" viewBox="0 0 260 200" width="260" height="200"><path d="M60 120 Q20 120 22 88 Q26 58 60 60 Q70 22 112 24 Q150 18 166 54 Q206 44 222 80 Q246 120 200 124 Z" fill="#DDE3EE" stroke="#14213D" stroke-width="7" stroke-linejoin="round"/><path class="drop d0" d="M70 140 q-6 14 0 20 q6 -6 0 -20 z" fill="#F7931E" stroke="#14213D" stroke-width="3"/><path class="drop d1" d="M110 140 q-6 14 0 20 q6 -6 0 -20 z" fill="#F7931E" stroke="#14213D" stroke-width="3"/><path class="drop d2" d="M150 140 q-6 14 0 20 q6 -6 0 -20 z" fill="#F7931E" stroke="#14213D" stroke-width="3"/><path class="drop d3" d="M190 140 q-6 14 0 20 q6 -6 0 -20 z" fill="#F7931E" stroke="#14213D" stroke-width="3"/></svg><div class="mean">a <b>deep, quiet</b> sadness<br/>that <b>stays</b> for a while</div></div></div>
+<div id="exam" class="clip scene" data-start="10.19" data-duration="4.160" data-track-index="2"><div class="tag">🎙️ IELTS Speaking · Part 1</div><div class="row ex"><div class="av">E</div><div class="bub">How do you feel about rainy days?</div></div><div class="row me"><div class="bub typing"><i></i><i></i><i></i></div></div><div class="row me ans"><div class="bub"><span class="w">Rainy</span> <span class="w">evenings</span> <span class="w">make</span> <span class="w">me</span> <span class="w">a</span> <span class="w">little</span> <span class="w key">melancholy.</span></div><div class="av">You</div></div><div class="tick">✓ Band 7 vocabulary</div></div>
+<div id="score" class="clip scene" data-start="14.35" data-duration="3.500" data-track-index="2"><div class="sh">Speaking band criteria</div><div class="crit"><div class="cr"><div class="cn">Fluency & Coherence</div><div class="track"><div class="fill" style="width:62%"></div></div></div><div class="cr lr"><div class="cn">Lexical Resource</div><div class="track"><div class="fill" style="width:0%"></div></div></div><div class="cr"><div class="cn">Grammar</div><div class="track"><div class="fill" style="width:60%"></div></div></div><div class="cr"><div class="cn">Pronunciation</div><div class="track"><div class="fill" style="width:64%"></div></div></div><div class="scale"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div><div class="b7">Band <b>7+</b></div></div>
+<div id="cta" class="clip scene" data-start="17.85" data-duration="4.060" data-track-index="2"><div class="flood"></div><div class="c1">IELTS <b>Ninja</b></div><div class="c2">a new word, every day</div><div class="chips"><span>melancholy</span><span>meticulous</span><span>ubiquitous</span></div><div class="c3">FOLLOW</div><div class="c4">@ielts.ninja</div></div>
+<div id="cap1-1" class="clip cap" data-start="0.000" data-duration="2.454" data-track-index="5"><p>Want a Band 7 in IELTS Speaking?</p></div>
+<div id="cap1-2" class="clip cap" data-start="2.454" data-duration="1.616" data-track-index="5"><p>Stop saying 'sad'.</p></div>
+<div id="cap2-1" class="clip cap" data-start="4.070" data-duration="2.000" data-track-index="5"><p>Say <span class="hl">'melancholy'</span> instead.</p></div>
+<div id="cap3-1" class="clip cap" data-start="6.070" data-duration="4.120" data-track-index="5"><p>It means a deep, quiet sadness that stays for a while.</p></div>
+<div id="cap4-1" class="clip cap" data-start="10.190" data-duration="4.160" data-track-index="5"><p>In the exam: 'Rainy evenings make me a little <span class="hl">melancholy</span>.'</p></div>
+<div id="cap5-1" class="clip cap" data-start="14.350" data-duration="3.500" data-track-index="5"><p>Examiners reward words like this under <span class="hl">Lexical Resource</span>.</p></div>
+<div id="cap6-1" class="clip cap" data-start="17.850" data-duration="4.060" data-track-index="5"><p>Follow <span class="ok">IELTS Ninja</span> for a new word every day.</p></div>
+<audio id="vo1" class="clip" src="voice/vo01.wav" data-start="0.15" data-duration="3.600" data-track-index="6" data-volume="1"></audio>
+<audio id="vo2" class="clip" src="voice/vo02.wav" data-start="4.07" data-duration="1.680" data-track-index="6" data-volume="1"></audio>
+<audio id="vo3" class="clip" src="voice/vo03.wav" data-start="6.07" data-duration="3.800" data-track-index="6" data-volume="1"></audio>
+<audio id="vo4" class="clip" src="voice/vo04.wav" data-start="10.19" data-duration="3.840" data-track-index="6" data-volume="1"></audio>
+<audio id="vo5" class="clip" src="voice/vo05.wav" data-start="14.35" data-duration="3.180" data-track-index="6" data-volume="1"></audio>
+<audio id="vo6" class="clip" src="voice/vo06.wav" data-start="17.85" data-duration="2.760" data-track-index="6" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+document.querySelectorAll(".cap p").forEach(p => {
+  const st = +p.parentElement.dataset.start;
+  if (st > .05) tl.fromTo(p, {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.22, ease:"back.out(2)"}, st + .01);
+});
+
+tl.fromTo("#hook .chip", {y:-30, opacity:0}, {y:0, opacity:1, duration:.35, ease:"back.out(2)"}, .05)
+  .fromTo("#hook .stop", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 1.95)
+  .fromTo("#hook .sad", {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.5)"}, 2.13)
+  .fromTo("#hook .strike", {scaleX:0}, {scaleX:1, duration:.3, ease:"power2.out"}, 3.246)
+  .to("#hook .sad span", {color:"#9AA3B5", duration:.2}, 3.246)
+  .fromTo("#hook .stamp", {scale:2.4, opacity:0, rotation:-20}, {scale:1, opacity:1, rotation:-8, duration:.3, ease:"back.out(2)"}, 3.39)
+  .to("#hook .sad", {x:8, duration:.05, yoyo:true, repeat:5}, 3.39);
+
+tl.fromTo("#word .was", {opacity:0, x:-30}, {opacity:1, x:0, duration:.3}, 4.07)
+  .fromTo("#word .l", {y:80, opacity:0, rotation:8}, {y:0, opacity:1, rotation:0, duration:.35, ease:"back.out(2.4)", stagger:.035}, 4.322)
+  .fromTo("#word .ph", {opacity:0}, {opacity:1, duration:.3}, 4.994)
+  .fromTo("#word .s", {color:"#9AA3B5"}, {color:"#F7931E", duration:.12, stagger:.14}, 5.078)
+  .fromTo("#word .pos", {opacity:0}, {opacity:1, duration:.3}, 5.414)
+  // L3: word moves up, meaning card with rain cloud
+  .to("#word .big", {y:-150, scale:.78, duration:.5, ease:"power3.inOut"}, 6.07)
+  .to("#word .ph", {y:-185, duration:.5, ease:"power3.inOut"}, 6.07)
+  .to("#word .was, #word .pos", {opacity:0, duration:.25}, 6.07)
+  .fromTo("#word .card", {y:120, opacity:0}, {y:0, opacity:1, duration:.5, ease:"back.out(1.6)"}, 6.220000000000001)
+  .fromTo("#word .mean b", {backgroundSize:"0% 40%"}, {backgroundSize:"100% 40%", duration:.3, stagger:.55}, 7.02)
+  .fromTo("#word .cloud", {y:0}, {y:-10, duration:.8, yoyo:true, repeat:5, ease:"sine.inOut"}, 6.470000000000001);
+tl.fromTo("#word .d0", {y:-10, opacity:0}, {y:40, opacity:1, duration:.6, ease:"power1.in", repeat:4, repeatDelay:.3}, 6.57);
+tl.fromTo("#word .d1", {y:-10, opacity:0}, {y:40, opacity:1, duration:.6, ease:"power1.in", repeat:4, repeatDelay:.3}, 6.79);
+tl.fromTo("#word .d2", {y:-10, opacity:0}, {y:40, opacity:1, duration:.6, ease:"power1.in", repeat:4, repeatDelay:.3}, 7.01);
+tl.fromTo("#word .d3", {y:-10, opacity:0}, {y:40, opacity:1, duration:.6, ease:"power1.in", repeat:4, repeatDelay:.3}, 7.23);
+
+tl.fromTo("#exam .tag", {opacity:0, y:-20}, {opacity:1, y:0, duration:.3}, 10.19)
+  .fromTo("#exam .ex", {opacity:0, x:-60}, {opacity:1, x:0, duration:.35, ease:"back.out(1.8)"}, 10.29)
+  .fromTo("#exam .typing", {opacity:0}, {opacity:1, duration:.15}, 10.639999999999999)
+  .fromTo("#exam .typing i", {y:0}, {y:-10, duration:.18, yoyo:true, repeat:3, stagger:.08}, 10.639999999999999)
+  .to("#exam .typing", {opacity:0, duration:.1}, 11.035)
+  .fromTo("#exam .ans", {opacity:0, x:60}, {opacity:1, x:0, duration:.3, ease:"back.out(1.8)"}, 11.035)
+  .fromTo("#exam .ans .w", {opacity:0}, {opacity:1, duration:.12, stagger:0.384}, 11.15)
+  .fromTo("#exam .key", {scale:1}, {scale:1.12, duration:.2, yoyo:true, repeat:1}, 13.646)
+  .fromTo("#exam .tick", {scale:0, rotation:-10}, {scale:1, rotation:-4, duration:.35, ease:"back.out(3)"}, 13.723);
+
+tl.fromTo("#score .sh", {opacity:0, y:-20}, {opacity:1, y:0, duration:.3}, 14.35)
+  .fromTo("#score .cr", {opacity:0, x:-50}, {opacity:1, x:0, duration:.3, stagger:.1}, 14.4)
+  .fromTo("#score .lr .fill", {width:"38%"}, {width:"88%", duration:1.1, ease:"power2.inOut"}, 15.781)
+  .fromTo("#score .lr", {scale:1}, {scale:1.04, duration:.25, yoyo:true, repeat:1}, 16.576)
+  .fromTo("#score .b7", {scale:0, rotation:-12}, {scale:1, rotation:-6, duration:.4, ease:"back.out(3)"}, 16.958);
+
+tl.fromTo("#cta .flood", {clipPath:"circle(0% at 50% 8%)"}, {clipPath:"circle(150% at 50% 8%)", duration:.6, ease:"power2.in"}, 17.85)
+  .fromTo("#cta .c1", {scale:.5, opacity:0}, {scale:1, opacity:1, duration:.45, ease:"back.out(2.4)"}, 18.200000000000003)
+  .fromTo("#cta .c2", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 18.450000000000003)
+  .fromTo("#cta .chips span", {opacity:0, y:30}, {opacity:1, y:0, duration:.3, ease:"back.out(2)", stagger:.15}, 18.6)
+  .fromTo("#cta .c3", {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, 19.368)
+  .to("#cta .c3", {scale:1.07, duration:.3, yoyo:true, repeat:5, ease:"sine.inOut"}, 19.817999999999998)
+  .fromTo("#cta .c4", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 19.567999999999998);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>
