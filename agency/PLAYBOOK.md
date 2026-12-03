@@ -8,7 +8,7 @@ AI-made explainer reels for edtech Instagram pages, found and pitched directly. 
 2. Brand (FINAL, chosen 3 Dec 2026): stacked lowercase wordmark "explain / frame." + STUDIO on cream, coral full stop.
    Palette cream #F5F1EA · ink #14161C · coral #FF6B4A (accent only) · grey #6B6660; font Space Grotesk.
    Files: agency/brand/final/ (profile-picture, wordmark-horizontal[-dark], highlight-samples/how-it-works/pricing/contact,
-   profile-preview). Source: agency/brand/src/final.py. Rounds 1-3 concepts kept in agency/brand/ for reference only.
+   profile-preview). Source: agency/brand/src/final.py. Copy in Google Drive: My Drive/ExplainFrame Studio (folder 1Ve-VqXQq29JPMKIN-NLt5MRIWzTvLc-r). Rounds 1-3 concepts kept in agency/brand/ for reference only.
 3. Bio:
    ExplainFrame Studio 🎬
    Explainer reels for edtech brands
