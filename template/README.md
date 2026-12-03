@@ -11,11 +11,27 @@ template/
 ```
 
 > **Full end-to-end process (script → voice → render → verify → cover → post → metrics): ../PLAYBOOK.md.**
-> The block below is the older placeholder-voice quick start; the final voice is `make_voice_aman.sh` + `pick_takes.py`.
+> The block below is the older placeholder-voice quick start; the final voice is ElevenLabs (`elevenlabs_full.py`).
 
-## New reel in 5 steps
+## Cloud workflow (default from Dec 2026)
+In a cloud session on the "reels" environment everything below runs with plain `python3` — no venv, no `.env`, no launchers:
 ```bash
-cd ~/Repo/insta-reels
+python3 template/new_reel.py 08 cdn "CDN" --next "DB Replication" && cd reel08-cdn    # then script.py + build.py
+python3 ../template/elevenlabs_full.py FZkK3TvQ0pjyDmT8fzIW && python3 ../template/split_whole_take.py   # voice (Bunty)
+python3 ../template/asr_words.py voice/bunty-full/check                                 # Whisper pronunciation check
+python3 build.py                                                                        # -> index.html
+npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/reel08.mp4     # render
+python3 ../template/verify_render.py out/reel08.mp4                                     # gate: must print OK
+```
+Then send out/reel08.mp4 to Anupam in the chat. Key handling: `elevenlabs_*.py` read `ELEVENLABS_API_KEY` from `../.env`
+(Mac) and otherwise from the environment; in the cloud that value is a placeholder and the network proxy adds the real
+`xi-api-key` header. Full steps: ../PLAYBOOK.md "☁ Cloud workflow".
+LEGACY (Mac only): `make_voice.sh` (Piper + macOS `say`), `make_voice_aman.sh` (Parler venv), `omnivoice_sample.py`,
+the `.command` launchers and `../voice-tests/.venv-*` paths.
+
+## New reel in 5 steps (LEGACY placeholder voices, Mac)
+```bash
+cd ~/Repo/insta-reels   # cloud: you are already in the repo root
 python3 template/new_reel.py 02 round-robin "Round Robin" --next "Least Connections"
 cd reel02-round-robin
 # 1. script.py: one entry per voice line (caption + Devanagari "hi" + Roman "en"); line 1 = hook, last = CTA
@@ -53,8 +69,8 @@ npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/reel02
 ## Scene JS cheat-sheet
 `S[i]`/`E[i]` = scene start/end for line i (0-based), `V[i]`/`D[i]` = voice start/length, `at(i, f)` = time at fraction f
 of line i's voice, `PZ[i]` = detected pause times (use them to land a visual on a phrase), `tl` = the root
-GSAP timeline, `TOK` = colours. Only deterministic animation (no Math.random / Date.now). Rendering on this machine
-needs a Chrome; if HyperFrames can't download one, point it at any Chrome: `export HYPERFRAMES_BROWSER_PATH=…`.
+GSAP timeline, `TOK` = colours. Only deterministic animation (no Math.random / Date.now). Rendering
+needs a Chrome (preinstalled in the cloud env via `npx --yes hyperframes@0.8.162 browser ensure`); otherwise point it at any Chrome: `export HYPERFRAMES_BROWSER_PATH=…`.
 
 ## Preview player
 `preview/player.html` (published as the "Reel to Hire Preview" artifact) loads `preview/reel-<voice>.html` (voice buttons = `VOICES` list at the top of the script),

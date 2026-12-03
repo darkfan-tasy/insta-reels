@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Automatic pronunciation check for voice takes (PLAYBOOK step 4c). Run inside a reel folder.
 
-  ../voice-tests/.venv-parler/bin/python ../template/asr_check.py transcribe   # Mac: Whisper transcribes every take (cached)
-  python3 ../template/asr_check.py analyze                                     # anywhere: score takes, pick, flag
+  python3 ../template/asr_check.py transcribe   # Whisper transcribes every take (cached; cloud: plain python3, CPU)
+  python3 ../template/asr_check.py analyze      # anywhere: score takes, pick, flag
+  (Legacy Mac: ../voice-tests/.venv-parler/bin/python ../template/asr_check.py transcribe)
 
 How it works: Whisper (openai/whisper-large-v3-turbo, Hindi mode) hears each take WITHOUT seeing the script.
 Every English word in the line's `mix` text (the words Parler may mangle) must come back in the transcript —
@@ -92,7 +93,7 @@ def heard(term, transcript):
     return best >= need, f"{best:.2f}"
 
 
-# ───────────── transcribe (Mac, Parler venv) ─────────────
+# ───────────── transcribe (needs torch + transformers: cloud python3, or the Mac Parler venv) ─────────────
 def transcribe():
     import torch
     from transformers import pipeline
@@ -102,7 +103,7 @@ def transcribe():
     todo = [w for w in wavs if cache.get(w.name, {}).get("mtime") != w.stat().st_mtime]
     print(f"takes: {len(wavs)}  to transcribe: {len(todo)}")
     if todo:
-        dev = "mps" if torch.backends.mps.is_available() else "cpu"
+        dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
         try:
             asr = pipeline("automatic-speech-recognition", model=MODEL, device=dev, torch_dtype=torch.float32)
         except Exception as e:                                # MPS hiccup -> CPU

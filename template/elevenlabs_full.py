@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
-"""Whole-script ElevenLabs take (eleven_v3) with delivery tags + character timestamps. Runs on the Mac.
+"""Whole-script ElevenLabs take (eleven_v3) with delivery tags + character timestamps. Runs on the Mac or in the cloud (key: .env or $ELEVENLABS_API_KEY).
   python3 ../template/elevenlabs_full.py VOICE_ID [suffix]
 -> voice/bunty-full/full<suffix>.mp3, align<suffix>.json (characters + start/end s), lines<suffix>.json (char span per line)
 Delivery tags come from TAGS below (not spoken); spoken text = script.py mix_c, so captions stay word-for-word."""
 import base64, json, pathlib, sys, urllib.request, urllib.error
 REEL = pathlib.Path.cwd(); sys.path.insert(0, str(REEL))
 from script import SCRIPT
-env = dict(l.split("=", 1) for l in (REEL.parent / ".env").read_text().split() if "=" in l)
-KEY = env["ELEVENLABS_API_KEY"].strip()
+def _el_key(root):
+    """ELEVENLABS_API_KEY from <repo>/.env (Mac), else the environment (cloud: a placeholder; the network proxy adds the real xi-api-key)."""
+    import os
+    f = root / ".env"
+    if f.exists():
+        env = dict(l.split("=", 1) for l in f.read_text().split() if "=" in l)
+        if env.get("ELEVENLABS_API_KEY", "").strip():
+            return env["ELEVENLABS_API_KEY"].strip()
+    k = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not k:
+        raise SystemExit("No ElevenLabs key: add ELEVENLABS_API_KEY to insta-reels/.env, or set the env var (cloud: any placeholder + a network secret for api.elevenlabs.io)")
+    return k
+KEY = _el_key(REEL.parent)
 VID = sys.argv[1]; SUF = sys.argv[2] if len(sys.argv) > 2 else ""
 TAGS = {1: "[excited]", 2: "[calm]", 3: "", 4: "[confident]", 5: "", 6: "[dramatic]", 7: "[serious]",
         8: "[curious]", 9: "[calm]", 10: "[playful]", 11: "[confident]", 12: "[warmly]"}

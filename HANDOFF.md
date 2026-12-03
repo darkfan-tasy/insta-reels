@@ -5,7 +5,16 @@ Account: @reeltohire, Creator account, category Education. Bio drafted (see chat
 
 **Making a new reel? Follow PLAYBOOK.md** (series process, gates, commands). Metrics log: METRICS.md.
 
-## Folder map (~/Repo/insta-reels)
+## Cloud workflow (Dec 2026 — current way of working)
+Reels are now made in Claude Code cloud sessions from the phone: start a new session on the **"reels"** environment with
+`darkfan-tasy/insta-reels` selected → it is cloned and ready (ffmpeg, Noto fonts, hyperframes@0.8.162 + Chrome, torch CPU,
+transformers, playwright; Whisper prefetched by the SessionStart hook). Flow: clone → script → build → voice (ElevenLabs,
+key via the environment's network secret, never in files) → render → verify → **send the final mp4 (+ cover, caption) to
+Anupam in chat** → commit picked voice lines + sources, push. Exact commands: PLAYBOOK.md "☁ Cloud workflow".
+LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.command` / `Stay awake.command`, the
+`voice-tests/.venv-*` Python paths, Parler/OmniVoice voices, AirDrop, Claude double-clicking in Finder via computer use.
+
+## Folder map (repo root; on the Mac: ~/Repo/insta-reels)
 - brand/ping/            – FINAL mascot "Ping" from Claude Design (README has exact SVG geometry + tokens). Upload assets/ping-avatar-1080.png as profile pic. Transparent mascot for reel overlays.
 - reel01-load-balancer/  – Reel #1 "Load Balancer in 1 minute" (bank-cashier analogy, self-contained, 12 lines). script.py = captions + voice text.
     build.py   → now built on template/reelkit.py. `python3 build.py voice/<voice>` → index.html; `--preview voice/a voice/b` → preview/; tightened VO in voice/<voice>/_tight/.
@@ -42,7 +51,7 @@ Account: @reeltohire, Creator account, category Education. Bio drafted (see chat
 - Voice: Indic Parler-TTS (AI4Bharat, Apache-2.0), speaker "Aman", ENERGETIC description, seed 7, normal speed (no tempo-up; build trims pauses > 0.14 s).
 - Script text for TTS = script.py "mix" field (Hindi in Devanagari; English words in Roman, or in careful Devanagari where that pronounced better). Captions stay Roman Hinglish.
 - Reel01 final takes: reel01-load-balancer/voice/aman-energetic/vo01–vo12.wav (+ voNN.txt = text used). Picks: 1A 4A 5C 6C 7A 8C 9C 10C 11A 12C. Old takes in _old/.
-- Tools: voice-tests/.venv-parler (HF login done, model access granted). Per-reel generator: reel01-load-balancer/make_voice_aman.sh energetic.
+- Tools (LEGACY Mac): voice-tests/.venv-parler (HF login done, model access granted). Per-reel generator: reel01-load-balancer/make_voice_aman.sh energetic.
 - Lesson: Parler mispronounces some English tech words; for each new reel render risky lines in A (Roman) / C (Devanagari) and pick.
 - Final voiceover preview: reel01-load-balancer/out/voiceover-final-preview.mp3
 
@@ -68,7 +77,7 @@ Account: @reeltohire, Creator account, category Education. Bio drafted (see chat
 ## 21 Oct 2026 — Reel 03 (CAP Theorem) rendered
 - New tension hook ("teen cheezein, milengi sirf do"); railway two-counter analogy; CP = WAIT, AP = double booking.
 - Picks (asr_check.py, first run): 1C 2C 3A 4C 5A 6A 7A 8C 9C 10C 11C 12A. out/reel03.mp4 = 64.8 s, verify OK, REVIEW OK, -13.6 LUFS.
-- Anupam no longer runs Mac commands: Claude double-clicks launchers (Keep Mac awake / Make voice / Check voice / Render reel).
+- (LEGACY Mac) Anupam no longer runs Mac commands: Claude double-clicks launchers (Keep Mac awake / Make voice / Check voice / Render reel).
 - Render launcher now runs verify_render with the Parler venv python (system python3 on the Mac has no numpy).
 
 ## 21-22 Oct 2026 — Reel 03 voice bake-off + audio fixes
@@ -78,7 +87,7 @@ Account: @reeltohire, Creator account, category Education. Bio drafted (see chat
 - Bugs fixed: PAUSE_KEEP change didn't re-trim (cache name now carries it); output name bug made every line play vo12 (B render discarded);
   launchers edited with sed -i lost exec permission on macOS -> always write a NEW .command file (Render video, Stay awake).
 - Bake-off (lines 1/4/10, blind): Anupam picked ElevenLabs eleven_v3 "Bunty - Punchy, Crisp and Reel King" (library voice, Starter plan $6
-  bought 22 Oct), OmniVoice second (pronunciation bugs; model CC-BY-NC). Key in insta-reels/.env (not in memory).
+  bought 22 Oct), OmniVoice second (pronunciation bugs; model CC-BY-NC). Key in insta-reels/.env on the Mac (not in memory); in the cloud it is a network secret on the "reels" environment.
 - Renders: out/reel03-A.mp4 (Parler, 65.3 s), out/reel03-B-anupam.mp4 (own voice, 72.2 s), out/reel03-C-bunty.mp4 (67.7 s). All pass.
 - Bunty notes: use mix_c (Devanagari) text; re-roll lines Whisper flags (v3 adds/drops words: L5 added "hai", L12 dropped "pehle").
 - 22 Oct 00:25 — C2: whole script in ONE eleven_v3 take with delivery tags (template/elevenlabs_full.py, "ElevenLabs whole.command"),
@@ -105,7 +114,7 @@ Account: @reeltohire, Creator account, category Education. Bio drafted (see chat
 - New helper: template/split_whole_take.py (stdlib) so "R05 1 voice.command" does generate -> split -> Whisper in one click.
 - 22 Oct ~01:20 IST — Reel 04 POSTED (rush strategy, night slot). Check-ins: Fri 23 Oct 01:20 IST (+24h), Thu 29 Oct 01:20 IST (+7d).
 - 22 Oct ~01:38 IST — Reel 05 POSTED. Check-ins: Fri 23 Oct 01:40 IST (+24h), Thu 29 Oct 01:40 IST (+7d).
-- Mac hygiene: close each launcher's Terminal window when it finishes; one caffeinate window max. Asked Anupam to set Terminal "Close if the shell exited cleanly" + Dock "Prefer tabs: Always".
+- (LEGACY Mac) Mac hygiene: close each launcher's Terminal window when it finishes; one caffeinate window max. Asked Anupam to set Terminal "Close if the shell exited cleanly" + Dock "Prefer tabs: Always".
 - Next in queue: Rate Limiting (Reel 05 CTA promises it).
 
 ## 23 Oct 2026 13:45 — Reel 06 (Rate Limiting) rendered, pipeline v2
@@ -125,3 +134,12 @@ Account: @reeltohire, Creator account, category Education. Bio drafted (see chat
 - out/reel07.mp4 = 73.8 s (over the 70 s target: longer accuracy lines). Draft 1 kept as out/reel07-draft1.mp4. Cover + caption in out/. Not posted yet (Anupam posts later).
 - Launchers: reel03-cap-theorem/"R07 1 voice" / "R07 3 render" / "R07 4 fix lines".
 - Reel 06: "OTP" voiced as "O-OTP" in line 1 — Anupam chose to leave the posted reel as is.
+
+## 3 Dec 2026 — moved to cloud sessions
+- Cloud environment "reels" (setup script: ffmpeg, fonts-noto-core + color emoji, hyperframes@0.8.162 + Chrome, torch CPU,
+  numpy/pillow/soundfile/playwright/transformers, playwright chromium). ELEVENLABS_API_KEY=injected-by-proxy (placeholder);
+  real key = network secret for api.elevenlabs.io, header xi-api-key, no prefix (Anupam adds it himself).
+- template/elevenlabs_*.py: key from ../.env, else $ELEVENLABS_API_KEY. asr_check.py / asr_words.py run with plain python3 (CPU).
+- .claude/settings.json SessionStart hook -> .claude/hooks/prefetch-whisper.sh (background, cloud only).
+- Voice audio + mp4 are gitignored: old reels 01-07 can't be re-rendered in the cloud without regenerating their voice.
+  From Reel 08: `git add -f` the picked voNN.wav lines.

@@ -1,10 +1,35 @@
 # Reel to Hire — System Design series playbook
 Proven on Reel 01 (Load Balancer, posted 16 Oct 2026); review loop added after Reel 02 (Caching). Follow it top to bottom for every reel in the series.
-`[YOU]` = needs Anupam (approval, listening, phone); `[MAC]` = run in a Terminal on the Mac (Parler venv / Chrome); everything else Claude can do in chat.
+`[YOU]` = needs Anupam (approval, listening, phone); `[MAC]` = LEGACY: the old Mac Terminal / `.command` route (cloud sessions do these steps themselves); everything else Claude can do in chat.
 
-## ★ Pipeline v2 (from Reel 03, 22 Oct 2026) — use this; sections 4/4b/4c below are the Parler fallback
-Who: [YOU] = Anupam (approve / listen / post from phone). Everything else Claude runs — on the Mac via the `.command`
-launchers in the reel folder (Claude double-clicks them in Finder; start `Stay awake.command` first, keep Terminal windowed).
+## ☁ Cloud workflow (from Dec 2026 — the default; Anupam drives it from the phone)
+A new Claude Code session on the **"reels"** cloud environment with this repo selected needs zero setup: ffmpeg, Noto fonts
+(Devanagari + emoji), hyperframes@0.8.162 + its headless Chrome, torch (CPU) + transformers, playwright are preinstalled; the
+Whisper model is prefetched in the background by the SessionStart hook (ready when `/tmp/whisper-prefetch.done` exists).
+ElevenLabs: `ELEVENLABS_API_KEY=injected-by-proxy` is a placeholder — the environment's network secret puts the real
+`xi-api-key` header on every request to api.elevenlabs.io. No `.env`, no venv, no launchers. Use plain `python3`.
+
+| # | Step | Command (run from the repo root unless it says reel folder) |
+|---|------|------|
+| 0 | Clone | Automatic (the session starts inside `insta-reels`). Read CLAUDE.md → this file → HANDOFF.md. |
+| 1 | Concept + script [YOU approve] | `python3 template/new_reel.py 08 cdn "CDN" --next "DB Replication"` then fill `reel08-cdn/script.py` (steps 1-3 below; ChatGPT critique 2b stays) |
+| 2 | Voice (whole take, Bunty, eleven_v3) | reel folder: `python3 ../template/elevenlabs_full.py FZkK3TvQ0pjyDmT8fzIW && python3 ../template/split_whole_take.py` |
+| 3 | Pronunciation check | reel folder: `python3 ../template/asr_words.py voice/bunty-full/check` → `check/transcripts.json`; compare with `mix_c`, every tech word must come back |
+| 3b | Re-roll a bad line | reel folder: write `voice/elevenlabs/override.json` (`{"7": "text"}`), `ELEVEN_SUFFIX=_r2 python3 ../template/elevenlabs_sample.py --voice FZkK3TvQ0pjyDmT8fzIW 7`, convert to wav, Whisper it, replace `voice/bunty-full/vo07.wav`, move `voice/bunty-full/_tight` aside; note picks in `PICKS.txt` |
+| 4 | Build (visuals synced to align.json beats) | reel folder: `python3 build.py` → index.html |
+| 5 | Render | reel folder: `npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/reel08.mp4` |
+| 6 | Verify (gate) | reel folder: `python3 ../template/verify_render.py out/reel08.mp4 && python3 ../template/review_voice.py render out/reel08.mp4`; look at `out/reel08-check.jpg` + a few mid-reel frames |
+| 7 | Cover + caption | `python3 template/cover/make_cover.py template/cover reel08-cdn/out/reel08-cover.png CDN "" 08`; caption → `out/reel08-caption.txt` |
+| 8 | **Send to Anupam** | Send `out/reel08.mp4` (+ cover png + caption txt) to him as files in the chat — he saves them on the phone and posts. To judge the voice alone: `ffmpeg -i out/reel08.mp4 -vn -b:a 128k out/reel08-voice.mp3` and send that |
+| 9 | Save + close out | `git add -f reel08-cdn/voice/bunty-full/vo??.wav` (picked lines, so a later session can rebuild/re-render; other audio + mp4 stay ignored), commit script/build/index/json, update HANDOFF.md, push |
+
+Credits check: `python3 template/elevenlabs_usage.py` from a reel folder. Quick key check: `curl -s -o /dev/null -w '%{http_code}\n' https://api.elevenlabs.io/v1/user/subscription` → 200.
+Old reels (01-07) have no voice audio in git; re-rendering one in the cloud means regenerating its voice first.
+Legacy Mac route (Parler/OmniVoice venvs, `.command` launchers, `Keep Mac awake.command`, computer-use double-clicks) is kept below for reference only.
+
+## ★ Pipeline v2 (from Reel 03, 22 Oct 2026) — the steps and gates still apply; in the cloud run them with the commands above. Sections 4/4b/4c below are the Parler fallback
+Who: [YOU] = Anupam (approve / listen / post from phone). Everything else Claude runs. *(LEGACY Mac route: the `.command`
+launchers in the reel folder, double-clicked in Finder after `Stay awake.command` / `Keep Mac awake.command` — not used in the cloud.)*
 
 | # | Step | Who | Tool | Self-critique / gate | Time |
 |---|------|-----|------|----------------------|------|
@@ -63,7 +88,7 @@ Creates reel02-caching/ with script.py (12-line pattern), build.py, make_voice_a
   - Numbers in the voice are spoken words; captions may show digits (60 rupaye / साठ रुपये).
   - List the tech words to check by ear in HANDOFF.md (Reel 02: caching, cache hit, cache miss, Redis, cache-aside, TTL, LRU eviction, stale data, invalidate).
 
-## 4. Voice  [MAC] [YOU listen and pick]
+## 4. Voice  [MAC, legacy Parler] [YOU listen and pick]
 ```bash
 cd reel02-caching
 bash make_voice_aman.sh                       # takes A (mix) + C (mix_c) -> voice/aman-energetic/takes/
@@ -82,8 +107,9 @@ FLAT (pitch range <60 Hz — robotic), LONG-PAUSE (>0.55 s inside a line). Write
 listens to every tech word in the HANDOFF list and has the final say (he may overrule a flag — note why).
 If a word is wrong in both takes: respell it (letters spaced: "टी, टी, एल"; or rephrase around it), re-run, re-pick.
 
-### 4c. Pronunciation check (automatic — added R03)  [MAC via launcher]
-Double-click `Check voice.command` in the reel folder (= `asr_check.py transcribe` in the Parler venv, then `analyze`).
+### 4c. Pronunciation check (automatic — added R03)
+Cloud: `python3 ../template/asr_check.py transcribe && python3 ../template/asr_check.py analyze` in the reel folder.
+*(Legacy Mac: double-click `Check voice.command` = the same in the Parler venv.)*
 Whisper (large-v3-turbo, Hindi) transcribes every take blind; every English word of `mix` must come back (Roman or
 Devanagari, sound-skeleton match; spaced capitals = letter names). Writes out/review/asr.txt with PASS/FAIL per take,
 FLAGGED lines and a PICKS line -> `python3 ../template/pick_takes.py "<PICKS>"`. Anupam then hears ONE file:
@@ -105,7 +131,7 @@ python3 build.py                              # -> index.html, prints total leng
 python3 build.py --preview voice/aman-energetic   # -> preview/reel-aman-energetic.html for preview/player.html
 ```
 
-## 6. Render  [MAC]
+## 6. Render  (cloud or Mac)
 ```bash
 npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/reel02.mp4
 ```
@@ -144,7 +170,7 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
 
 ## 9. Post  [YOU, from the phone]
 - Time: best slot from Metricool (`getBestTimeToPostByNetwork`, brand 7447061, Asia/Calcutta). Reel 01: Fri 6 PM IST. Benchmark peaks: Mon-Thu 10-11 AM, ~6 PM.
-- AirDrop out/reelNN.mp4 + out/reelNN-cover.png to the phone. Reel -> Edit cover -> Add from camera roll -> paste caption -> Trial reel ON (first few posts) -> share to feed ON.
+- Cloud: Claude sends out/reelNN.mp4 + out/reelNN-cover.png + caption as files in the chat; save them to the phone. (Legacy Mac: AirDrop.) Reel -> Edit cover -> Add from camera roll -> paste caption -> Trial reel ON (first few posts) -> share to feed ON.
 - Add a low trending track in the IG editor at ~10-15 %.
 - Reply to every comment in the first hour.
 
@@ -171,7 +197,7 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
 - R02: "TTL" in Roman was misread by Parler -> spaced letters "टी, टी, एल" + say the expansion ("time to live").
 - R02: content additions cost length (64.9 s -> ~74 s). Budget: ~6 s per new line; trim elsewhere if the reel passes ~70 s.
 - R02: ears beat numbers — Anupam picked 7A/10C over the tool's suggestion. The tool narrows the choice; it doesn't decide.
-- R03: Anupam runs nothing on the Mac: Claude double-clicks the `.command` launchers in Finder (computer use). Keep Terminal windowed (not full screen) and start `Keep Mac awake.command` first, or the screen locks and clicks are blocked.
+- R03 (LEGACY, Mac): Anupam runs nothing on the Mac: Claude double-clicks the `.command` launchers in Finder (computer use). Keep Terminal windowed (not full screen) and start `Keep Mac awake.command` first, or the screen locks and clicks are blocked.
 - R03: CSS class names in build.py must not reuse kit classes (`.cap` = captions, `.hl` = highlights) — a clash moved captions/title off-screen.
 - R03: hook changed to a tension line ("teen cheezein, milengi sirf do") after R01/R02 lost >50 % in 2 s — compare 3-s rate at +24h.
 - R03: Whisper check caught 1A (CAP theorem garbled) and 3C (servers -> "sabarj") on its first run.
@@ -182,3 +208,4 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
 - R06: spaced letters "ओ टी पी" made v3 say "O-OTP"; Whisper wrote "ओ, TP" and it slipped through. Treat any split/garbled acronym in the transcript as a FAIL and re-roll (try Roman "OTP").
 - R07: v3 often swallows "ऑर्डर" at a line start (Whisper: "और") — Roman "Order" in the re-roll text fixed it. Per-line re-rolls: template/elevenlabs_sample.py + voice/elevenlabs/override_rN.json; replace voNN.wav and move voice/bunty-full/_tight aside (can't rm) before building.
 - R07: ChatGPT critique caught real accuracy gaps (Kafka ≠ RabbitMQ ack semantics, redelivery only after consumer failure, idempotency needs order-ID dedupe). Keep the 2b review step for every reel.
+- Dec 2026: moved to cloud sessions (environment "reels"): plain python3, ElevenLabs key via a network secret (never in files), Whisper prefetched by a SessionStart hook, final mp4 sent to the phone from chat.

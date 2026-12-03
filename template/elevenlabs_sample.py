@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
-"""Voice bake-off sample via ElevenLabs (runs on the Mac; key from insta-reels/.env, never printed).
+"""Voice bake-off sample via ElevenLabs (Mac or cloud; key from insta-reels/.env or $ELEVENLABS_API_KEY, never printed).
   python3 ../template/elevenlabs_sample.py 1 4 10  -> voice/elevenlabs/voNN.mp3 + choice.txt
 v2 (R03): best TTS model on the account (eleven_v3 first), an Indian male Hindi voice from the shared
 library (added to the account), and the careful-Devanagari text (mix_c) so "CAP" is read as one word."""
 import json, pathlib, sys, urllib.parse, urllib.request, urllib.error
 REEL = pathlib.Path.cwd(); sys.path.insert(0, str(REEL))
 from script import SCRIPT
-env = dict(l.split("=", 1) for l in (REEL.parent / ".env").read_text().split() if "=" in l)
-KEY = env["ELEVENLABS_API_KEY"].strip()
+def _el_key(root):
+    """ELEVENLABS_API_KEY from <repo>/.env (Mac), else the environment (cloud: a placeholder; the network proxy adds the real xi-api-key)."""
+    import os
+    f = root / ".env"
+    if f.exists():
+        env = dict(l.split("=", 1) for l in f.read_text().split() if "=" in l)
+        if env.get("ELEVENLABS_API_KEY", "").strip():
+            return env["ELEVENLABS_API_KEY"].strip()
+    k = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not k:
+        raise SystemExit("No ElevenLabs key: add ELEVENLABS_API_KEY to insta-reels/.env, or set the env var (cloud: any placeholder + a network secret for api.elevenlabs.io)")
+    return k
+KEY = _el_key(REEL.parent)
 def call(path, data=None, method=None):
     req = urllib.request.Request("https://api.elevenlabs.io" + path, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"xi-api-key": KEY, "Content-Type": "application/json"}, method=method)
