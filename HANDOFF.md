@@ -192,3 +192,16 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   the phone, the waiter never appeared); SVG transformOrigins -> "50% 50%"; hook title 100px nowrap; CTA stack moved up clear of the caption;
   wall grows from the ground; REQUEST/RESPONSE labels moved clear of waiter + caption; packet rides the tray; captions text-wrap:balance;
   emoji @font-face local() (lint 0 errors).
+
+## 3 Dec 2026 — Agency queue: P1 + P2 done, S2-S6 scripts waiting for Anupam's OK
+- Shared kit: agency/frame.py (timing from wavs, caption chunks, page shell, assets) + agency/make_voice.py (whole take ->
+  split -> trim/fade -> level; reads VOICE {id, lang, tags} from each script.py; `--reroll N`, `--check` = Whisper).
+  Split now prefers a silence within ±0.6 s of the timestamp gap (P2's cut jumped to an earlier, longer pause).
+  Lines are levelled to -18.5 LUFS mono = ~-15.5 LUFS in the stereo render (mono→stereo reads ~3 dB louder; P2 first came out -13.2).
+- Voices from the ElevenLabs library work by ID without adding them to the account.
+- P1 IELTS Ninja "melancholy" (agency/p1-ieltsninja-melancholy): Monika Sogam (Indian English), 21.9 s, -15.7 LUFS, all 6 lines
+  Whisper-clean first take. Orange header band + navy, Inter (system). Sent to Anupam — private pitch, never posted.
+- P2 PurpleTutor "variable" (agency/p2-purpletutor-variable): Anika, 30.4 s, -15.7 LUFS, Fredoka (OFL, from @fontsource/fredoka).
+  Captions say "snack equals 'apple'" / "ages 6 to 15" (caption = voice); screen types snack = "apple". Sent — private pitch.
+- S2-S6: script.py written in s2-…s6-… folders (+ visual note per line, proposed library voice); review sheet agency/S2-S6-scripts.md
+  sent to Anupam. Waiting for ONE OK before any voice. Open question: made-up @handles on CTAs might belong to real accounts.
