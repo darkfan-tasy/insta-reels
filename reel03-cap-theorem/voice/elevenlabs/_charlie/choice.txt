@@ -1,0 +1,2 @@
+model=eleven_v3
+voice=Charlie - Deep, Confident, Energetic (IKne3meq5aSn9XLyUdCD) accent=None use=None

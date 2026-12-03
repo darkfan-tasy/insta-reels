@@ -1,0 +1,14 @@
+Consistent Hashing explained in Hinglish | System Design Interview 🎯
+
+Post offices on a Ring Road — isi analogy se poora concept:
+✅ hash % N kyun fail hota hai (3 → 4 servers = ~75% keys shift)
+✅ Ring + clockwise rule
+✅ Server add/remove pe sirf ek hissa move
+✅ Virtual nodes: better balance, perfect nahi
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 Rate limiting, message queues ya CDN?
+
+#systemdesign #consistenthashing #distributedsystems #codinginterview #techhindi

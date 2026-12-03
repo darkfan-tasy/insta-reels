@@ -1,0 +1,2 @@
+model=eleven_v3
+voice=Bunty - Punchy, Crisp and Reel King (FZkK3TvQ0pjyDmT8fzIW) accent=None use=None

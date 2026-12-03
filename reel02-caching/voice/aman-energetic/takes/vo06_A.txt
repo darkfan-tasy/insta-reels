@@ -1,0 +1,1 @@
+ये read flow है cache-aside। Request आई: पहले cache, miss पे database, फिर result cache में save।

@@ -1,0 +1,1 @@
+कभी user का session एक ही server पे चाहिए। तब guard उसे वहीं भेजता है। इसे कहते हैं sticky session।

@@ -1,0 +1,1 @@
+Interview में बोलो, load balancer traffic बाँटता है, down servers हटाता है, और system को scale करता है।

@@ -1,0 +1,1 @@
+पहले cache देखो। मिला, तो cache hit। नहीं मिला, तो cache miss: database से लाओ, और cache में भी रख दो।

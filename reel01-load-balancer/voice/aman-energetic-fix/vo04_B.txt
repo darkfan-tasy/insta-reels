@@ -1,0 +1,1 @@
+Gate पे एक guard खड़ा है, जो हर customer को सही counter पे भेजता है। यही है lode bae-len-sar।

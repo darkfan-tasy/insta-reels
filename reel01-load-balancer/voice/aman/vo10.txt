@@ -1,0 +1,1 @@
+और अगर guard ही गिर गया? इसलिए दो load balancers रखते हैं, एक active, एक standby।

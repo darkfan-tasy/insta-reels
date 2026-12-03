@@ -1,0 +1,38 @@
+[
+ {
+  "line": 1,
+  "start": 0.072,
+  "end": 7.28,
+  "text": "Tumne google.com likha, aur Enter dabaya... ek second se bhi kam mein, kya kya hota hai?"
+ },
+ {
+  "line": 2,
+  "start": 7.348,
+  "end": 13.048,
+  "text": "Pehle DNS. Internet ki phonebook. Naam ko IP address mein badalti hai."
+ },
+ {
+  "line": 3,
+  "start": 13.075,
+  "end": 17.048,
+  "text": "Phir tumhari request nikalti hai, router se router, hop by hop."
+ },
+ {
+  "line": 4,
+  "start": 18.056,
+  "end": 22.048,
+  "text": "Load balancer free server dhoondhta hai, aur server page wapas bhej deta hai."
+ },
+ {
+  "line": 5,
+  "start": 22.553,
+  "end": 27.128,
+  "text": "Aur bas, page ready! Ye sab, ek second se bhi kam mein."
+ },
+ {
+  "line": 6,
+  "start": 27.168,
+  "end": 30.328,
+  "text": "Aise hi aur concepts ke liye, follow karo, Reel to Hire."
+ }
+]

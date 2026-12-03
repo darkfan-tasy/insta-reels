@@ -1,0 +1,15 @@
+Message Queues explained in Hinglish | System Design Interview 🎯
+
+Restaurant ki order parchi aur kitchen rail — isi analogy se poora concept:
+✅ Producer, message, queue, consumer
+✅ Lunch rush absorb + consumers scale out
+✅ Acknowledgement: chef gir gaya toh order gayab nahi
+✅ Duplicate side-effect + idempotent consumer
+✅ Kafka / RabbitMQ: service message daalke aage nikal jaati hai
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 CDN, DB replication ya API gateway?
+
+#systemdesign #messagequeue #kafka #codinginterview #techhindi

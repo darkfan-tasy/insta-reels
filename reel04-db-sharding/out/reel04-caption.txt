@@ -1,0 +1,14 @@
+Database Sharding explained in Hinglish | System Design Interview 🎯
+
+India Post aur PIN code — isi analogy se poora concept:
+✅ Shard key kya hai, data sahi shard tak kaise jaata hai
+✅ Range vs Hash sharding
+✅ Hot shard: Diwali pe ek office kyun doobta hai
+✅ Scatter-gather: shard key na ho toh kya mehenga padta hai
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 Consistent hashing, rate limiting ya message queues?
+
+#systemdesign #sharding #database #codinginterview #techhindi

@@ -1,0 +1,14 @@
+Load Balancer explained in Hinglish | System Design Interview 🎯
+
+Bank, cashiers aur ek guard — isi analogy se poora concept:
+✅ Round Robin vs Least Connections
+✅ Health check: down server skip
+✅ Sticky sessions
+✅ LB failover: active + standby
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 Caching, CAP theorem ya DB sharding?
+
+#systemdesign #loadbalancer #codinginterview #softwareengineer #techhindi

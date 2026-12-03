@@ -1,0 +1,1 @@
+System में, counter हैं servers, seat count है data, और phone line है network।

@@ -1,0 +1,1 @@
+Interview में बोलो: कोई भी दो चुनो, गलत है। Partition पे choice है consistency या availability।

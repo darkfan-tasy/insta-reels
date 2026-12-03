@@ -1,0 +1,1 @@
+Interviewer ने पूछा, load balancer क्या है? और तुम अटक गए। एक minute दो, पूरा समझा देता हूँ।

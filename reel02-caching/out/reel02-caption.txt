@@ -1,0 +1,14 @@
+Caching explained in Hinglish | System Design Interview 🎯
+
+Ghar ka fridge vs sabzi mandi — isi analogy se poora concept:
+✅ Cache hit vs cache miss
+✅ Cache-aside read flow
+✅ TTL (time to live) + LRU eviction
+✅ Stale data ka problem + invalidate
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 CAP theorem, DB sharding ya rate limiting?
+
+#systemdesign #caching #codinginterview #softwareengineer #techhindi

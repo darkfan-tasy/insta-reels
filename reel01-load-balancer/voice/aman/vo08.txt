@@ -1,0 +1,1 @@
+एक server down हो गया? Guard हर कुछ second में check करता है। इसे कहते हैं health check। Down server skip।

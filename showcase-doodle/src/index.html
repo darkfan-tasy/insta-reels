@@ -1,0 +1,249 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Caveat;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Caveat;src:url(node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Patrick;src:url(node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6efe0}
+#v{display:block;filter:url(#boil)}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="2.2" fill="#d9cdb3"/>
+    </pattern>
+    <filter id="boil" x="0" y="0" width="100%" height="100%">
+      <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+    <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5a4320" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+  <g id="world"><rect x="0" y="-200" width="1080" height="12000" fill="url(#dots)"/></g>
+  <rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+  <g id="hud"></g>
+</svg>
+<script src="node_modules/roughjs/bundled/rough.js"></script>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="node_modules/gsap/dist/MotionPathPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(MotionPathPlugin);
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('v'), world=document.getElementById('world'), hud=document.getElementById('hud');
+const defs=svg.querySelector('defs');
+const rc=rough.svg(svg);
+const INK='#211d18', YEL='#ffcf3a', RED='#ef5b5b', TEAL='#19b39a', BLUE='#3d8bfd', PAPER='#f6efe0';
+const H=1920;
+let seed=11, cid=0;
+const tl=gsap.timeline({paused:true});
+window.tl=tl;
+
+function opt(o){return Object.assign({stroke:INK,strokeWidth:4.5,roughness:1.5,bowing:1.1,seed:seed++,hachureGap:11,fillWeight:3.2},o||{})}
+function grp(p){const g=document.createElementNS(NS,'g');(p||world).appendChild(g);return g}
+function put(n,p){(p||world).appendChild(n);return n}
+const R=(x,y,w,h,o,p)=>put(rc.rectangle(x,y,w,h,opt(o)),p);
+const C=(x,y,d,o,p)=>put(rc.circle(x,y,d,opt(o)),p);
+const E=(x,y,w,h,o,p)=>put(rc.ellipse(x,y,w,h,opt(o)),p);
+const L=(x1,y1,x2,y2,o,p)=>put(rc.line(x1,y1,x2,y2,opt(o)),p);
+const P=(d,o,p)=>put(rc.path(d,opt(o)),p);
+function T(x,y,s,o,p){o=o||{};const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',o.anchor||'middle');
+  t.setAttribute('font-family',o.font||'Caveat');t.setAttribute('font-weight',o.weight||700);
+  t.setAttribute('font-size',o.size||72);t.setAttribute('fill',o.fill||INK);t.textContent=s;
+  if(o.ls)t.setAttribute('letter-spacing',o.ls);
+  (p||world).appendChild(t);return t}
+function arrow(x1,y1,x2,y2,o,p){const g=grp(p);L(x1,y1,x2,y2,o,g);
+  const a=Math.atan2(y2-y1,x2-x1),k=28;
+  L(x2,y2,x2-k*Math.cos(a-0.45),y2-k*Math.sin(a-0.45),o,g);
+  L(x2,y2,x2-k*Math.cos(a+0.45),y2-k*Math.sin(a+0.45),o,g);return g}
+
+// ---- animation helpers ----
+function draw(node,at,dur){dur=dur||0.8;
+  const ps=[...node.querySelectorAll('path')];
+  const strokes=[],fills=[];
+  ps.forEach(p=>{const f=p.getAttribute('fill');
+    if(f&&f!=='none'){fills.push(p);return}
+    const l=p.getTotalLength()+2;p.style.strokeDasharray=l+' '+l;p.style.strokeDashoffset=l;strokes.push(p)});
+  if(strokes.length)tl.to(strokes,{strokeDashoffset:0,duration:dur,ease:'power1.inOut',stagger:Math.min(0.12,dur/strokes.length/2)},at);
+  if(fills.length)tl.fromTo(fills,{opacity:0},{opacity:1,duration:dur*0.6},at);
+  return node}
+function write(t,at,dur){dur=dur||0.7;const bb=t.getBBox();const id='c'+(cid++);
+  const cp=document.createElementNS(NS,'clipPath');cp.id=id;
+  const r=document.createElementNS(NS,'rect');r.setAttribute('x',bb.x-14);r.setAttribute('y',bb.y-30);
+  r.setAttribute('width',0);r.setAttribute('height',bb.height+60);cp.appendChild(r);defs.appendChild(cp);
+  t.setAttribute('clip-path','url(#'+id+')');
+  tl.to(r,{attr:{width:bb.width+28},duration:dur,ease:'none'},at);return t}
+function pop(n,at,dur){tl.fromTo(n,{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:dur||0.45,ease:'back.out(2.2)'},at);return n}
+function hl(x,y,w,at,dur,col){ // highlighter swipe behind text
+  const g=grp();world.insertBefore(g,world.children[1]);
+  const p=rc.line(x,y,x+w,y,{stroke:col||YEL,strokeWidth:46,roughness:0.8,bowing:0.5,seed:seed++});
+  p.style.opacity=0.75;g.appendChild(p);draw(g,at,dur||0.4);return g}
+function cam(scene,at,dur){tl.to(world,{y:-scene*H,duration:dur||0.75,ease:'power3.inOut'},at)}
+
+// ---- envelope character (centered at 0,0) ----
+function envelope(p,col){const g=grp(p);
+  R(-70,-48,140,96,{fill:col||'#fff',fillStyle:'solid',strokeWidth:4},g);
+  P('M -70 -48 L 0 8 L 70 -48',{strokeWidth:4},g);
+  C(-22,18,16,{fill:INK,fillStyle:'solid',strokeWidth:2},g);C(22,18,16,{fill:INK,fillStyle:'solid',strokeWidth:2},g);
+  P('M -14 34 Q 0 44 14 34',{strokeWidth:3.5},g);
+  T(0,-62,'GET /',{size:34,font:'Patrick',weight:400},g);
+  return g}
+
+function build(){
+  // ================= SCENE 0 : the Enter key =================
+  const y0=0;
+  T(1000,150,'reel to hire',{size:38,anchor:'end',fill:'#8d7b5c'},hud);
+  const t1=write(T(540,y0+400,'Tumne google.com likha',{size:92}),0.15,0.9);
+  const t2=write(T(540,y0+510,'aur Enter dabaya...',{size:92}),0.95,0.7);
+  const key=grp();
+  R(330,y0+760,420,280,{fill:YEL,fillStyle:'hachure',hachureAngle:-38,strokeWidth:6},key);
+  R(355,y0+785,370,200,{strokeWidth:3,roughness:2},key);
+  T(540,y0+910,'ENTER',{size:110,font:'Patrick',weight:400},key);
+  P(`M 640 ${y0+930} L 680 ${y0+930} L 680 ${y0+870}`,{strokeWidth:5},key);
+  P(`M 650 ${y0+915} L 638 ${y0+930} L 650 ${y0+945}`,{strokeWidth:5},key);
+  draw(key,0.3,1.0);
+  tl.fromTo(key,{scaleY:1,transformOrigin:'50% 100%'},{scaleY:0.86,duration:0.1,yoyo:true,repeat:1,ease:'power2.in'},1.55);
+  const burst=grp();
+  [[300,y0+760,240,y0+700],[540,y0+735,540,y0+655],[780,y0+760,840,y0+700],[290,y0+1000,220,y0+1030],[790,y0+1000,860,y0+1030]]
+    .forEach(a=>L(a[0],a[1],a[2],a[3],{strokeWidth:6,stroke:RED},burst));
+  draw(burst,1.62,0.25);
+  const q1=write(T(540,y0+1300,'1 second se bhi kam mein',{size:84}),1.95,0.75);
+  const q2=write(T(540,y0+1410,'kya kya hota hai?',{size:84}),2.6,0.55);
+  hl(250,y0+1282,580,2.35,0.35);
+  // question marks doodle
+  const qm=T(880,y0+1430,'?',{size:150,fill:RED});pop(qm,3.0,0.4);
+
+  // ================= SCENE 1 : DNS phonebook =================
+  cam(1,3.45);
+  const y1=H;
+  write(T(540,y1+330,'Step 1: DNS',{size:96,fill:BLUE}),4.0,0.5);
+  write(T(540,y1+420,'internet ki phonebook',{size:64,weight:400}),4.35,0.5);
+  // laptop
+  const lap=grp();
+  R(120,y1+760,330,220,{strokeWidth:5},lap);
+  R(140,y1+780,290,180,{fill:'#bfe0ff',fillStyle:'hachure',hachureGap:14,strokeWidth:2},lap);
+  P(`M 80 ${y1+990} L 490 ${y1+990} L 460 ${y1+1030} L 110 ${y1+1030} Z`,{strokeWidth:5},lap);
+  T(285,y1+1100,'tumhara laptop',{size:48,weight:400},lap);
+  draw(lap,4.05,0.8);
+  // phonebook
+  const book=grp();
+  R(650,y1+730,300,320,{fill:'#ffd9a8',fillStyle:'cross-hatch',hachureGap:18,strokeWidth:5},book);
+  L(690,y1+730,690,y1+1050,{strokeWidth:5},book);
+  R(720,y1+790,200,70,{fill:'#fff',fillStyle:'solid',strokeWidth:3},book);
+  T(820,y1+840,'DNS',{size:56,font:'Patrick',weight:400},book);
+  T(800,y1+1100,'DNS server',{size:48,weight:400},book);
+  draw(book,4.35,0.8);
+  // bubble 1 (laptop asks)
+  const b1=grp();
+  P(`M 110 ${y1+560} Q 110 ${y1+500} 180 ${y1+500} L 520 ${y1+500} Q 590 ${y1+500} 590 ${y1+560} L 590 ${y1+610} Q 590 ${y1+670} 520 ${y1+670} L 330 ${y1+670} L 280 ${y1+730} L 290 ${y1+670} L 180 ${y1+670} Q 110 ${y1+670} 110 ${y1+610} Z`,{fill:'#fff',fillStyle:'solid',strokeWidth:4},b1);
+  T(350,y1+605,'google.com kahan hai?',{size:52,font:'Patrick',weight:400},b1);
+  pop(b1,5.05,0.4);
+  // bubble 2 (dns replies)
+  const b2=grp();
+  P(`M 470 ${y1+1220} Q 470 ${y1+1170} 540 ${y1+1170} L 900 ${y1+1170} Q 970 ${y1+1170} 970 ${y1+1220} L 970 ${y1+1300} Q 970 ${y1+1350} 900 ${y1+1350} L 540 ${y1+1350} Q 470 ${y1+1350} 470 ${y1+1300} Z`,{fill:'#e3fff6',fillStyle:'solid',strokeWidth:4},b2);
+  P(`M 760 ${y1+1170} L 790 ${y1+1125} L 815 ${y1+1170}`,{strokeWidth:4},b2);
+  pop(b2,5.9,0.35);
+  write(T(720,y1+1285,'142.250.183.14',{size:62,font:'Patrick',weight:400,fill:TEAL}),6.1,0.6);
+  write(T(540,y1+1530,'naam  ->  address (IP)',{size:70}),6.6,0.55);
+
+  // ================= SCENE 2 : packet journey =================
+  cam(2,7.25);
+  const y2=2*H;
+  write(T(540,y2+300,'Step 2: Request nikla',{size:92,fill:RED}),7.8,0.55);
+  write(T(540,y2+390,'router se router, hop by hop',{size:62,weight:400}),8.15,0.5);
+  const d=`M 170 ${y2+620} C 560 ${y2+520}, 960 ${y2+640}, 880 ${y2+860} S 180 ${y2+980}, 200 ${y2+1200} S 640 ${y2+1440}, 900 ${y2+1460}`;
+  const clean=document.createElementNS(NS,'path');clean.setAttribute('d',d);clean.setAttribute('fill','none');clean.setAttribute('stroke','none');world.appendChild(clean);
+  const route=grp();P(d,{strokeWidth:5,roughness:1.1,strokeLineDash:[18,14]},route);
+  draw(route,7.85,0.9);
+  const len=clean.getTotalLength();
+  const stops=[[0,'Wi-Fi router'],[0.34,'ISP'],[0.68,'Internet backbone'],[1,'Data center']];
+  const nodes=stops.map((s,i)=>{const pt=clean.getPointAtLength(len*s[0]);const g=grp();
+    C(pt.x,pt.y,76,{fill:[YEL,'#bfe0ff','#ffd0e0',TEAL][i],fillStyle:'solid',strokeWidth:4},g);
+    const lx=i===1?pt.x-150:Math.min(Math.max(pt.x,190),890), ly=i===1?pt.y+15:pt.y+(i%2?-70:85);
+    T(lx,ly,s[1],{size:50,weight:400},g);
+    pop(g,8.0+i*0.15,0.4);return g});
+  const env=envelope(world);
+  gsap.set(env,{x:-400,y:-400});
+  tl.set(env,{opacity:1},8.6);
+  tl.to(env,{duration:2.9,ease:'power1.inOut',motionPath:{path:clean,align:clean,alignOrigin:[0.5,0.5],autoRotate:false}},8.6);
+  // hop counter
+  const hops=[1,2,3,4].map(n=>{const t=T(130,y2+1650,'hops: '+n,{size:70,anchor:'start',font:'Patrick',weight:400});t.style.opacity=0;return t});
+  const passT=[8.62,9.55,10.55,11.45];
+  nodes.forEach((g,i)=>{tl.fromTo(g,{scale:1.25,transformOrigin:'50% 50%'},{scale:1,duration:0.35,ease:'power2.out'},passT[i]);
+    tl.set(hops[i],{opacity:1},passT[i]);if(i>0)tl.set(hops[i-1],{opacity:0},passT[i])});
+  write(T(1000,y2+1650,'~50 ms',{size:64,anchor:'end',fill:'#8d7b5c'}),9.0,0.5);
+
+  // ================= SCENE 3 : load balancer =================
+  cam(3,11.55);
+  const y3=3*H;
+  write(T(540,y3+300,'Step 3: Load balancer',{size:92,fill:TEAL}),12.0,0.55);
+  write(T(540,y3+390,'free server dhoondo!',{size:62,weight:400}),12.35,0.45);
+  const lb=grp();
+  R(330,y3+560,420,150,{fill:'#d8f5ee',fillStyle:'hachure',hachureAngle:30,strokeWidth:5},lb);
+  T(540,y3+655,'Load Balancer',{size:60,font:'Patrick',weight:400},lb);
+  draw(lb,12.05,0.6);
+  const xs=[210,540,870],srv=[];
+  xs.forEach((x,i)=>{const g=grp();
+    R(x-110,y3+1000,220,320,{strokeWidth:5},g);
+    [0,1,2].forEach(k=>{L(x-85,y3+1080+k*85,x+60,y3+1080+k*85,{strokeWidth:3},g);
+      C(x+80,y3+1060+k*85,16,{fill:i===1?TEAL:RED,fillStyle:'solid',strokeWidth:2},g)});
+    T(x,y3+1385,'server '+(i+1),{size:50,weight:400},g);
+    draw(g,12.3+i*0.12,0.6);srv.push(g)});
+  const arrs=xs.map((x,i)=>arrow(540,y3+715,x,y3+985,{strokeWidth:4.5}));
+  arrs.forEach((a,i)=>draw(a,12.95+i*0.1,0.4));
+  [0,2].forEach(i=>{const t=T(xs[i],y3+1460,'busy!',{size:60,fill:RED});t.setAttribute('transform',`rotate(${i?6:-6} ${xs[i]} ${y3+1450})`);pop(t,13.35+i*0.05,0.35)});
+  // second envelope comes in
+  const env2=envelope(world);
+  tl.fromTo(env2,{x:540,y:y3+80,opacity:0},{x:540,y:y3+480,opacity:1,duration:0.55,ease:'power2.in'},12.9);
+  tl.to(env2,{x:540,y:y3+1160,duration:0.6,ease:'power2.inOut'},13.65);
+  tl.to(env2,{scale:0.4,opacity:0,duration:0.2},14.15);
+  const tick=grp();P(`M 470 ${y3+1150} L 530 ${y3+1210} L 640 ${y3+1060}`,{stroke:TEAL,strokeWidth:12,roughness:0.9},tick);
+  draw(tick,14.2,0.3);
+  // reply page flies back
+  const page=grp();
+  P('M -60 -80 L 30 -80 L 60 -50 L 60 80 L -60 80 Z',{fill:'#fff',fillStyle:'solid',strokeWidth:4},page);
+  P('M 30 -80 L 30 -50 L 60 -50',{strokeWidth:3},page);
+  [-30,-5,20,45].forEach(yy=>L(-40,yy,40,yy,{strokeWidth:3},page));
+  T(0,125,'HTML',{size:40,font:'Patrick',weight:400},page);
+  tl.fromTo(page,{x:540,y:y3+1150,scale:0.3,opacity:0},{scale:1,opacity:1,duration:0.3,ease:'back.out(2)'},14.5);
+  tl.to(page,{x:880,y:y3+-200,rotation:25,duration:0.9,ease:'power2.in'},14.95);
+  write(T(540,y3+1580,'server ne page wapas bheja',{size:70}),14.6,0.6);
+
+  // ================= SCENE 4 : browser + payoff =================
+  cam(4,15.7);
+  const y4=4*H;
+  const br=grp();
+  R(90,y4+340,900,760,{strokeWidth:5},br);
+  L(90,y4+430,990,y4+430,{strokeWidth:4},br);
+  [140,185,230].forEach((x,i)=>C(x,y4+385,26,{fill:[RED,YEL,TEAL][i],fillStyle:'solid',strokeWidth:2},br));
+  R(280,y4+365,640,44,{strokeWidth:3,roughness:1},br);
+  T(300,y4+398,'google.com',{size:36,font:'Patrick',weight:400,anchor:'start'},br);
+  R(220,y4+700,640,90,{strokeWidth:4,fill:'#fff',fillStyle:'solid'},br);
+  C(810,y4+745,40,{strokeWidth:3},br);L(824,y4+759,842,y4+777,{strokeWidth:3},br);
+  [[260,y4+870,520],[300,y4+930,440],[260,y4+990,580]].forEach(a=>L(a[0],a[1],a[0]+a[2],a[1],{strokeWidth:3,stroke:'#b9ad95'},br));
+  draw(br,16.2,0.9);
+  const lg=T(540,y4+620,'page ready!',{size:110,fill:BLUE});pop(lg,16.85,0.45);
+  write(T(540,y4+1320,'DNS + routing + server',{size:76}),17.1,0.55);
+  write(T(540,y4+1440,'sab 1 second se kam mein',{size:84}),17.55,0.6);
+  hl(230,y4+1423,620,17.55,0.45);
+
+  // ================= SCENE 5 : end card =================
+  cam(5,18.3,0.6);
+  const y5=5*H;
+  const ttl=write(T(540,y5+840,'Reel to Hire',{size:170}),18.75,0.55);
+  const und=grp();P(`M 170 ${y5+890} Q 540 ${y5+940} 910 ${y5+880}`,{stroke:RED,strokeWidth:9,roughness:1.2},und);draw(und,19.1,0.3);
+  write(T(540,y5+1010,'har din ek tech concept, Hinglish mein',{size:56,weight:400}),19.15,0.45);
+  const fol=T(540,y5+1150,'@reeltohire',{size:80,font:'Patrick',weight:400,fill:BLUE});pop(fol,19.45,0.35);
+  const stars=grp();[[180,y5+620],[900,y5+640],[150,y5+1200],[930,y5+1230]].forEach(s=>{
+    P(`M ${s[0]} ${s[1]-34} L ${s[0]+10} ${s[1]-8} L ${s[0]+36} ${s[1]} L ${s[0]+10} ${s[1]+8} L ${s[0]} ${s[1]+34} L ${s[0]-10} ${s[1]+8} L ${s[0]-36} ${s[1]} L ${s[0]-10} ${s[1]-8} Z`,{stroke:YEL,fill:YEL,fillStyle:'solid',strokeWidth:3},stars)});
+  pop(stars,19.3,0.4);
+  tl.to({},{duration:0.01},20.0);
+}
+
+window.setT=function(t,o){tl.seek(t,false);document.getElementById('turb').setAttribute('seed',1+Math.floor((o===undefined?t:o)*8)%5)};
+Promise.all(['700 72px Caveat','400 72px Caveat','72px Patrick'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{build();window.READY=true;setT(0)});
+</script>
+</body></html>

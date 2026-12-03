@@ -1,0 +1,1 @@
+कभी user का se-shun एक ही sur-vur पे चाहिए। तब guard उसे वहीं भेजता है। इसे कहते हैं sti-kee se-shun।

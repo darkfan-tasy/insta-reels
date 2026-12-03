@@ -1,0 +1,127 @@
+# Reel to Hire (@reeltohire) – project handoff  (15 Oct 2026)
+
+Instagram explainer-reels channel: system design / tech-interview concepts in Hinglish, 30–45 s vertical reels.
+Account: @reeltohire, Creator account, category Education. Bio drafted (see chat). Profile photo: Ping mascot.
+
+**Making a new reel? Follow PLAYBOOK.md** (series process, gates, commands). Metrics log: METRICS.md.
+
+## Folder map (~/Repo/insta-reels)
+- brand/ping/            – FINAL mascot "Ping" from Claude Design (README has exact SVG geometry + tokens). Upload assets/ping-avatar-1080.png as profile pic. Transparent mascot for reel overlays.
+- reel01-load-balancer/  – Reel #1 "Load Balancer in 1 minute" (bank-cashier analogy, self-contained, 12 lines). script.py = captions + voice text.
+    build.py   → now built on template/reelkit.py. `python3 build.py voice/<voice>` → index.html; `--preview voice/a voice/b` → preview/; tightened VO in voice/<voice>/_tight/.
+    out/reel01.mp4 = 69.1 s render, Aman ENERGETIC voice at natural speed (16 Oct), REVIEW-reel01.md must/should-fix items applied (new chaos hook, Save CTA,
+      captions at ~65 %, SFX track audio/sfx-aman.wav, camera pushes, bigger centred diagram, sticky + failover diagrams, Ping ?/!/✓ faces).
+      out/reel01-30s.mp4 = earlier 30 s cut.
+    make_voice.sh → placeholder voices from script.py (Piper via voice-tests venv + Mac say Lekha/Rishi).
+    make_voice.sh → Mac `say` voiceover (Lekha hi_IN Devanagari, Rishi en_IN Roman). Voice files in voice/lekha, voice/rishi.
+    assets/gsap.min.js (vendored, works offline). contact-sheet.jpg = key frames.
+    Render: `python3 build.py voice/<voice> && npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/reel01.mp4`
+- voice-tests/           – open-source Hindi TTS comparison (Indic Parler-TTS, Piper, Kokoro). setup_and_sample.sh → samples/NN_engine_voice.wav. VOICE NOT CHOSEN YET.
+- preview/player.html    – browser player used for the live 9:16 preview (claude.ai artifact "Reel to Hire Preview"); loads <reel>/preview/reel-<voice>.html.
+- template/              – REUSABLE REEL KIT (15 Oct): reelkit.py (Ping brand tokens, Ping intro→badge→CTA, blink/ear-flick/antenna-glow,
+                           IG safe zones, pause-synced captions, voice tightening to ~33 s), new_reel.py scaffolder, skeleton/. See template/README.md.
+
+## Reel #1 script (8 lines, Hinglish)
+1 Hook: System design interview se pehle, bas ye 30 second dekh lo. Load Balancer, ekdum simple.
+2 Ek bank, sirf ek cashier, line lambi. 3 Teen aur cashier – customer kis counter pe jaaye?
+4 Gate pe guard → khaali counter = Load Balancer. 5 cashier=servers, customer=requests, guard=LB.
+6 Server down → guard skip karta hai = health check. 7 Round robin, least connections – agli reel.
+8 CTA: Follow karo, roz ek system design concept. Screen shows @reeltohire.
+
+## Open items
+- [x] Voice: Parler "Aman" ENERGETIC take (voice/aman-energetic), normal speed — no tempo-up (user, 15 Oct). build.py defaults to it.
+- [x] Final energetic picks (16 Oct, all 12 lines) → out/reel01.mp4 = 69.1 s, natural speed. Previous 55 s normal-Aman cut kept as out/reel01-aman-normal-55s.mp4.
+- [x] Restyle reel01 to the Ping brand (navy #0A1222/#1A2B4C, cyan #38BDF8 accent; user also wants GREEN for "hired" – e.g. #22C55E for success moments/CTA). Current reel uses yellow #FFD23F – replace.
+- [x] Add Ping as intro/corner badge/reactions (cursor blink, ear flick per README). Ping badge stands alone — no @reeltohire text next to it (user: pet is its own identity); handle only on CTA.
+- [x] Reel #1 now 1 minute & self-contained (user, 15 Oct): bank analogy → round robin → least connections → health check → sticky session → LB failover (active/standby) → interview recap → CTA.
+- [x] Render MP4 (out/reel01.mp4, Lekha placeholder). [ ] Re-render with final voice, post.
+- [ ] Ping expression sheet (?, !, ✓ faces) from designer before using face swaps. Then plan reels 2–10 (round robin, caching, CAP, DB sharding…).
+- Avoid "Claude" in channel name/branding; finance content = no stock tips (SEBI). User works at Groww – check side-income/social policy.
+
+## Voice – FINAL (16 Oct 2026)
+- Voice: Indic Parler-TTS (AI4Bharat, Apache-2.0), speaker "Aman", ENERGETIC description, seed 7, normal speed (no tempo-up; build trims pauses > 0.14 s).
+- Script text for TTS = script.py "mix" field (Hindi in Devanagari; English words in Roman, or in careful Devanagari where that pronounced better). Captions stay Roman Hinglish.
+- Reel01 final takes: reel01-load-balancer/voice/aman-energetic/vo01–vo12.wav (+ voNN.txt = text used). Picks: 1A 4A 5C 6C 7A 8C 9C 10C 11A 12C. Old takes in _old/.
+- Tools: voice-tests/.venv-parler (HF login done, model access granted). Per-reel generator: reel01-load-balancer/make_voice_aman.sh energetic.
+- Lesson: Parler mispronounces some English tech words; for each new reel render risky lines in A (Roman) / C (Devanagari) and pick.
+- Final voiceover preview: reel01-load-balancer/out/voiceover-final-preview.mp3
+
+## 16 Oct 2026 — Reel 01 posted + process
+- Profile: Ping photo, name "Reel to Hire | System Design" set; bio to paste from the app (web save failed).
+- Reel 01 cover out/reel01-cover.png, caption out/reel01-caption.txt; posting Fri 6 PM IST from phone. Metricool brand 7447061 connected.
+- Template upgraded with Reel 01 lessons: skeleton script.py (12-line hook/CTA pattern, mix/mix_c), skeleton make_voice_aman.sh (A/C takes), template/pick_takes.py, template/verify_render.py, template/cover/make_cover.py.
+- Metric check-ins scheduled: Sat 17 Oct and Fri 23 Oct, 6:30 PM IST.
+
+## 16 Oct 2026 — Reel 02 (Caching) v2 after review
+- Script v2: lines 2 and 5-10 rewritten (conversational mandi line; miss = DB read + fill cache; cache-aside as a read flow;
+  TTL only on data that changes + "time to live"; LRU = "least recently used" said out loud; stale data (problem) and
+  invalidate (solution) split into two lines). Old line 2+3 merged.
+- Picks v2: 1C 2A 3C 4C 5C 6C 7A 8C 9C 10C 11C 12C (Anupam, by ear). Pacing: PAUSE_KEEP 0.21, GAP 0.30. Length 73.8 s.
+- review_voice.py render flags accepted/open: L1 FAST (248 wpm, hook — kept), L7 PITCH+FAST (kept 7A by ear after A/C comparison, 16 Oct),
+  L9 FAST (247 wpm, borderline — kept).
+- Tech words to check by ear: caching, cache hit, cache miss, Redis, cache-aside, TTL, LRU eviction, least recently used, stale data, invalidate.
+- Sync recipe (after picks): `python3 -c "import sys; sys.path.insert(0,'../template'); import reelkit as rk, pathlib; [print(i+1, [round(p/rk._dur(f),2) for p in rk._pauses(f)]) for i,f in enumerate(sorted(pathlib.Path('voice/aman-energetic/_tight').glob('vo??.wav')))]"`
+  -> pause fractions per line; put each beat at at(i, f) just after the pause that ends its phrase.
+- New tools: template/review_voice.py (takes + render review), "Make voice.command" / "Render reel.command" double-click launchers.
+- Reel 02 posted Fri 16 Oct 19:52 IST (same day as Reel 01, Anupam's call: show a fast posting rate): https://www.instagram.com/reel/DejvFU6S1iV/
+
+## 21 Oct 2026 — Reel 03 (CAP Theorem) rendered
+- New tension hook ("teen cheezein, milengi sirf do"); railway two-counter analogy; CP = WAIT, AP = double booking.
+- Picks (asr_check.py, first run): 1C 2C 3A 4C 5A 6A 7A 8C 9C 10C 11C 12A. out/reel03.mp4 = 64.8 s, verify OK, REVIEW OK, -13.6 LUFS.
+- Anupam no longer runs Mac commands: Claude double-clicks launchers (Keep Mac awake / Make voice / Check voice / Render reel).
+- Render launcher now runs verify_render with the Parler venv python (system python3 on the Mac has no numpy).
+
+## 21-22 Oct 2026 — Reel 03 voice bake-off + audio fixes
+- Real defects found after an external review: 19/24 line edges clicked (pause trimming cut mid-waveform) -> edge fades in reelkit;
+  per-line loudnorm limiter squashed peaks -> linear gain with -3 dBTP cap; SFX halved and 53 -> 30 cues.
+  (A "clipping" alarm was a measurement error: ffmpeg "-ac 1" downmix adds ~3 dB. verify_render now reads real channels.)
+- Bugs fixed: PAUSE_KEEP change didn't re-trim (cache name now carries it); output name bug made every line play vo12 (B render discarded);
+  launchers edited with sed -i lost exec permission on macOS -> always write a NEW .command file (Render video, Stay awake).
+- Bake-off (lines 1/4/10, blind): Anupam picked ElevenLabs eleven_v3 "Bunty - Punchy, Crisp and Reel King" (library voice, Starter plan $6
+  bought 22 Oct), OmniVoice second (pronunciation bugs; model CC-BY-NC). Key in insta-reels/.env (not in memory).
+- Renders: out/reel03-A.mp4 (Parler, 65.3 s), out/reel03-B-anupam.mp4 (own voice, 72.2 s), out/reel03-C-bunty.mp4 (67.7 s). All pass.
+- Bunty notes: use mix_c (Devanagari) text; re-roll lines Whisper flags (v3 adds/drops words: L5 added "hai", L12 dropped "pehle").
+- 22 Oct 00:25 — C2: whole script in ONE eleven_v3 take with delivery tags (template/elevenlabs_full.py, "ElevenLabs whole.command"),
+  /with-timestamps returns exact per-character times (1126/1126 matched) -> split into lines automatically. Line 1 "कैप" garbled again in
+  v3 (2 of 3 takes) -> spliced the verified r2 take. out/reel03-C2-wholetake.mp4 = 67.4 s, all checks OK. L9 "galat" slightly unclear.
+  Next reel idea: write "CAP" so v3 can't mangle it (e.g. "Cap" + check), and use the timestamps to drive animation beats directly.
+- 22 Oct 00:50 — FINAL out/reel03-C3-final.mp4 (68.7 s, OK). Root cause of the "psh psh" in EVERY version: reelkit pause compression
+  (ffmpeg silenceremove) made 2-6 hard cuts inside each line. Replaced by _compress_pauses(): shorten each pause in its middle +
+  20 ms equal-power crossfade (p3 cache). Confirmed by Anupam's ear on out/voice-processed-v2.mp3. SFX were innocent: pop/tick/buzz/ding
+  back (SFX_KEEP); the automatic per-line whoosh stays off (AUTO_WHOOSH=False).
+  Lesson: when a noise is in every version, bisect the chain by ear (raw -> processed -> render) before changing anything else.
+- 22 Oct 00:56 IST — Reel 03 POSTED (reel03-C3-final.mp4). Check-ins scheduled into this chat: Fri 23 Oct 01:00 IST (+24h), Thu 29 Oct 01:00 IST (+7d).
+
+## 22 Oct 2026 01:15 — Reel 04 (Database Sharding) rendered with pipeline v2
+- Script fixed with an external ChatGPT critique (8 accuracy points, all taken). India Post / PIN-code analogy.
+- Voice: Bunty whole take + timestamps; lines 5, 7 (Hash in Roman), 12 re-rolled after Whisper flags. Animation beats set from the
+  real word timestamps (voice/bunty-full/beats.json). out/reel04.mp4 = 73.2 s, all checks OK, 0 clicks. Cover + caption in out/.
+- Launchers for R04 live in reel03-cap-theorem/ ("R04 1-4 ….command") so Finder doesn't need to change folders.
+- Plan: post ~6 PM IST 22 Oct (Reel 03 went out at 00:56).
+
+## 22 Oct 2026 01:30 — Reel 05 (Consistent Hashing) rendered, pipeline v2
+- ChatGPT critique (10 points, all taken: 3->4 servers = ~75% keys move; no blanket 1/N; vnodes improve but don't guarantee balance).
+- Bunty whole take passed Whisper with no re-rolls; beats from timestamps. out/reel05.mp4 = 68.6 s, OK, cover + caption in out/.
+- New helper: template/split_whole_take.py (stdlib) so "R05 1 voice.command" does generate -> split -> Whisper in one click.
+- 22 Oct ~01:20 IST — Reel 04 POSTED (rush strategy, night slot). Check-ins: Fri 23 Oct 01:20 IST (+24h), Thu 29 Oct 01:20 IST (+7d).
+- 22 Oct ~01:38 IST — Reel 05 POSTED. Check-ins: Fri 23 Oct 01:40 IST (+24h), Thu 29 Oct 01:40 IST (+7d).
+- Mac hygiene: close each launcher's Terminal window when it finishes; one caffeinate window max. Asked Anupam to set Terminal "Close if the shell exited cleanly" + Dock "Prefer tabs: Always".
+- Next in queue: Rate Limiting (Reel 05 CTA promises it).
+
+## 23 Oct 2026 13:45 — Reel 06 (Rate Limiting) rendered, pipeline v2
+- Script: OTP lock-out hook; office-canteen coupon analogy (fixed window -> boundary burst -> sliding window -> token bucket 5 max / +1 per 12 min -> 429 + Retry-After -> API gateway + Redis counter shared by every gateway).
+- Bunty whole take passed Whisper first try (all tech words heard; L2 "ek hi" slightly swallowed, accepted). Beats placed from align.json word starts (F dict in build.py).
+- out/reel06.mp4 = 73.0 s, verify OK (-15.9 LUFS, 0 clipped). Cover + caption in out/. Launchers: reel03-cap-theorem/"R06 1 voice" / "R06 3 render".
+- Bug: scene JS consts named A/B/C/D clashed with the kit's global D (durations) -> whole timeline dead, scenes blank. Use prefixed names (qA…) in scene JS.
+- Finder: background double-click doesn't open launchers; select the row (Kind column) then File > Open.
+- Metricool best-time (benchmark): Fri peak 10-11 AM, then ~5-6 PM.
+- 23 Oct ~13:55 IST — Reel 06 POSTED. Check-ins scheduled into this chat: Sat 24 Oct 14:00 IST (+24h), Fri 30 Oct 14:00 IST (+7d).
+- Next in queue: Message Queues (Reel 06 CTA promises it).
+
+## 23 Oct 2026 14:20 — Reel 07 (Message Queues) rendered
+- Script v2 after ChatGPT review (10 points applied): sync email/SMS/invoice blocks the order response; queue buffers rush (no "crash nahi" promise);
+  ack = done only on "ho gaya", chef leaves -> order back in line; order-ID dedupe = idempotent; RabbitMQ ack vs Kafka log + consumer offset.
+- Voice: Bunty whole take + re-rolls 1=r2, 7=r3, 9=r2 (PICKS.txt; originals in voice/bunty-full/_orig, draft-1 voice in voice/_draft1).
+- out/reel07.mp4 = 73.8 s (over the 70 s target: longer accuracy lines). Draft 1 kept as out/reel07-draft1.mp4. Cover + caption in out/. Not posted yet (Anupam posts later).
+- Launchers: reel03-cap-theorem/"R07 1 voice" / "R07 3 render" / "R07 4 fix lines".
+- Reel 06: "OTP" voiced as "O-OTP" in line 1 — Anupam chose to leave the posted reel as is.

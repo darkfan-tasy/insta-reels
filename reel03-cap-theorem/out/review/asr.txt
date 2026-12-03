@@ -1,0 +1,51 @@
+ 1A FAIL  line 0.92  missing: theorem
+     heard: क्या पर इधी यूँ चीजें मिलेंगी सिर्फ दो, कौन सी दो, इंटर्वियू में यही फसाते हैं।
+ 1C PASS  line 0.98  missing: - ← pick
+     heard: कैप्ट थियोरम तीन चीजें मिलेंगी सिर्फ दो, कौन सी दो? इंटर्वियू में यही फसाते हैं।
+ 2A PASS  line 0.99  missing: -  PITCH
+     heard: सोचो, स्टीशन के दूनों तरफ दो टिकेट काउंटर, इकी ट्रीन और हर बुकिंग फोन पर शेयर होती है।
+ 2C PASS  line 0.99  missing: - ← pick
+     heard: सोचो, स्टेशन के दोनों तरफ दो टिकेट काउंटर, एक ही ट्रेन और हर बुकिंग फोन पे शेयर होती हैं.
+ 3A PASS  line 0.97  missing: - ← pick
+     heard: सिस्टम में counter है servers, seat counter है data और phone line है network.
+ 3C FAIL  line 0.88  missing: servers
+     heard: सिस्टम में काउंटर है सबर्ज, सीट काउंट है डेटा और फोन लाइन है नेटवर्ग.
+ 4A PASS  line 1.00  missing: - ← pick
+     heard: C, Consistency. दोनों काउंटर पे हमेशा latest seat count कहीं से भी पूछो एक ही सही जवाब.
+ 4C PASS  line 0.99  missing: -
+     heard: C consistency, दोनों काउंटर पे हमेशा latest seat count, कहीं से भी पूछो एक ही सही जवाब.
+ 5A PASS  line 1.00  missing: - ← pick
+     heard: A-availability, Counter कभी मना नहीं करता हर customer को जवाब मिलता है तुरंट
+ 5C PASS  line 0.95  missing: -  PITCH
+     heard: Availability, Counter कभी मना नहीं करता हर Customer को जबाब मिलता है तुरंद
+ 6A PASS  line 1.00  missing: - ← pick
+     heard: P-partition tolerance, phone line कट जाए तब भी system चलता रहे.
+ 6C PASS  line 0.94  missing: -
+     heard: P Partition Tolerance, phone line कर जाए, तब भी system चलता रहे।
+ 7A PASS  line 1.00  missing: - ← pick
+     heard: और लाइन कटेगी ही, अलग मशीन्स, अलग जगह नेटवर्क कभी न कभी तूटेगा, इसलिए पी छोड़ नहीं सकते।
+ 7C PASS  line 1.00  missing: -
+     heard: और लाइन कटेगी ही अलग मशीन्स अलग जगह नेटवर्क कभी ना कभी तूटेगा, इसलिए पी छोड़ नहीं सकते।
+ 8A PASS  line 1.00  missing: -  PITCH
+     heard: अब लाइन कटी और आखरी सीट बची है। काउंटर के पास दो ही रास्ते हैं। सोचो तुम क्या करोगे।
+ 8C PASS  line 0.97  missing: - ← pick
+     heard: अब लाइन कटी और आखरी सीट बची है। काउंटर के बास दो ही रास्ते हैं। सोचो तुम क्या करोगे।
+ 9A PASS  line 0.99  missing: -  PITCH
+     heard: पहला booking रूख दो जब तक लाइन ना जुड़े, गलब तिकेट नहीं कटेगा. ये है CP जैसे bank balance.
+ 9C PASS  line 0.95  missing: - ← pick
+     heard: पहला booking रोग दो जब तक लाइन न जुड़े, गलत टिकट नहीं कटेगा, ये है CP जैसे bank balance.
+10A PASS  line 0.99  missing: -
+     heard: दूसरा, booking चालू रखो, बाद में Sink, Risk, Double Booking, ये हैं एपी, जैसे Likes Count.
+10C PASS  line 1.00  missing: - ← pick
+     heard: दूसरा, booking चालू रखो, बाद में sync. रिस्क, double booking. ये है AP जैसे likes count.
+11A PASS  line 0.99  missing: -
+     heard: इंटर्व्यू में बोलो कोई भी दो चुनों गलत है. पार्टिशन पे चोईस है कंसिस्टिंसी या अवेलबिलिटी.
+11C PASS  line 1.00  missing: - ← pick
+     heard: इंटर्व्यू में बोलो, कोई भी दो चुनों गलत है. पार्टिशन पे चॉइस है कंसिस्टेंसी या अवलेबिलिटी.
+12A PASS  line 1.00  missing: - ← pick
+     heard: सेव कर लो, इंटर्वियू से पहले काम आएगा और फॉलो करो रोज एक सिस्टम डिजाइन कंसेप्ट
+12C FAIL  line 0.95  missing: Save
+     heard: सेफ कर लो, इंटेविवीउ से पहले काम आएगा और फॉलो करो रोज एक सिस्टम डिजाइन कॉंसेप्ट.
+
+FLAGGED (no take passed — listen): none
+PICKS: 1C 2C 3A 4A 5A 6A 7A 8C 9C 10C 11C 12A

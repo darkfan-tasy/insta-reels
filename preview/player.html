@@ -1,0 +1,179 @@
+<title>Reel to Hire Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: one 9:16 phone-sized frame filling the screen height; controls float on top and fade while playing */
+  :root {
+    --bg: #060B16;
+    --panel: rgba(16, 22, 38, .86);
+    --line: #26314f;
+    --fg: #eef2fb;
+    --muted: #8d9bc0;
+    --hire: #22c55e;
+    --ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--ui); overflow: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+  #wrap { position: relative; height: 100%; display: grid; place-items: center; }
+  #frame { position: relative; overflow: hidden; border-radius: 18px; background: #0A1222; box-shadow: 0 0 0 1px var(--line); }
+  #frame iframe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  #big { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(5,7,13,.35); border: 0; cursor: pointer; color: var(--fg); }
+  #big span { width: 96px; height: 96px; border-radius: 50%; background: var(--hire); display: grid; place-items: center; box-shadow: 0 10px 40px rgba(34,197,94,.45); }
+  #big svg { width: 38px; height: 38px; margin-left: 6px; fill: #05170c; }
+  #bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(560px, calc(100% - 8px));
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--panel);
+    border: 1px solid var(--line); backdrop-filter: blur(10px); transition: opacity .35s; }
+  body.playing.idle #bar { opacity: 0; }
+  button.ctl { font: 600 13px var(--ui); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+  button.ctl:hover { border-color: var(--muted); }
+  button.ctl:focus-visible, #big:focus-visible, #scrub:focus-visible { outline: 2px solid var(--hire); outline-offset: 2px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { font: 600 13px var(--ui); color: var(--muted); background: transparent; border: 0; padding: 7px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--hire); color: #05170c; }
+  #time { font: 500 12px var(--ui); color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+  #scrub { flex: 1 1 100%; accent-color: var(--hire); height: 18px; }
+  .hint { flex: 1 1 100%; font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+  @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
+</style>
+
+<div id="wrap">
+  <div id="frame">
+    <iframe id="reel" title="Reel preview"></iframe>
+    <button id="big" aria-label="Play reel"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
+  </div>
+  <div id="bar">
+    <button class="ctl" id="play">Play</button>
+    <button class="ctl" id="restart">Restart</button>
+    <div class="seg" role="group" aria-label="Voice">
+
+    </div>
+    <button class="ctl" id="fs">Fullscreen</button>
+    <span id="time">0.0 / 0.0 s</span>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <span class="hint">Space play/pause · R restart · 1/2/3 switch voice · F fullscreen</span>
+  </div>
+</div>
+
+<script>
+// voices to offer: [file suffix in preview/reel-<id>.html, button label]
+const VOICES = [["aman-energetic", "Aman (energetic)"]];
+(() => {
+  const iframe = document.getElementById('reel');
+  const frame = document.getElementById('frame');
+  const big = document.getElementById('big');
+  const playBtn = document.getElementById('play');
+  const timeEl = document.getElementById('time');
+  const scrub = document.getElementById('scrub');
+  let voice = null, tl = null, clips = [], audios = [], total = 0;
+  let playing = false, t = 0, t0 = 0, raf = 0, idleTimer = 0;
+
+  function fit() {
+    const H = window.innerHeight - 8, W = document.getElementById('wrap').clientWidth;
+    const s = Math.min(H / 1920, W / 1080);
+    frame.style.width = 1080 * s + 'px'; frame.style.height = 1920 * s + 'px';
+    iframe.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  function onLoad() {
+    const w = iframe.contentWindow, d = iframe.contentDocument;
+    tl = w.__timelines && w.__timelines.main;
+    const root = d.getElementById('root');
+    total = parseFloat(root.dataset.duration);
+    clips = [...d.querySelectorAll('[data-start]')].filter(el => el !== root && el.tagName !== 'AUDIO')
+      .map(el => ({ el, s: +el.dataset.start, e: +el.dataset.start + +el.dataset.duration }));
+    audios.forEach(a => a.a.pause());
+    audios = [...d.querySelectorAll('audio')].map(el => {
+      const a = new Audio(el.src); a.preload = 'auto';
+      el.remove();
+      return { a, s: +el.dataset.start, e: +el.dataset.start + +el.dataset.duration };
+    });
+    render(t = Math.min(t, total));
+  }
+  let loadedSrc = null;
+  setInterval(() => {
+    try {
+      const w = iframe.contentWindow, d = iframe.contentDocument;
+      const key = d && d.location.href;
+      if (key && key !== loadedSrc && d.getElementById('root') && w.__timelines && w.__timelines.main) {
+        loadedSrc = key; onLoad();
+        if (pendingPlay) { pendingPlay = false; play(); }
+      }
+    } catch (e) { timeEl.textContent = 'Loading…'; }
+  }, 150);
+  let pendingPlay = false;
+
+  function render(time) {
+    if (!tl) return;
+    tl.seek(time, false);
+    for (const c of clips) c.el.style.visibility = (time >= c.s && time < c.e) ? 'visible' : 'hidden';
+    timeEl.textContent = time.toFixed(1) + ' / ' + total.toFixed(1) + ' s';
+    scrub.value = Math.round(time / total * 1000);
+  }
+  function syncAudio(time) {
+    for (const x of audios) {
+      const on = playing && time >= x.s && time < x.e;
+      if (on && x.a.paused) { x.a.currentTime = time - x.s; x.a.play().catch(() => {}); }
+      else if (!on && !x.a.paused) x.a.pause();
+    }
+  }
+  function loop() {
+    t = (performance.now() - t0) / 1000;
+    if (t >= total) { t = total; stop(); render(t); return; }
+    render(t); syncAudio(t);
+    raf = requestAnimationFrame(loop);
+  }
+  function play() {
+    if (!tl) return;
+    if (t >= total) t = 0;
+    playing = true; t0 = performance.now() - t * 1000;
+    document.body.classList.add('playing'); big.hidden = true; playBtn.textContent = 'Pause';
+    raf = requestAnimationFrame(loop); bumpIdle();
+  }
+  function stop() {
+    playing = false; cancelAnimationFrame(raf); syncAudio(t);
+    document.body.classList.remove('playing', 'idle'); big.hidden = false; playBtn.textContent = 'Play';
+  }
+  const toggle = () => playing ? stop() : play();
+  function restart() { t = 0; audios.forEach(x => x.a.pause()); if (playing) { t0 = performance.now(); } else { render(0); play(); } }
+  function setVoice(v) {
+    if (v === voice) return;
+    voice = v; const was = playing; stop(); t = 0;
+    seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    pendingPlay = was; tl = null;
+    iframe.src = 'preview/reel-' + v + '.html';
+  }
+  function bumpIdle() {
+    document.body.classList.remove('idle'); clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => { if (playing) document.body.classList.add('idle'); }, 2200);
+  }
+
+  const seg = document.querySelector('.seg');
+  VOICES.forEach(([id, label]) => {
+    const b = document.createElement('button'); b.textContent = label; b.dataset.v = id;
+    b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => setVoice(id)); seg.appendChild(b);
+  });
+  setVoice(VOICES[0][0]);
+  big.addEventListener('click', play);
+  playBtn.addEventListener('click', toggle);
+  document.getElementById('restart').addEventListener('click', restart);
+
+  document.getElementById('fs').addEventListener('click', () => {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => {});
+  });
+  scrub.addEventListener('input', () => {
+    t = scrub.value / 1000 * total; audios.forEach(x => x.a.pause());
+    if (playing) t0 = performance.now() - t * 1000; else render(t);
+  });
+  window.addEventListener('mousemove', bumpIdle);
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    else if (e.key === 'r' || e.key === 'R') restart();
+    else if (/^[1-9]$/.test(e.key) && VOICES[+e.key - 1]) setVoice(VOICES[+e.key - 1][0]);
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('fs').click();
+  });
+})();
+</script>

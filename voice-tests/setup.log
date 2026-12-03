@@ -1,0 +1,1611 @@
+===== Thu Oct 15 21:29:13 IST 2026 =====
+Using python3.12 (Python 3.12.2)
+Installing espeak-ng…
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:e0088dff5614b39387300136ec7a5f95bf1e07589547245c919524fc9e8b4197
+#=#=#                                                                           ##O#- #                                                                         ##                                                                          2.8%############                                                               17.1%###############################                                            43.1%##############################################                             64.1%###############################################################            87.0%######################################################################### 100.0%
+==> Pouring portable-ruby-4.0.7.arm64_big_sur.bottle.tar.gz
+==> Downloading Homebrew API data
+✔︎ JSON API packages.arm64_tahoe.jws.json
+==> Auto-updated Homebrew!
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+actions-languageserver: Language server for GitHub Actions YAML files
+adrs: Architectural Decision Record tool in Rust
+advai-cli: CLI for managing skills and external CLIs
+agent-manager: Run Claude Code, Codex, OpenCode and other AI coding agents in tmux
+ai-cli: Generate images, video, audio, and text from the terminal
+alevin-fry: Efficient and flexible tool for processing single-cell sequencing data
+all-smi: GPU monitoring tool for NVIDIA/Jetson/Apple Silicon/Tenstorrent
+amy: Nostr client from the Amethyst project
+android-file-transfer-linux: Command-line MTP client for Android and other MTP devices
+ansible@13: Automate deployment, configuration, and upgrading
+apache-arrow-adbc: Cross-language, Arrow-native database access
+apache-arrow-adbc-glib: GLib bindings for Apache Arrow ADBC
+apfel: Apple Intelligence from the command-line, with OpenAi-compatible API server
+apkeep: Command-line tool for downloading APK files from various sources
+apkid: Android application identifier for compilers, packers, and obfuscators
+apm: Dependency manager for AI agent configuration
+arcane-cli: Command-line client for the Arcane Docker management platform
+arf: Modern R console with syntax highlighting and fuzzy search
+asar: SNES assembler for applying patches to ROM images or building ROMs
+asccli: App Store Connect CLI to manage apps, versions, and screenshots
+atomgit-cli: Command-line interface for AtomGit
+aube: Fast Node.js package manager
+auth0: Build, manage and test your Auth0 integrations from the command-line
+avisynthplus: Improved version of the AviSynth frameserver
+awww: Answer to your Wayland Wallpaper Woes
+b4n: Terminal user interface (TUI) for Kubernetes API written in Rust
+backplane-cli: CLI for interacting with the OpenShift Backplane API
+baguette: Headless iOS Simulator manager and host-side input injection for iOS 26
+baml: Programming language for agents
+barman: Backup and Recovery Manager for PostgreSQL
+bashka: Static verification of installation bash scripts
+bashly: Bash command-line framework and CLI generator
+baysor: Bayesian segmentation of imaging-based spatial transcriptomics data
+bbrew: TUI for managing Homebrew, Flatpak, and Mac App Store packages
+beets: Music library manager and tagger
+bend: Language that blocks AI mistakes via proof
+betterglobekey: Reworked Globe key for faster input source switching
+bismark: Bisulfite read mapper and methylation caller
+bitbucket-cli: CLI for Bitbucket Cloud and Data Center
+bittensor: SDK and command-line tool for the Bittensor network
+bluetuith: Cross-platform TUI bluetooth manager
+bomctl: Format-agnostic SBOM tooling for the stages between SBOM generation and analysis
+bracken: Bayesian estimation of species abundance from Kraken output
+btdu: Sampling disk usage profiler for btrfs
+bttf: CLI tool for datetime arithmetic, parsing, formatting and more
+budget-tracker: Feature rich TUI budget tracker app
+buffa: Pure-Rust Protocol Buffers implementation with editions support
+buildkitd: Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit (Daemon)
+bumblebee: Read-only developer endpoint scanner for supply-chain exposure
+bun: Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+cargo-insta: Snapshot testing CLI for Rust
+cargo-mutants: Inject bugs and see if your tests catch them
+cargo-show-asm: Show assembly, LLVM-IR, MIR, and WASM generated for Rust code
+cc-connect: Bridges local AI coding agents to messaging platforms
+cc-switch-cli: All-in-one assistant tool for Claude Code, Codex, Gemini, OpenCode and OpenClaw
+ccmux: Run all your AI coding agents in tmux
+checkpwn: Check Have I Been Pwned and see if it's time for you to change passwords
+checksec: Security feature auditing for ELF binaries and Linux kernels
+chisel-ubuntu: Carve and cut Debian packages into slices
+chopper: Filter and trim long-read sequencing data by quality and length
+chunkah: OCI building tool for content-based layers
+civetweb: C/C++ embeddable web server with optional CGI, SSL and Lua support
+cline: AI-powered coding agent for complex work
+cliphist: Wayland clipboard manager with support for multimedia
+cloudflare-speed-cli: Cloudflare-based speed test with optional TUI
+cloudmonkey: Apache CloudStack CloudMonkey CLI
+coacd: Approximate convex decomposition for 3D meshes with collision-aware concavity
+codeburn: See where your AI coding tokens go - by task, tool, model, and project
+committed: Nitpicking commit history since beabf39
+concord: Terminal user interface client for Discord
+confluence-markdown-exporter: Export Atlassian Confluence pages as Markdown files
+container-use: Dev envs for coding agents. Run multiple agents safely with your stack
+container2wasm: Container to WASM converter
+cozypkg: CLI for managing Cozystack packages
+crip: Tool to extract server certificates
+crit: Your feedback loop with the agent: review plans and code locally
+ctcache: Cache for clang-tidy static analysis results
+ctx7: Manage AI coding skills and documentation context
+cutadapt: Removes adapter sequences from sequencing reads
+cuttlefish: Build compacted de Bruijn graphs from references or reads
+cve-bin-tool: Scans binaries and SBOMs for known vulnerabilities and prepares reports
+cyan: iOS app injector and modifier
+cyclonedx-cli: Tool for analysis and manipulation of CycloneDX SBOMs
+cyclonedx-npm: Creates CycloneDX Software Bill of Materials (SBOM) from npm projects
+cymbal: Language-agnostic code navigation CLI powered by tree-sitter
+dart-sass: Reference implementation of Sass, written in Dart
+dartaotruntime: Command-line tool for running AOT-compiled snapshots of Dart code
+dbx-cli: Command-line interface for DBX database connections, schema, and safe queries
+dbxcli: Command-line tool for Dropbox users and team admins
+ddns-updater: Lightweight universal DDNS Updater program
+deepline: CLI for Deepline data enrichment and durable plays
+defuddle: Extract article content and metadata from web pages
+deja: Predictive ghost-text autosuggestions for zsh
+deja-vu: Local searchable memory over the session histories of coding agents
+delly: Structural variant discovery by paired-end and split-read analysis
+depsguard: Harden package manager configs against supply chain attacks
+dexter-lsp: Elixir LSP optimized for large codebases
+diffle: Keyboard-first diff viewer with LSP support and GitHub integration
+diskwatch: Cross-platform disk diagnostics TUI
+dispenso: High-performance C++ library for parallel programming
+dlpack: Common in-memory tensor structure
+dnsglobe: Global DNS propagation checker TUI
+docker-engine: Pack, ship and run any application as a lightweight container (Daemon)
+doltlite: SQLite fork with Git-style version control via prolly trees
+draw-things-cli: Local inference and LoRA training CLI for Draw Things
+droast: Opinionated Dockerfile linter
+dskditto: Ultra-fast duplicate file finder TUI/GUI
+dtop: Terminal dashboard for Docker monitoring across multiple hosts
+dz6: Fast Vim-inspired TUI hex editor
+eas-cli: Command-line tool for working with Expo Application Services
+ec: TUI 3-way git mergetool
+echtvar: Rapid variant annotation and filtering
+elasticmq: In-memory message queue with an Amazon SQS-compatible interface
+elio: Batteries-included terminal file manager with rich previews
+epics-base: Experimental Physics and Industrial Control System
+erfa: Essential Routines for Fundamental Astronomy
+erlang@28: Programming language for highly scalable real-time systems
+esbmc: Efficient SMT-based context-bounded model checker for C, C++, and Python
+esbonio: Language server for working with Sphinx projects
+et: Remote terminal with IP roaming
+evnx: Comprehensive CLI tool for managing .env files
+expert: Official Elixir Language Server Protocol implementation
+fakecloud: Free, open-source local AWS cloud emulator for integration testing
+faker: Python-based fake data generator
+fallow: Codebase intelligence for TypeScript and JavaScript
+fanficfare: Download fanfiction and original stories as e-books
+far2l-tty: Unix TTY port of FAR Manager v2 (with NetRocks support)
+fastani: Fast whole-genome similarity (ANI) estimation
+fastplong: Ultra-fast preprocessing and quality control for long-read sequencing data
+ffc.h: Single-header C99 accelerated float/double parsing
+ffmpeg@8: Play, record, convert, and stream select audio and video codecs
+filtlong: Quality filtering of long noisy DNA sequencing reads
+flite: Small fast and portable speech synthesis system
+floresta: Lightweight and embeddable Bitcoin client, built for sovereignty
+flowrs: TUI application for Apache Airflow
+fluxcd: Open and extensible continuous delivery solution for Kubernetes
+flyline: Supercharged Bash plugin replacement for readline
+forgecode: AI-enhanced terminal development environment
+forgejo-runner: Official Actions runner for Forgejo instances
+freesasa: Solvent Accessible Surface Area calculations
+fusesoc: Package manager and build abstraction tool for HDL code
+fvm: Manage Flutter SDK versions per project
+fx-agent: Tiny, open, embeddable, native coding agent
+garden: Grow and cultivate collections of Git trees
+gascity: Orchestration-builder SDK for multi-agent coding workflows
+gcc@15: GNU compiler collection
+gcx: CLI for managing Grafana Cloud resources
+gemmi: Macromolecular crystallography library and utilities
+gffcompare: Compare, merge and annotate GFF/GTF transcript files
+ggml: Tensor library for machine learning
+ghcid: Very low feature GHCi based IDE
+ghcitty: Fast, friendly GHCi
+ginkgo: High-performance numerical linear algebra software package
+git-format-staged: Git command to transform staged files using a formatting command
+git-pkgs-brief: Tool that detects and reports a project's toolchain, configuration, and more
+git-pkgs-forge: Go library and CLI for working with git forges
+git-pkgs-proxy: Lightweight caching proxy for package registries
+gita: Manage multiple git repos with sanity
+gittype: CLI code-typing game that turns your source code into typing challenges
+gixy: NGINX configuration static analyzer focused on security
+glci: Run GitLab CI/CD pipelines locally
+gmp-ecm: Elliptic Curve Method for integer factorization
+gnhf: Autonomous agent orchestrator for long-running coding tasks
+go-arch-lint: Architecture linter for Go projects
+go-hass-agent: Native Home Assistant agent for desktop/laptop devices
+go@1.26: Open source programming language to build simple/reliable/efficient software
+godns: Dynamic DNS client with multiple providers support
+goenv@2: Go version management
+gof5: F5 BIG-IP VPN client
+goimapnotify: Execute scripts on IMAP mailbox changes using IDLE
+goleft: Tools for coverage and QC of BAM/CRAM files, including indexcov
+gpk: TUI and CLI that unifies every package manager on the system
+graalvm: JDK distribution with Graal compiler and Native Image
+gss-ntlmssp: NTLM authentication plugin for GSSAPI
+herdr: Agent multiplexer that lives in your terminal
+hermes-agent: Self-improving AI agent that creates skills from experience
+hexapoda: Colorful modal hex editor
+hf-mount: Mount Hugging Face Buckets and repos as local filesystems
+hidapitester: Command-line tool to exercise USB HID devices via HIDAPI
+hister: Self-hosted search engine for your browsing history
+honker: SQLite message queue extension
+hookdeck: Forward webhook events from Hookdeck to a local server
+httpx2: HTTP client library for Python
+humanbound: Adversarial security testing engine, SDK, and CLI for AI agents
+hunk: Review-first terminal diff viewer for agent-authored changesets
+hyphy: Hypothesis testing using Phylogenies
+icestorm: Tools for analyzing and creating Lattice iCE40 FPGA bitstream files
+inshellisense: IDE style command-line auto complete
+ip2location: C library and CLI to geolocate IP addresses
+ipapatch: CLI tool to patch iOS IPA files and their plugins
+iqtree3: Phylogenetics by maximum likelihood
+isponsorblocktv: SponsorBlock client for all YouTube TV clients
+jarl: Just another R linter
+jcode: AI coding agent harness for the terminal
+jsongrep: Query tool for JSON, YAML, TOML, and other structured formats
+just-lsp: Language server for just
+jwt-ui: TUI for decoding and encoding JWT tokens
+k0sctl: Bootstrapping and management tool for k0s clusters
+kata: Local-first, federated issue tracker for humans and coding agents
+kdash: Simple and fast dashboard for Kubernetes
+ketch: Web search and scraping for agents
+keyd: Key remapping daemon for Linux
+kiesel: JavaScript engine written in Zig
+kimi-code: AI coding agent for your terminal
+kotofetch: Small, configurable CLI that displays Japanese quotes in the terminal
+kpt: Toolchain for composing, customizing, and deploying Kubernetes packages
+kubectl-explore: Better kubectl explain with the fuzzy finder
+kubectl-klock: Kubectl plugin to render watch output in a more readable fashion
+kubectl-radar: Missing open-source Kubernetes UI with a built-in MCP server for AI agents
+kubectl-tree: Kubectl plugin to browse Kubernetes object hierarchies as a tree
+kubernetes-cli@1.35: Kubernetes command-line interface
+ladder: Selfhosted alternative to 12ft.io and 1ft.io HTTP web proxies
+lavinmq: Message broker implementing the AMQP 0-9-1 and MQTT protocols
+lazy-tmux: Save all your tmux sessions and lazy restore them
+lazycut: Terminal-based video trimming TUI
+lazymake: Modern TUI for Makefiles
+lazyrsync: Terminal UI for rsync, written in Rust
+leaves: Text-mode disk usage visualization utility
+lfk: Terminal user interface for navigating and managing Kubernetes clusters
+libbcg729: Encoder and decoder of the ITU G.729 Annex A/B speech codec
+libcext: C utility library for Common Pipeline Library (CPL)
+libchardet: Mozilla's Universal Charset Detector C/C++ API
+libheif-plugins: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
+libjaylink: Provide interoperability with JLINK hardware
+libkiwix: Common code base for all Kiwix ports
+libklvanc: VANC Processing Framework
+libmysofa: Reader for AES SOFA files to get better HRTFs
+libpathrs: C-friendly API to make path resolution safer on Linux
+libredwg: DWG utilities
+librefang: Self-hostable operating system for autonomous AI agents
+libyang: YANG data modeling language library
+libyojimbo: Secure client/server network protocol library for multiplayer games
+licensee: Detect under what license a project is distributed
+lief: Library to Instrument Executable Formats
+lief-patchelf: Robust, modern reimplementation of patchelf based on the LIEF
+linecast: Weather, tides, the sun, the moon, and maps, drawn for the terminal
+liquidsoap: Audio and video streaming language
+lisette: Language inspired by Rust that compiles to Go
+livebook-cli: Code notebooks for Elixir developers
+lld@22: LLVM Project Linker
+lldb: Next generation, high-performance debugger
+llvm@22: Next-gen compiler infrastructure
+localsend-cli: Terminal client for sending files between nearby devices
+lunarr: Self-hosted media streaming server and Plex alternative for movies and TV
+m4ri: Library for fast arithmetic with dense matrices over GF(2)
+m4rie: Library for fast arithmetic with dense matrices over GF(2^e), 2<=e<=16
+mado: Fast Markdown linter written in Rust
+mailtrap-local: Local email sandbox with SMTP server, web UI, and JSON API
+maki: Efficient AI coding agent extendable by neovim-like Lua plugins
+mariadb@12.3: Drop-in replacement for MySQL
+marmot: Open-source data catalog exposing metadata to AI agents
+mcp-remote: Remote proxy for Model Context Protocol with OAuth support
+mcpc: Universal command-line client for the Model Context Protocol (MCP)
+mcpsnoop: Transparent proxy and TUI for debugging MCP traffic
+md-tui: Markdown renderer in the terminal written in rust
+memex: Index and search local agent conversation history
+mercury-cli: CLI interface for Mercury banking
+merman-cli: Mermaid.js, but headless, in Rust
+merve: C++ lexer for extracting named exports from CommonJS modules
+miasma: Trap AI web scrapers in an endless poison pit
+mimo-code: AI coding agent with cross-session memory
+miniaudio: Audio playback and capture library
+minibwa: Successor of BWA-MEM for short-read alignment
+miniz: Lossless, high-performance data compression library (zlib/Deflate)
+mips-linux-gnu-binutils: GNU Binutils for mips-linux-gnu cross development
+mkbrr: Is a tool to create, modify and inspect torrent files. Fast
+mktxp: Prometheus Exporter for Mikrotik RouterOS devices
+modal: Client library and CLI for Modal
+models: Fast TUI and CLI for browsing AI models, benchmarks, and coding agents
+modflow6: USGS modular hydrologic model
+morphe: Desktop app and CLI for patching Android apps with Morphe
+mosdepth: Fast BAM/CRAM depth calculation for WGS, exome, or targeted sequencing
+msdf-atlas-gen: Generator of multi-channel signed distance field atlases from fonts
+msdfgen: Multi-channel signed distance field generator
+msgvault: Archive a lifetime of email and chat with offline search and analytics
+mysql-client@9.7: Open source relational database management system
+mysql@9.7: Open source relational database management system
+nanoq: Minimal but speedy quality control and summaries of nanopore reads
+nats: Utility for NATS Server and JetStream administration
+nbytes: Library of byte handling functions extracted from Node.js core
+near: Human-friendly console utility for interacting with NEAR Protocol
+netcode: Secure client/server protocol for multiplayer games built on top of UDP
+nettle@3: Low-level cryptographic library
+netwatch: Cross-platform realtime network diagnostics TUI
+network-doctor: Network troubleshooting TUI
+nextpnr-ice40: Portable FPGA place and route tool for Lattice iCE40
+nfd2nfc: Convert filesystem entry names from NFD to NFC for cross-platform compatibility
+nono: Capability-based sandbox shell for AI agents with OS-enforced isolation
+noodle: Terminal REST client with file-based collections
+ntfs2btrfs: In-place conversion of NTFS filesystem to Btrfs
+nub: Fast TypeScript runtime and package manager that augments Node
+nullhub: Management console for the Null ecosystem
+nvi2: Multibyte fork of the nvi editor for BSD
+oarfish: Long read RNA-seq quantification
+obscura: Headless browser for AI agents and web scraping
+octl: Modern CLI for Outscale
+odinfmt: Formatter for The Odin Programming Language
+officecli: Read, edit, and automate Office documents (.docx, .xlsx, .pptx)
+oh-my-agent: Portable multi-agent harness for .agents-based skills and workflows
+oh-my-reddit: Beautiful Reddit threads, live in your terminal
+ols: Language server for The Odin Programming Language
+open-code-review: AI-powered code review tool with deterministic pipelines and an LLM agent
+opencrabs: Autonomous, self-improving AI agent in a single Rust binary
+opencv@4: Open source computer vision library
+opendoor: CLI for web reconnaissance, directory discovery, and exposure assessment
+openfasttrace: Requirement tracing suite
+openjdk@25: Development kit for the Java programming language
+openkermit: Scriptable network and serial communication for UNIX and VMS
+openlore: Persistent architectural memory and structural cognition for AI coding agents
+openshell: Safe, private runtime for autonomous AI agents
+openspec: Spec-driven development (SDD) for AI coding assistants
+openssl@3.6: Cryptography and SSL/TLS Toolkit
+openssl@4: Cryptography and SSL/TLS Toolkit
+opentimestamps-client: Create and verify OpenTimestamps proofs
+openturns: Probabilistic modelling and uncertainty quantification library
+osctrl-mcp: Fast and efficient osquery management
+osdctl: CLI tool for managed OpenShift clusters
+overturemaps: Python tools for interacting with Overture Maps data
+ovh-ttyrec: Enhanced (but compatible) version of the classic ttyrec
+oxvg: Fastest SVG toolchain for optimisation, minification, linting, and actions
+packslip: Signed release manifest for vendor binaries
+paml: Phylogenetic analyses of DNA or protein sequences using maximum likelihood
+panache: Language server, formatter, and linter for Markdown, Quarto, and R Markdown
+paneru: Sliding, tiling window manager for MacOS
+pay: HTTP client that automatically handles 402 Payment Required
+pdf.tocgen: CLI toolset to generate table of contents for PDF files automatically
+pear: Peer-to-peer application runtime
+peekaboo: macOS screen capture, accessibility inspection and UI automation
+percona-server@8.4: Drop-in MySQL replacement
+perlnavigator: Perl language server
+pet: Simple command-line snippet manager
+pg_activity: Top-like interactive monitoring tool for PostgreSQL server activity
+photocraft-cli: Headless PhotoCraft engine to convert, inspect and batch-edit images
+phpantom-lsp: Fast PHP language server written in Rust
+pipewire-gstreamer: GStreamer Plugin for PipeWire
+pitchfork: CLI for managing daemons with a focus on developer experience
+pixivbiu: Pixiv client. Easy to search, browse, and download artworks
+pixtuoid: Terminal pixel-art office for AI coding agents
+pkgsite: Documentation server for Go packages
+planetiler: Flexible tool to build planet-scale vector tilesets from OpenStreetMap data fast
+plink-ng: Whole-genome association analysis toolset (PLINK 2.0)
+plink1: Whole-genome association analysis toolset
+plutosvg: Tiny SVG rendering library in C
+pnpm@10: Fast, disk space efficient package manager
+pnpm@11: Fast, disk space efficient package manager
+pocket-id: Open-source identity provider for secure user authentication
+podcast-dl: CLI for downloading and archiving podcasts
+pomerium: Identity and context-aware access proxy
+poppler-qt6: PDF rendering library (based on the xpdf-3.0 code base)
+portless: Replace port numbers with stable, named local URLs for humans and agents
+portop: Terminal UI showing which processes are using TCP and UDP ports
+powershell: Command-line shell and scripting language
+proton-pass-cli: Command-line interface for Proton Pass
+proxelar: Man-in-the-Middle proxy for HTTP/HTTPS traffic
+prrte: PMIx Reference RunTime Environment
+pup: CLI companion with 200+ commands across 33+ Datadog products
+pv-migrate: CLI tool to migrate or backup/restore Kubernetes persistent volumes
+pypy3.11: Implementation of Python 3 in Python
+pypy3.12: Implementation of Python 3 in Python
+pythia: Monte Carlo event generator
+python-gdbm@3.15: Python interface to gdbm
+python-tk@3.15: Python interface to Tcl/Tk
+python@3.15: Interpreted, interactive, object-oriented programming language
+qdl: Flash firmware on Qualcomm-based devices via USB Emergency Download (EDL) mode
+qobine-tui: Tui player for Qobuz
+qobine-web: Server and web based player for Qobuz
+qtcanvaspainter: Accelerated 2D painting solution for Qt Quick and QRhi-based render targets
+qttasktree: General purpose library for asynchronous task execution
+quickjs-ng: QuickJS, the Next Generation: a mighty JavaScript engine
+quien: Better WHOIS and domain intelligence toolkit
+rabbitmqadmin: Command-line tool for RabbitMQ that uses the HTTP API
+rammap: Extensible and performant aligner and read mapper
+rancher-machine: Machine management for a container-centric world
+rapid-mlx: Fast local AI engine for Apple Silicon with an OpenAI-compatible API
+ratty: GPU-rendered terminal emulator with inline 3D graphics
+rawtoaces: Utility for converting camera RAW image files to ACES
+readwise-cli: Command-line interface for Readwise and Reader
+redli: Humane alternative to redis-cli with TLS support
+regenie: Whole genome regression modelling of large genome-wide association studies
+reliable: Simple packet acknowledgement system for UDP-based protocols
+resticprofile: Configuration profiles manager and scheduler for restic backup
+rmux: Terminal multiplexer with a tmux-style CLI and daemon runtime
+robot-framework-robocop: Static code analysis tool (linter) and code formatter for Robot Framework
+robotcode: Ultimate Robot Framework Toolset
+rocq-micromega-plugin: Micromega decision procedures plugin for the Rocq prover
+rpiboot: Raspberry Pi USB boot tool for Compute Modules
+rtp2httpd: Multicast RTP/RTSP-to-HTTP converter with web player and status dashboard
+rubocop: Ruby static code analyzer and formatter, based on the community Ruby style guide
+rumbledb: JSONiq and XQuery query engine on Apache Spark
+rura: Interactive TUI scratchpad for building shell pipelines
+rust-wasm: Rust standard library and sysroot for WebAssembly targets
+rustnet: Cross-platform network monitoring terminal UI with deep packet inspection
+rustpython: Python Interpreter written in Rust
+rustqc: Fast genomics quality control tools for sequencing data
+rvvm: RISC-V Virtual Machine
+sabiql: Fast, safe-by-design, driverless, Vim-first DB TUI with ER diagrams
+sac: Seismic Analysis Code, Community Edition
+safestringlib: Safe string operations and memory routines
+salmon: Transcript-level quantification from RNA-seq reads
+sanity: Command-line interface for Sanity
+sarif-fmt: Pretty print SARIF files to easy human readable output
+satellite-tracker: Terminal-based real-time satellite tracking and orbit prediction application
+sbom-utility: Tool to validate, analyze, query and edit Software Bills of Materials (SBOMs)
+scala-cli: Scala language runner and build tool
+scrutineer: Security through scrutiny
+sdl2-compat: SDL2 compatibility layer that uses SDL3 behind the scenes
+sdl3_mixer: Sample multi-channel audio mixer library
+sdl3_net: Simple cross-platform wrapper over TCP/IP sockets
+sdl3_sound: Abstract soundfile decoder
+sdrmm: Modular, client-server software-defined radio
+sem-cli: Semantic version control CLI with entity-level diffs and blame
+seqwish: Alignment to variation graph inducer
+serialize: Single-header bitpacking serializer for C++ aimed at game networking
+sheets: Terminal based spreadsheet tool
+shpool: Persistent shell session manager
+skillspector: Security scanner for AI agent skills
+skip: Tool for building Swift apps for Android
+skm: Simple and powerful SSH keys manager
+slint-compiler: Compiler for the Slint UI markup language
+slint-cpp: C++ library and headers for the Slint UI toolkit
+smbclient-ng: Fast and user friendly way to interact with SMB shares
+smithery-cli: Install and list Model Context Protocol servers from Smithery
+smlnj: Compiler and programming system for Standard ML
+sniffles: Structural variant caller for long-read sequencing data
+snx-rs: Open-source client for Check Point VPN tunnels
+soar: Fast, modern package manager for Static Binaries, Portable Formats and more
+socktainer: Docker-compatible REST API on top of Apple container
+sofka: Kubernetes TUI, reimagined in Rust
+sol2: C++ <-> Lua API wrapper with advanced features and top notch performance
+solod: Strict subset of Go with transpiler that translates to regular C
+somalier: Relatedness, QC and ancestry checks from BAM/CRAM/VCF
+speech: On-device speech toolkit for Apple Silicon: ASR, TTS, VAD, diarization
+speedtest-go: CLI and Go API to Test Internet Speed using speedtest.net
+spicedb: Open Source, Google Zanzibar-inspired database
+splitrail: Real-time token usage tracker and cost monitor for CLI coding agents
+spoa: SIMD partial order alignment tool/library
+stellar-xdr: Stellar command-line tool for encoding/decoding XDR for the Stellar network
+summarize: Multi-modal AI tool to extract and summarize content
+svlang: SystemVerilog compiler and language services
+swgp-go: Simple WireGuard proxy with minimal overhead for WireGuard traffic
+systemd-lsp: Language server for systemd unit files
+syswatch: Cross-platform system diagnostics TUI
+t2sz: Compress a file into a seekable zstd with per-file seeking for tar archives
+tailcat: Netcat-like tool over Tailscale's data plane, without its control plane
+taoup: Tao of Unix Programming with Ruby-powered ANSI-colored fortunes
+taproom: Interactive TUI for Homebrew
+tcltls: OpenSSL extension to Tcl
+tdf: TUI-based PDF viewer
+tele: Keyboard-first Telegram client for the terminal, written in Go
+telegram-send: Command-line tool to send Telegram messages
+termaid: Render Mermaid diagrams in the terminal
+tfswitch: Command-line tool to switch between Terraform versions
+tgrep: Trigram-indexed grep for fast regex search in large codebases
+threatdeck: TUI threat intelligence monitoring and alerting platform
+tini: Tiny but valid init for containers
+tinycbor: Concise Binary Object Representation (CBOR) Library
+tinyframe: Minimalistic library for reading and writing the Frame Streams protocol
+tinyice: Modern, all-in-one Icecast-compatible audio/video streaming server
+tirith: Detect terminal injection, homograph, and pipe-to-shell attacks
+titus: High-performance secrets scanner
+tmux-fingers: Copy pasting in terminal with vimium/vimperator like hints
+topicctl: Declarative Kafka topic management
+torf-cli: CLI tool for creating, reading and editing torrent files
+tpack: Drop-in replacement for tmux-plugin-manager (tpm) with a TUI
+tracy-genomics: Basecalling, alignment, assembly and deconvolution of Sanger chromatograms
+trealla-prolog: Compact and efficient ISO Prolog interpreter written in plain old C
+treehouse: Manage worktrees without managing worktrees
+trim-galore: Quality and adapter trimming for FastQ sequencing reads
+try: Quickly manage and navigate project directories for experiments
+tsshd: UDP-based SSH server with roaming support
+tsuzuri: Block-based Markdown notebook for the terminal
+ttl: Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment
+tubeup: Use yt-dlp to download video/metadata and upload to the Internet Archive
+tuicr: Code review TUI with vim keybindings
+tunnelite: Secure tunneling to local applications
+tuxedo: Fast, keyboard-driven terminal UI for todo.txt
+typdiff: Diff tool that generates Typst documents highlighting differences between inputs
+tytanic: Test runner for Typst projects
+uavs3d: AVS3 decoder which supports AVS3-P2 baseline profile
+unixcw: Morse code tutor and command-line tools
+unordered_dense: Hashmap and hashset based on robin-hood backward shift deletion
+unuran: UNU.RAN - Universal Non-Uniform RANdom number generator
+upterm: Instant terminal sharing
+usbtree: Live USB device tree in your terminal
+utiluti: macOS command-line tool to work with default apps
+vapoursynth-bestsource: Audio/video source and FFmpeg wrapper
+vapoursynth-bm3d: BM3D denoising filter for VapourSynth
+vapoursynth-descale: VapourSynth plugin to undo upscaling
+vapoursynth-vszip: VapourSynth Zig Image Process
+vcfanno: Annotate a VCF with other VCFs/BEDs/tabixed files
+vcfexpress: Filter and format VCF/BCF files with Lua expressions
+vcflib: C++ library and cmdline tools for parsing and manipulating VCF files
+vdt: Math library of fast, approximate and vectorisable trascendental functions
+vi-sql: Terminal UI for SQL databases
+vim-classic: Vim 8 long term support version with no LLM-generated code
+virglrenderer: VirGL virtual OpenGL renderer
+virtiofsd: Vhost-user virtio-fs device backend written in Rust
+vite-plus: Unified toolchain and entry point for web development
+vortix: Terminal UI for WireGuard and OpenVPN with live telemetry and leak guarding
+vs-preview: Previewer for VapourSynth scripts
+vsview: Next-generation VapourSynth previewer
+vtzero: Minimalist vector tile decoder and encoder in C++
+vulcain: Fast and idiomatic client-driven REST APIs
+vuls: Agentless Vulnerability Scanner for Linux/FreeBSD
+wavemon: Ncurses-based monitoring application for wireless network devices on Linux
+weave: Entity-level semantic merge driver for Git using tree-sitter
+webfont: Generator of fonts from SVG icons, with TTF encoding and WOFF/WOFF2 decoding
+wgsl-analyzer: Language server implementation for WGSL and WESL
+wild: Very fast linker for Linux
+wireplumber: Session / policy manager implementation for PipeWire
+wl-clipboard: Command-line copy/paste utilities for Wayland
+wmbusmeters: Read wired or wireless mbus protocol to acquire utility meter readings
+workmux: Git worktrees + tmux windows for zero-friction parallel dev
+worm-scraper: Scrape Worm, Ward, and Glow-worm web serials into EPUB ebooks
+woxi: Interpreter for a subset of the Wolfram Language
+wtype: Xdotool type for wayland
+wx-cli: WeChat 4.x local data CLI with daemon architecture
+xcursorgen: Create an X cursor file from a collection of PNG images
+xevd: Very fast Essential Video Decoder, MPEG-5 EVC (Essential Video Coding)
+xeve: Very fast Essential Video Encoder, MPEG-5 EVC (Essential Video Coding)
+xgrammar: Structured generation and reasoning engine for LLMs
+xmedcon: Medical image conversion toolkit
+xwpe: Borland-style IDE clone with LSP/DAP support (terminal UI)
+yelp-xsl: Document transformations from Yelp
+zapp: Flash ZSA keyboards from your terminal
+zero: Terminal coding agent you own
+zerolang: Programming language for agents with explicit effects and predictable memory
+zfp: Compressed numerical arrays that support high-speed random access
+zig@0.15: Programming language designed for robustness, optimality, and clarity
+zig@0.16: Programming language designed for robustness, optimality, and clarity
+zot: Lightweight coding agent harness written in Go
+zsh-patina: Blazingly fast Zsh syntax highlighter
+zsign: Cross-platform codesigning tool for iOS apps
+zvbi: Vertical Blanking Interval (VBI) decoding library
+zxc: High-performance asymmetric lossless compression library
+zycore-c: Zyan Core Library for C
+==> New Casks
+8bitdo-firmware-updater: Firmware updater for 8BitDo controllers
+activitywatch@beta: Time tracker
+activitywatch@experimental: Time tracker
+adrafinil: Keep your computer awake while AI coding agents are working
+afterglow: Classic After Dark screen savers emulator
+agentide: IDE for agent-based development
+agentiloop-agent: Autonomous agent
+agentsmesh: AI agent workforce platform
+agentsview: Browse, search and analyse your past AI coding sessions
+airi: AI companion and VTuber application
+airstats: Menu bar system monitor
+airsync: Continuity tools for use with Android devices
+altar-ai: AI-powered meeting assistant
+altersend: Secure, peer-to-peer file transfer app
+amethyst-nostr: Nostr client
+amore: App distribution platform with Sparkle, code signing, and notarization
+amp-app: Coding agent and development environment
+anarlog: AI notepad for meetings
+android-cli: Command-line interface for Android app development with AI agents
+android-performance-analyzer: Toolchain for profiling apps and games
+annotate: Keyboard-driven screen annotation tool
+antigravity-cli: Terminal interface for Antigravity agents
+antigravity-ide: AI Coding Agent IDE
+aphera: Raw photo editing software
+appgridmac: AI-assisted Launchpad replacement
+arcbox: Runtime for containers, Linux virtual machines, and AI agent sandboxes
+argo-books: Accounting software for small businesses
+ariax: Aria2 download manager
+arm-performix: Performance analysis toolkit for Arm server and cloud environments
+artcraft: Video crafting engine
+aside: Web browser with built-in AI assistant
+atlas-app: Source control for coding agents
+atoll: Dynamic Island for the MacBook notch
+atomcode: Open-source terminal AI coding agent
+audacity@3: Multi-track audio editor and recorder
+auto-subs: Subtitle generator for audio and video files
+auto-tune-central: Software download manager for Antares products
+azure-cli: Microsoft Azure CLI 2.0
+backblaze-restore: Computer backup restore client
+baoliandeng: VPN proxy powered by Mihomo (Clash Meta)
+baseline: Automate onboardings by installing apps and running scripts
+bb: IDE for running and orchestrating coding agents
+betteraudio: Per-app volume, EQ and audio device control
+bettercmdtab: Replacement for the built-in Cmd+Tab app switcher
+bettercmdtab@beta: Replacement for the built-in Cmd+Tab app switcher
+bettermacwidgets: Live-animated widgets that sit on the desktop
+bifrost: Samsung firmware downloader
+billy: Invoice manager
+biscotti: Private meeting transcription
+bitmuse: Bit-perfect music player for local hi-res libraries
+block-buzz: Workspace for humans and AI agents
+bramble: Password manager
+brave-origin: Privacy-focused web browser
+brave-origin@beta: Privacy-focused web browser
+brave-origin@nightly: Privacy-focused web browser
+buholaunchpad: Launchpad alternative
+buildin: Collaborative workspace for notes, documents and wikis
+cadcraft: Computer-aided design and drafting tool
+cadran: Desktop clock rendered behind your icons
+caldera-amp: Headless player for Plex music servers
+caldigit-usb-hub-support-driver: Apple SuperDrive, Apple Keyboard, and Improved iPhone/iPad Charging
+calyx: Terminal for running and supervising coding agents
+canario: Terminal emulator
+capso: Screenshot and screen recording tool
+capsomnia: Utility that keeps your computer awake with the lid closed
+caskhub: Native GUI for Homebrew casks
+cate: Infinite zoomable canvas with editor, terminal, and browser panels
+cavalry: Procedural motion design and animation software
+cc-pocket: Remote client for Codex and Claude coding agents
+cc-switch: Configuration manager for AI coding agents
+changes: Git GUI
+channel-works: AI Business OS for customer support, analytics, collaboration, and marketing
+chatgpt-classic: OpenAI's previous ChatGPT desktop app
+chiri: CalDAV-compatible task management app
+choragus: Sonos controller
+chronoid: Automatic time tracker and productivity insights app
+clarc: Desktop client for Claude Code
+clarify: Autonomous CRM
+claude-code@latest: Terminal-based AI coding assistant
+claude-status-bar: Menu bar status indicator for Claude Code
+claudoscope: Menu bar dashboard for Claude Code sessions
+clawd-on-desk: Desktop pet that reacts to AI coding agents
+cleanmymac-cli: Command-line interface for CleanMyMac
+clearance: Markdown viewer and editor
+clickshare: Client for wireless screen sharing with Barco conferencing systems
+cline-app: AI coding agent
+cmtrace-open: Log viewer for ConfigMgr, Intune, and Windows diagnostic logs
+codexia: GUI and toolkit for Codex CLI and Claude Code
+colamd: Markdown editor
+copilot-language-server: Language Server Protocol server for GitHub Copilot
+cotypist: System-wide AI autocomplete
+craft-agents: AI assistant for connecting and working across data sources
+crest: Notch utility with widgets
+crest-browser: Open-source web browser
+crisp: Menu bar display manager: DDC brightness, HiDPI, presets, virtual displays
+ctivo: Download and convert Tivo shows
+cuadriver: Background desktop automation driver for AI agents
+cyd: Archive and delete your data on social media platforms
+davit: GUI for Apple's container CLI
+db-pro: Query, explore, and manage your databases with built-in AI
+dbeaverteam: Universal database tool and SQL client
+dbvr: Lightweight CLI tool for running database operations
+dbx: Database management tool
+deckcraft: Presentation editor
+deepseek-harness: Plugin-based AI agent desktop application
+degr: Temperature and clock screensaver
+designcraft: Page layout and publishing tool
+deviceshelf: Scanner for devices, open ports and security risks on the local network
+devin-cli: Coding agent with Devin Cloud integration
+dfu-blaster-pro: Utility to put Apple silicon Macs into DFU mode for restore
+diskboard: Disk benchmark and S.M.A.R.T. health monitor
+distill-web-monitor: Monitor webpages for changes
+diversion: Cloud-native version control CLI and agent
+diversion-app: Desktop app for Diversion version control
+dnclient-server: Peer-to-peer VPN client daemon for managed nebula networks
+dockdoor-pro: Dock replacement with widgets, profiles and window previews
+dockspace: Widgets for your dock
+dotnet-reactor: .NET code protection and obfuscation tool
+doubaoime: Chinese input method with voice input and intelligent suggestions
+droppy: Drag and drop file shelf
+ds4-control: Menu bar pane for DeepSeek V4 via DwarfStar
+duo-desktop: Endpoint health checks for Duo-protected applications
+dusklight: Reverse-engineered reimplementation of Twilight Princess
+dwellclick: Assistive app for clicking without physically pressing a mouse button
+easydmg: One click DMG installs
+easymac-cleaner: Cleaning, privacy, and system optimisation utility
+eez-studio: Visual tool for GUI development and T&M automation
+effectcraft: Motion graphics and visual effects compositor
+equibop: Custom Discord App
+esphome-device-builder: Desktop app to create, edit and install your ESPHome device configurations
+eurkey-next: Keyboard layout for Europeans, coders, and translators
+executor: Tool discovery and execution layer for AI agents
+exo: Run AI models locally across multiple devices
+facescreen: Camera and text overlay for presentations and screen sharing
+factory: Native AI agent interface to build, manage, and ship software by Factory
+fidelity-trader+: Trading platform
+figcraft: Interface design and prototyping tool
+filmcraft: Video editor
+fl-studio: Digital audio production application
+flick: Radial command wheel triggered by holding a key and flicking the mouse
+flow5: Potential flow solver for preliminary aerodynamic and hydrofoil design
+fluidvoice: Offline voice-to-text dictation app with AI enhancement
+fluxer: Chat for friends, groups, and communities with text, voice, and video
+font-akt
+font-alien-block
+font-annotationmono-nerd-font
+font-aptos
+font-asap-sharp
+font-bjcree
+font-caacupe-one
+font-clarity-city
+font-estedad
+font-finlandica-headline
+font-finlandica-text
+font-geist-pixel
+font-geomini
+font-ghanachocolate
+font-google-sans
+font-google-sans-flex
+font-googlesanscode-nerd-font
+font-hibur-mono
+font-ioskeley-mono
+font-ioskeley-mono-term-nerd-font
+font-isometra
+font-jetendard
+font-kripa
+font-lexica-ultralegible
+font-libre-caslon-condensed
+font-luciole
+font-m-plus-u
+font-miranda-sans
+font-montenegrin-gothic-one
+font-nebula-sans
+font-nevermind
+font-nexon-bazzi
+font-nexon-football-gothic
+font-nexon-kart-gothic
+font-nexon-lv1-gothic
+font-nexon-lv2-gothic
+font-nexon-maplestory
+font-paper-mono
+font-paperlogy
+font-pennstander
+font-pliant
+font-pyeojin-gothic
+font-saira-stencil
+font-scoutie-sans
+font-selawik
+font-strichpunkt-sans
+font-suite
+font-tiny5-duo
+font-valley-sans
+font-xiaolai
+font-xiaolai-mono
+font-xmind
+font-yuyu
+font-yuyu-short
+forel: Rule-based file automation
+gamehub: Compatibility layer for running Windows and Steam games
+gamemaker@beta: Complete development tool for making 2D games
+gamemaker@lts: Complete development tool for making 2D games
+general-software-fresh: Short-term memory for screenshots, downloads, clipboard, and desktop files
+genoffice: Open-source AI office suite
+geolibre: GIS platform
+ghost-downloader: Cross-platform multithreaded download manager
+ghostex: Workspace for running and reviewing multiple CLI coding agents
+ghostpepper: Speech-to-text and meeting transcription tool
+ghostvm: Native macOS Virtual Machines for Apple Silicon
+gitcomet: Git GUI
+gitdifferent: Git client built around a three-way merge tool
+github-copilot-app: Native client for GitHub Copilot
+glean: Workplace search and AI assistant
+gloomberb: Finance terminal
+gnome: Menu bar GIF search and creation tool
+go2tv: Cast media files to Smart TVs and Chromecast devices
+google-gemini: Native desktop AI assistant from Google
+gopher64: N64 emulator
+gram: Code editor focused on stability, without AI, subscriptions, or telemetry
+greensignal: Pre-call check for camera, microphone, speaker, and network quality
+gridcraft: Spreadsheet editor
+grok-bot: AI teammates that work across your apps and tools
+grok-build: Extensible coding agent for the terminal
+groove-omnidialer: Outbound sales dialer for making and managing calls
+hagimimonitordirect: Menu bar monitor for system performance and hardware
+happ: Platform for building proxies to bypass network restrictions
+harper-desktop: Grammar checker for developers
+harvest: Time tracking application
+headroom: Reduce token usage for Claude Code and Codex
+hermes-desktop: Open-source desktop AI agent
+highball: Tool to run Windows games
+hive-app: AI agent orchestrator for parallel coding across projects
+hol-guard: Local-first runtime firewall for AI coding agents
+holst: Online whiteboard for team collaboration
+homebrew-app: Homebrew's official GUI
+hop: View and edit HWP documents
+hoptodesk: Remote desktop and remote support tool with end-to-end encryption
+ibm-notifier: Agent that displays custom notifications and alerts to end users
+ideashell: AI partner for notes, voice, and to-dos
+ideashell-cn: AI partner for notes, voice, and to-dos (China edition)
+idevice-pair: Generate pair records for iOS devices
+incident-io: Incident management platform
+incy: Proxy client
+input0: Voice input tool with AI transcription
+intellij-idea-oss: Open-source edition of IntelliJ IDEA
+intiface-central: Frontend application for the Buttplug sex toy control library
+iplay: Multimedia player
+itermcompanion: Pairs iTerm2 with the iTerm2 Companion iPhone app
+itsypad: Tiny, fast scratchpad and clipboard manager
+jetbrains-air: Agentic development environment
+jiba: Apple Music metadata localisation tool
+jlcone: Desktop client for JLCPCB quoting, ordering and order tracking
+jpki: Digital signature and authentication client for the My Number Card (JPKI)
+juicy: Menu bar battery monitor with custom charge alerts and health tracking
+kde-connect: Communicate with your handheld devices
+keeperdb: Database management tool for Postgres, MySQL, SQLite, MSSQL, Oracle, Redshift
+keychron-assistant: Companion app for Keychron Launcher's Quick Start feature
+keyecho: Mechanical keyboard sounds for every keystroke
+keyscreen: Show key presses on screen
+keyty: Keyboard and mouse input visualizer
+kirocrew: Persistent AI development workspace with multi-agent support
+kkterm: Local-first administration workspace for terminals, SSH, and SFTP
+koe: Zero-GUI voice input tool
+koharu: ML-powered manga translator
+koreader: Document viewer for e-ink devices
+langdock: Platform for AI Adoption
+leigod: Game network accelerator
+lemonade-server: Local LLM server with GPU and NPU acceleration
+libation: Audible audiobook manager and liberator
+libifd-cyberjack: Driver for REINER SCT cyberJack smart card readers
+lightcraft: Photo library manager and raw image developer
+linguax: Menu-bar utility for third-party mice with smooth scrolling and mapping
+littlebird: AI assistant that captures meetings and work context
+lm-studio-bionic: AI agent for working with open models
+local-studio: Local workstation for running and managing language models
+lody: Share coding agent sessions across desktop and mobile
+logseq-og: Privacy-first, open-source platform for knowledge sharing and management
+look: Keyboard-first local launcher
+ltx-desktop: Desktop app for generating videos with LTX models
+lumide: Agent-native code editor
+luna-display: Use your iPad as a wireless second display
+luna-secondary: Turn a computer or tablet into a second display
+mac-performance-monitor: Menu bar performance monitor with recorded history and analytics
+mac-sai: System cleaner, optimiser, and malware scanner
+macmd-viewer: Markdown viewer with QuickLook and Mermaid support
+macparakeet: Local speech-to-text, transcription, and meeting recording
+macshot: Screenshot and screen recording tool
+macshot-offline: Screenshot and screen recording tool without upload integrations
+mactools: Menu bar toolbox
+maestri: Canvas for agent orchestration
+mangodisk: Disk cleaner and storage analyser
+manus: AI agent for automating local computer workflows
+manus-cue: Personal AI agents with their own identities
+markdown-preview: Markdown previewer with bundled Quick Look extension
+markpad: Markdown viewer and editor
+markviewer: Minimal markdown editor
+mcplinker: Manage and sync MCP server configurations across AI clients
+mdhero: Markdown viewer and editor
+meetily: Meeting transcription and analysis application
+meetingrecorder: Recorder for meetings capturing mic and system audio
+mend: Application security scanning CLI
+meta-quest-remote-desktop: Remote desktop companion app for Meta Quest headsets
+microsoft-365-copilot: AI-first productivity assistant for Microsoft 365
+microsoft-remote-help: Screen sharing and assistance tool for enterprise IT support
+mindroom: Self-hostable AI stack for multi-user, multi-agent workflows on Matrix
+minmaxcal: Minimal menu bar calendar, maximal full-screen notifications
+mirai: Inference engine for AI models
+mister-plimsoll: Storage volume usage monitoring and fullness notifications
+mole-app: Deep clean, analyze, and optimize app
+monet: Multi-engine mission control for coding agents
+mongrel: Database workbench with terminals, containers, Kubernetes, and API client
+moonfin: Media streaming client for Jellyfin and Emby
+motrix@beta: Open-source download manager
+muesli: Local-first dictation and meeting transcription
+mujoco: General purpose physics engine
+muse-code: Interactive terminal coding agent
+napari: Multi-dimensional image viewer for Python
+nativ: Run AI models locally
+navigator: Companion app for ZSA's Navigator trackpad
+neodisk: Read-only disk space visualiser
+neon-vision-editor: Native code and text editor
+network-weather: Network diagnostics tool
+nextdns-app: Encrypted DNS client with ad and tracker blocking
+nextpad++: Unofficial native port of Notepad++
+nimbalyst: Visual workspace for building with Codex and Claude Code
+nodeterm: Node-based terminal manager for terminals and coding agents on a canvas
+notchi: Notch companion for Claude Code
+notion-cli: Command-line interface for Notion
+nuphyio: Keyboard configurator for NuPhy devices
+nvidia-pair: Local inference router for a group of compatible computers
+nvidia-sync: Utility for launching applications and containers on remote Linux systems
+ob-xf: Virtual analog synthesizer
+ollama-binary: Get up and running with large language models locally
+omniwm: Tiling window manager
+onexrayse: Cross-platform Xray-core client
+onit-sidekick: AI chat panel
+open-design: Local-first, agent-native design tool
+open-island: Native companion app for AI coding agents
+open-science: AI research workbench with scientific agents and notebooks
+open-webui: Desktop application for Open WebUI
+openchamber: Desktop and web interface for OpenCode AI agent
+openclip: Instant actions for selected text
+opendisk: Disk space analyser
+opendisplay: Second-display utility for iPhone and iPad over USB and Wi-Fi
+openhuman: Personal AI assistant with local memory and integrations
+openin: Route links, emails, and files to your preferred apps
+openlogi: Local-first alternative to Logitech Options+ for HID++ devices
+openpencil: Open-source design editor compatible with Figma
+openplc-editor: IDE for creating programs for the OpenPLC Runtime
+openusage: AI usage tracker for Cursor, Claude Code, Codex, Copilot and more
+openwhispr: Privacy-first voice-to-text dictation with AI agents
+openwork: Unofficial desktop GUI for OpenCode
+orbit: Multiple Google accounts in isolated sessions in one window
+orchard: Native GUI for Apple Containers
+otty: Terminal emulator built for code agents
+overtone-analyzer: Real-time voice spectrum analyzer and audio editor
+owlocr: On-device OCR for screenshots, images, and PDFs
+palmier-pro: Video Editor built for AI
+paper-design: Design tool for creating interfaces and prototypes
+paranoia-file-text-encryption: File and text encryptor with steganography and post-quantum key exchange
+paseo: Self-hosted daemon for AI coding agents
+pastebot@2: Workflow application to improve productivity
+pdfcraft: PDF editor
+perplexity: AI-powered answer engine with Personal Computer agent
+petdex: Desktop pet that reflects coding agent activity
+pgen: PostgreSQL client
+phosphene: Custom video wallpapers for the desktop and lock screen
+photocraft: Image editor
+phtv: Vietnamese input method
+picmal: Converts and compresses images, video, audio and PDFs locally
+picsart-ai-playground: Workspace for AI image, video and audio creation
+ping-island: Menu bar status for coding agent sessions
+pique: Quick Look extension for syntax-highlighted file previews
+pixcake: AI photo editing software for commercial photography
+plamo-translate: Translator focused on Japanese
+plane: Project management tool for tasks, sprints and docs
+platinum-notes: Improve audio quality of music files
+pluralplay-flclashx: Cross-platform proxy client based on ClashMeta
+pocket-bard: TTRPG ambient audio and sound effects
+power-monitor: Reports power adapter and battery status
+presentify: Annotate screens, highlight cursors, and spotlight or zoom key areas
+prisma-access-browser: Secure enterprise browser with built-in threat and data protection
+privacynotes: End-to-end encrypted notes, tasks, files, journal, passwords and bookmark sync
+proton-meet: Desktop client for Proton Meet
+proxybridge: Proxy client with per-application traffic routing rules
+psysonic: Desktop client for Navidrome and other Subsonic-compatible servers
+pulse: System activity monitor for CPU, memory, GPU, disk and network
+puremac: Open-source application manager and system cleaner
+purge: Clears caches and junk files by moving them to the Trash
+pycharm-oss: Open-source edition of PyCharm
+quarkclouddrive: Cloud storage and file management platform
+r-rig-app: R Installation Manager
+radial: Gesture-based launcher for apps, text snippets, and scripts
+radix: Disk space analyzer
+raycast-glaze: Create desktop apps by chatting with AI
+rayon: AI-powered drawing for interior designers and architects
+rcmd: App switcher driven by the Right Command key
+receipts-space: Organise receipts, invoices and other documents
+recordly: Creator-focused screen recorder with auto-zoom, cursor effects, and more
+redot: Multi-platform 2D and 3D game engine
+relay: Menu bar app for building LLM prompts from files, clipboard and voice notes
+remanager: Desktop app for managing mods on reMarkable tablets
+renameclick: Local-first AI app for file renaming and organisation
+reolink: Client for viewing and managing security cameras and NVRs
+revpdf-editor: PDF editor for annotation and editing
+riverscript: AI platform for recording and transcribing system audio from any app
+robbietilton-compositor: Photoshop alternative
+roslynpad: C# editor and runner based on Roslyn
+rowboat: Open-source AI coworker, with memory
+ruffle: Flash Player emulator
+runtimeviewer: Inspect Objective-C and Swift runtime interfaces
+rustcast: Application and utility launcher
+ruswitcher: Keyboard layout switcher
+sacnview: Tool for monitoring and sending the Streaming ACN lighting control protocol
+saega: Dictation app for Swedish and Norwegian
+sandisk: Managing SanDisk external drives
+screenkite: Screen recorder and editor
+scribus@devel: Free and open-source page layout program
+sdrmm-app: Modular, client-server software-defined radio
+seamly2d: Pattern making software
+seekfast: Search text in documents and files
+sentry-cli: Command-line utility to interact with Sentry
+server-box: App for monitoring server status with SSH terminal, SFTP, Container management
+sessionwatcher: Menu bar monitor for AI coding assistant usage and limits
+shade: AI-powered media storage and asset management platform
+sharefile: Client for the Progress ShareFile storage service
+shichizip: 7-Zip derivative GUI
+shichizip-zs: 7-Zip derivative GUI based on mcmilk/7-Zip-zstd
+sidex: Code editor based on VS Code and Tauri
+siliconscope: System monitor for Apple Silicon with ANE, Media Engine and bandwidth tracking
+silkypix-developer-studio-se: RAW image development software used with Panasonic products
+sina-finance: Stock market data and financial news platform
+sjmcl: Minecraft launcher built with the community
+skills-manager: Manage, sync, and organise AI agent skills across coding tools
+slashy: Email client for Gmail
+smallstepagent: Device identity and certificate management daemon
+smoothcapture: Screen recorder and video editor
+snapline: Screenshot, screen recording and GIF tool
+snapzy: Native screenshots, recording, annotation, and editing from the menu bar
+snippety: Snippet manager & text expander
+sogouinput: Input method supporting full and double spelling
+solidtime: Open-source time tracker
+sonarqube-cli: Code quality and security for terminal workflows, scripts, and AI agents
+sononym: AI-powered sample browser for exploring audio samples
+soundcraft: Digital audio workstation
+space-rabbit: Removes animations when switching between Spaces
+spacejump: Menu bar utility to name and switch desktop Spaces
+spectra-app: OpenSpec document management desktop app
+sshfs-mac: Network filesystem client to connect to SSH servers
+ssl-360: Plugin mixer and control software for SSL 360-enabled hardware
+ssl-download-manager: Software manager for SSL plug-ins
+stashcat: Secure messenger for organisations
+stockbit: Indonesian stock trading and analysis platform
+subtitle-edit: Subtitle editor
+subtitle-studio: Offline AI subtitle generator
+supasidebar: Arc-like sidebar to save links, files and folders from any browser
+supaterm: Terminal emulator with built-in agent automation
+super: Analytics database that fuses structured and semi-structured data
+swiftcord: Native Discord client
+switchy: Switch Magic Keyboard, Trackpad and Mouse between Macs
+sxitch: Tree-based app switcher
+t3-code: Minimal GUI for AI code agents
+t3-code@nightly: Minimal GUI for AI code agents
+tablen: Native SQL client
+tablepro: Native database client for many database types
+tabularis: Lightweight database management tool
+tabularis@nightly: Lightweight database management tool
+tangleguard-cli: Code architecture context for LLMs and humans
+tapmap: Visualise network connections on an interactive world map
+tauritavern: SillyTavern-compatible native client
+tcp-viewer: Packet capture and inspection tool
+telari: Markdown reader built for typography
+telegram@beta: Messaging app with a focus on speed and security
+tencent-ugit: Tencent Git GUI Client
+tencent-yingyongbao: Tencent application store
+terax: Terminal-first AI-native developer workspace
+terminal-browser: Terminal-based web browser
+textream: Teleprompter that highlights scripts in real time as you speak
+thoughtdag: Visual workspace for editable LLM context graphs
+threat-dragon: Threat modeling tool
+tickernotch: Tickers, news, weather and social counters beside the notch or in the menu bar
+tight-studio: Screen recorder and video editor
+tikz-editor: WYSIWYG editor for TikZ diagrams in LaTeX
+tine: Outliner for Markdown and Org notes
+tldraw: Editor for .tldr files
+tnas-pc: Desktop client for TerraMaster TNAS network storage devices
+token-monitor: Monitor token usage, costs, and limits across AI coding tools
+tolaria: Markdown knowledgebase manager
+tone3000: Amp modeling plug-in for Neural Amp Modeler captures and impulse responses
+toolhive-studio: Desktop application to install, manage, and run MCP servers
+tracexy: Inspect network sessions, protocols, processes, and packet evidence
+transcribex: Local AI transcription app
+trickster: Quickly access recently changed or modified files with a keyboard shortcut
+triggerflo: Focus timer and Kanban board for tracking tasks
+tuna: Application launcher
+tunarr: Create your own live TV channels from media on Plex, Jellyfin, Emby
+tungsten-edge: Window-oriented taskbar that replaces the Dock
+typewhisper: Speech-to-text and AI text processing
+ua-connect: Software installer and device manager for Universal Audio products
+ulaa: Privacy-centric browser with advanced tracking protection
+unblocked: AI-powered developer collaboration platform
+uniclipboard: Cross-device clipboard syncing tool
+unity-cli: Command-line interface for Unity
+unity-hub@beta: Management tool for Unity
+unsloth: Desktop application for Unsloth Studio
+valkey-admin: Administration tool for Valkey clusters and standalone instances
+vectorcraft: Vector editor
+vercel: Command-line interface for Vercel
+vernier-graphical-analysis: Instrument data analysis tool
+vibe-island: Dynamic island AI agent utility
+vibeproxy: Menu bar app for using AI subscriptions with coding tools
+vicinae: Application launcher and command palette
+vmlx: Run local AI models on Apple Silicon
+vocevista-video: Voice spectrum analyzer with resonance and vowel analysis
+vocevista-video-pro: High-resolution voice spectrum and vibrato analyzer
+voicemod: Real-time voice changer and soundboard
+voiden@beta: API development tool
+volumehud: Bring back the pre-Tahoe volume and brightness HUDs
+vorssaint: Menu bar toolkit with keep-awake, system monitor and volume mixer
+waku: Native desktop app for coding agents
+wallspace: Live wallpaper app
+warp-agent-cli: Agentic development environment for command-line workflows
+whatcable: Menu bar app for USB-C cable diagnostics
+wheelwizard: Mod manager for Mario Kart Wii and Retro Rewind
+willow-voice: AI-powered voice dictation and writing assistant
+wordcraft: Word processor
+work-louder-input: Keyboard configurator for Work Louder devices
+workbuddy-ai: AI agent for everyday office work
+workbuddy-cn: AI agent for everyday office work
+wowup-cf: World of Warcraft addon manager
+wox: Launcher tool
+wsl-manager: Manage native Linux VMs and remote WSL distros
+x-air-edit: Remote control for the Behringer X AIR series mixers
+xdeck: TweetDeck-style X/Twitter client
+yakit: Cybersecurity platform
+yap-app: On-device voice dictation
+yojam: Open links in selected browser, profiles, or apps
+zcode: AI-assisted development environment
+zed-delta: Multiplayer environment for coding with agents
+zentty: Terminal for agent-driven development
+zush: AI-powered file renamer and organiser
+==> Deleted Installed Formulae
+sdl2
+
+You have 75 outdated formulae installed.
+
+==> Downloading bottle manifests
+✔︎ Bottle Manifest espeak-ng (1.52.0)
+==> Would install 1 formula:
+espeak-ng 1.52.0
+==> Would install 1 dependency for espeak-ng:
+pcaudiolib
+==> Fetching downloads for: espeak-ng
+✔︎ Bottle Manifest pcaudiolib (1.3)
+✔︎ Bottle pcaudiolib (1.3)
+✔︎ Bottle espeak-ng (1.52.0)
+==> Installing espeak-ng dependency: pcaudiolib (1.3)
+==> Pouring pcaudiolib--1.3.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcaudiolib/1.3: 14 files, 154.8KB
+==> Installing espeak-ng
+==> Pouring espeak-ng--1.52.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/espeak-ng/1.52.0: 538 files, 26.1MB
+==> `brew cleanup` has not been run in the last 30 days, running now...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+Removing: /Users/tejas/Library/Caches/Homebrew/assimp--6.0.2... (3.2MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/assimp_bottle_manifest--6.0.2... (10.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/brotli--1.2.0... (793.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/brotli_bottle_manifest--1.2.0... (8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/ca-certificates--2025-12-02... (131.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/ca-certificates_bottle_manifest--2025-12-02-1... (2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/cairo--1.18.4... (1.6MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/cairo_bottle_manifest--1.18.4-1... (37KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/certifi--2026.2.25... (5.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/certifi_bottle_manifest--2026.2.25... (2.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/dav1d--1.5.3... (364.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/dav1d_bottle_manifest--1.5.3... (7.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/dbus--1.16.2_1... (559.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/dbus_bottle_manifest--1.16.2_1... (14.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/deno--2.7.3... (53.8MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/deno_bottle_manifest--2.7.3... (15KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/double-conversion--3.3.1... (73.1KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/double-conversion_bottle_manifest--3.3.1... (9.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/ffmpeg--8.0.1_4... (21.1MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/ffmpeg_bottle_manifest--8.0.1_4... (34.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/fontconfig--2.17.1... (400.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/fontconfig_bottle_manifest--2.17.1-1... (17.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/freetype--2.14.1_1... (991KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/freetype_bottle_manifest--2.14.1_1... (9.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/gettext--0.26_1... (9.6MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/gettext_bottle_manifest--0.26_1... (13.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/glib--2.86.2... (9.2MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/glib_bottle_manifest--2.86.2... (20.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/harfbuzz--12.2.0_1... (3.3MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/harfbuzz_bottle_manifest--12.2.0_1... (29.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/icu4c@78--78.1... (32MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/icu4c@78_bottle_manifest--78.1... (9.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/jpeg-turbo--3.1.3... (1.1MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/jpeg-turbo_bottle_manifest--3.1.3... (8.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/lame--3.100... (792KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/lame_bottle_manifest--3.100... (16.1KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libgit2_bottle_manifest--1.9.1... (14.1KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libpng--1.6.51... (458.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libpng_bottle_manifest--1.6.51... (8.5KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libssh2_bottle_manifest--1.11.1... (11.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libtiff--4.7.1_1... (1.9MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libtiff_bottle_manifest--4.7.1_1... (12.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libunistring--1.4.1... (1.9MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libunistring_bottle_manifest--1.4.1... (7.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libvpx--1.16.0... (1.9MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libvpx_bottle_manifest--1.16.0... (7.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libx11--1.8.12... (2.3MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libx11_bottle_manifest--1.8.12... (18.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libxau--1.0.12... (33.4KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libxau_bottle_manifest--1.0.12... (10.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libxcb--1.17.0... (1MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libxcb_bottle_manifest--1.17.0-1... (19.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libxrender--0.9.12... (54.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/libxrender_bottle_manifest--0.9.12... (14.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/little-cms2--2.18... (434.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/little-cms2_bottle_manifest--2.18... (12.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/llvm--21.1.6... (447.3MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/llvm_bottle_manifest--21.1.6... (37.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/lz4--1.10.0... (276.1KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/lz4_bottle_manifest--1.10.0-1... (13.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/mpdecimal--4.0.1... (185.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/mpdecimal_bottle_manifest--4.0.1... (11.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/openssl@3--3.6.1... (10.9MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/openssl@3_bottle_manifest--3.6.1... (11.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/opus--1.6.1... (505.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/opus_bottle_manifest--1.6.1... (7.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pcre2--10.47... (2.4MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pcre2_bottle_manifest--10.47... (10.4KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pixman--0.46.4... (416.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pixman_bottle_manifest--0.46.4-1... (9.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pkgconf--2.5.1... (121.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pkgconf_bottle_manifest--2.5.1... (12.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/pyside_bottle_manifest--6.9.3_1... (119.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/python@3.14--3.14.3_1... (19.1MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/python@3.14_bottle_manifest--3.14.3_1... (29.5KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/readline--8.3.3... (757.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/readline_bottle_manifest--8.3.3... (10KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/rust_bottle_manifest--1.91.1-1... (27.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/sqlite--3.51.2_1... (2.4MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/sqlite_bottle_manifest--3.51.2_1... (11.5KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/svt-av1--4.0.1... (1.3MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/svt-av1_bottle_manifest--4.0.1... (7.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/x264--r3222... (2MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/x264_bottle_manifest--r3222... (9.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/x265--4.1... (3.9MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/x265_bottle_manifest--4.1-1... (9.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/xorgproto--2024.1... (717.1KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/xorgproto_bottle_manifest--2024.1... (20.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/xz--5.8.2... (764.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/xz_bottle_manifest--5.8.2... (11.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/yt-dlp--2026.3.3... (5.4MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/yt-dlp_bottle_manifest--2026.3.3... (23.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/z3--4.15.4... (13.1MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/z3_bottle_manifest--4.15.4... (7.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/zstd--1.5.7_1... (793.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/zstd_bottle_manifest--1.5.7_1... (13.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtdatavis3d_bottle_manifest--6.9.3... (57.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qttools_bottle_manifest--6.9.3... (62.3KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtdeclarative_bottle_manifest--6.9.3... (67.4KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/python@3.13_bottle_manifest--3.13.9_1... (26.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/gumbo-parser_bottle_manifest--0.13.2... (9.4KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtquick3d_bottle_manifest--6.9.3... (63.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtsensors_bottle_manifest--6.9.3... (58KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/python@3.13--3.13.9_1... (18MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtwebchannel_bottle_manifest--6.9.3... (58KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/sdl2_bottle_manifest--2.32.10... (23KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtscxml_bottle_manifest--6.9.3... (58.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/portable-ruby-4.0.7.arm64_big_sur.bottle.tar.gz... (12.7MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtbase_bottle_manifest--6.9.3_1... (62KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/litehtml_bottle_manifest--0.9... (8.1KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtserialport_bottle_manifest--6.9.3... (56KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qthttpserver_bottle_manifest--6.9.3... (58.5KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtbase--6.9.3_1... (17.3MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtremoteobjects_bottle_manifest--6.9.3... (58.5KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtpositioning_bottle_manifest--6.9.3... (58.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtconnectivity_bottle_manifest--6.9.3... (57.4KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtspeech_bottle_manifest--6.9.3... (93.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtnetworkauth_bottle_manifest--6.9.3... (55.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtquicktimeline_bottle_manifest--6.9.3... (57.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtmultimedia_bottle_manifest--6.9.3... (93.5KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtcharts_bottle_manifest--6.9.3... (57.7KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtlocation_bottle_manifest--6.9.3... (59.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtwebengine_bottle_manifest--6.9.3_2... (59.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtserialbus_bottle_manifest--6.9.3... (57.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtgraphs_bottle_manifest--6.9.3... (61.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtsvg_bottle_manifest--6.9.3... (56.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtwebview_bottle_manifest--6.9.3... (58.2KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtwebsockets_bottle_manifest--6.9.3... (57.8KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qtshadertools_bottle_manifest--6.9.3... (57.6KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/qt3d_bottle_manifest--6.9.3-1... (61.9KB)
+Removing: /Users/tejas/Library/Caches/Homebrew/sdl2--2.32.10... (1.8MB)
+Removing: /Users/tejas/Library/Caches/Homebrew/bootsnap/b38d42e52e9127a8a1224c16ef7925f5d65ab960890bcad3ac3af6ca3d6a3fc6... (652 files, 5.8MB)
+Removing: /Users/tejas/Library/Logs/Homebrew/lame... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/libtiff... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/deno... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/ffmpeg... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/little-cms2... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/opus... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/yt-dlp... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/python@3.14... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/readline... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/sqlite... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/svt-av1... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/xz... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/pkgconf... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/certifi... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/libvpx... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/zstd... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/dav1d... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/x264... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/x265... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/sdl2... (64B)
+Removing: /Users/tejas/Library/Logs/Homebrew/jpeg-turbo... (64B)
+
+== [1/3] Indic Parler-TTS ==
+  error: subprocess-exited-with-error
+  
+  × git clone --filter=blob:none --quiet https://github.com/descriptinc/audiotools /private/var/folders/xm/01xj6bd15px1ty2l5x0pt4640000gn/T/pip-install-9emhbj7z/descript-audiotools_a39ca95a5e6c4a508836c7c9d5b919d8 did not run successfully.
+  │ exit code: 128
+  ╰─> [6 lines of output]
+      git-lfs filter-process: git-lfs: command not found
+      fatal: the remote end hung up unexpectedly
+      warning: Clone succeeded, but checkout failed.
+      You can inspect what was checked out with 'git status'
+      and retry with 'git restore --source=HEAD :/'
+      
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'descript-audiotools' when git clone --filter=blob:none --quiet https://github.com/descriptinc/audiotools /private/var/folders/xm/01xj6bd15px1ty2l5x0pt4640000gn/t/pip-install-9emhbj7z/descript-audiotools_a39ca95a5e6c4a508836c7c9d5b919d8
+!! parler install failed
+
+== [2/3] Piper + Kokoro ==
+WARNING: misaki 0.9.4 does not provide the extra 'hi'
+
+== [3/3] Rendering samples (Parler is slow on a Mac: ~1–2 min per voice) ==
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1011: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+ok samples/07_piper_pratham.wav
+ok samples/08_piper_priyamvada.wav
+ok samples/09_piper_rohan.wav
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ok samples/10_kokoro_hf_alpha.wav
+ok samples/11_kokoro_hf_beta.wav
+ok samples/12_kokoro_hm_omega.wav
+ok samples/13_kokoro_hm_psi.wav
+
+DONE. Samples:
+07_piper_pratham.wav
+08_piper_priyamvada.wav
+09_piper_rohan.wav
+10_kokoro_hf_alpha.wav
+11_kokoro_hf_beta.wav
+12_kokoro_hm_omega.wav
+13_kokoro_hm_psi.wav
+===== Thu Oct 15 21:37:07 IST 2026 =====
+Using python3.12 (Python 3.12.2)
+
+== [1/3] Indic Parler-TTS ==
+  error: subprocess-exited-with-error
+  
+  × git clone --filter=blob:none --quiet https://github.com/descriptinc/audiotools /private/var/folders/xm/01xj6bd15px1ty2l5x0pt4640000gn/T/pip-install-i5hdx4pq/descript-audiotools_78c7cd9230c3481e937c76c0fef3cfb8 did not run successfully.
+  │ exit code: 128
+  ╰─> [6 lines of output]
+      git-lfs filter-process: git-lfs: command not found
+      fatal: the remote end hung up unexpectedly
+      warning: Clone succeeded, but checkout failed.
+      You can inspect what was checked out with 'git status'
+      and retry with 'git restore --source=HEAD :/'
+      
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'descript-audiotools' when git clone --filter=blob:none --quiet https://github.com/descriptinc/audiotools /private/var/folders/xm/01xj6bd15px1ty2l5x0pt4640000gn/t/pip-install-i5hdx4pq/descript-audiotools_78c7cd9230c3481e937c76c0fef3cfb8
+!! parler install failed
+
+== [2/3] Piper + Kokoro ==
+WARNING: misaki 0.9.4 does not provide the extra 'hi'
+
+== [3/3] Rendering samples (Parler is slow on a Mac: ~1–2 min per voice) ==
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1011: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ok samples/07_piper_pratham.wav
+ok samples/08_piper_priyamvada.wav
+ok samples/09_piper_rohan.wav
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ok samples/10_kokoro_hf_alpha.wav
+ok samples/11_kokoro_hf_beta.wav
+ok samples/12_kokoro_hm_omega.wav
+ok samples/13_kokoro_hm_psi.wav
+
+DONE. Samples:
+07_piper_pratham.wav
+08_piper_priyamvada.wav
+09_piper_rohan.wav
+10_kokoro_hf_alpha.wav
+11_kokoro_hf_beta.wav
+12_kokoro_hm_omega.wav
+13_kokoro_hm_psi.wav
+===== Thu Oct 15 21:41:06 IST 2026 =====
+Using python3.12 (Python 3.12.2)
+
+== [1/3] Indic Parler-TTS ==
+Installing git-lfs…
+==> Downloading Homebrew API data
+✔︎ JSON API packages.arm64_tahoe.jws.json
+==> Downloading bottle manifests
+✔︎ Bottle Manifest git-lfs (3.8.0)
+==> Fetching downloads for: git-lfs
+✔︎ Bottle git-lfs (3.8.0)
+==> Pouring git-lfs--3.8.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/git-lfs/3.8.0: 82 files, 15MB
+==> Caveats
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+==> git-lfs
+Update your git config to finish installation:
+
+  # Update global git config
+  $ git lfs install
+
+  # Update system git config
+  $ git lfs install --system
+
+== [2/3] Piper + Kokoro ==
+
+== [3/3] Rendering samples (Parler is slow on a Mac: ~1–2 min per voice) ==
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-parler/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Flash attention 2 is not installed
+!! Parler failed: OSError('You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/ai4bharat/indic-parler-tts.\n401 Client Error. (Request ID: Root=1-6ad0fbce-1c08bf9b24aab64026e20f1c;b226b495-cde6-473b-bef4-ade38a05ceea)\n\nCannot access gated repo for url https://huggingface.co/ai4bharat/indic-parler-tts/resolve/main/config.json.\nAccess to model ai4bharat/indic-parler-tts is restricted. You must have access to it and be authenticated to access it. Please log in.')
+   If this says 401/gated: open https://huggingface.co/ai4bharat/indic-parler-tts, click 'Agree and access',
+   then run:  .venv-parler/bin/huggingface-cli login   and re-run this script.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1011: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+skip samples/07_piper_pratham.wav
+skip samples/08_piper_priyamvada.wav
+skip samples/09_piper_rohan.wav
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+skip samples/10_kokoro_hf_alpha.wav
+skip samples/11_kokoro_hf_beta.wav
+skip samples/12_kokoro_hm_omega.wav
+skip samples/13_kokoro_hm_psi.wav
+
+DONE. Samples:
+07_piper_pratham.wav
+08_piper_priyamvada.wav
+09_piper_rohan.wav
+10_kokoro_hf_alpha.wav
+11_kokoro_hf_beta.wav
+12_kokoro_hm_omega.wav
+13_kokoro_hm_psi.wav
+===== Thu Oct 15 21:50:55 IST 2026 =====
+Using python3.12 (Python 3.12.2)
+
+== [1/3] Indic Parler-TTS ==
+
+== [2/3] Piper + Kokoro ==
+
+== [3/3] Rendering samples (Parler is slow on a Mac: ~1–2 min per voice) ==
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-parler/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Flash attention 2 is not installed
+!! Parler failed: OSError('You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/ai4bharat/indic-parler-tts.\n403 Client Error. (Request ID: Root=1-6ad0fd70-634ccdeb7412704a5a8dae60;a6971a1b-4948-4ba8-8faa-b95e2987ad98)\n\nCannot access gated repo for url https://huggingface.co/ai4bharat/indic-parler-tts/resolve/main/config.json.\nAccess to model ai4bharat/indic-parler-tts is restricted and you are not in the authorized list. Visit https://huggingface.co/ai4bharat/indic-parler-tts to ask for access.')
+   If this says 401/gated: open https://huggingface.co/ai4bharat/indic-parler-tts, click 'Agree and access',
+   then run:  .venv-parler/bin/huggingface-cli login   and re-run this script.
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1011: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+skip samples/07_piper_pratham.wav
+skip samples/08_piper_priyamvada.wav
+skip samples/09_piper_rohan.wav
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+skip samples/10_kokoro_hf_alpha.wav
+skip samples/11_kokoro_hf_beta.wav
+skip samples/12_kokoro_hm_omega.wav
+skip samples/13_kokoro_hm_psi.wav
+
+DONE. Samples:
+07_piper_pratham.wav
+08_piper_priyamvada.wav
+09_piper_rohan.wav
+10_kokoro_hf_alpha.wav
+11_kokoro_hf_beta.wav
+12_kokoro_hm_omega.wav
+13_kokoro_hm_psi.wav
+===== Thu Oct 15 22:11:57 IST 2026 =====
+Using python3.12 (Python 3.12.2)
+
+== [1/3] Indic Parler-TTS ==
+
+== [2/3] Piper + Kokoro ==
+
+== [3/3] Rendering samples (Parler is slow on a Mac: ~1–2 min per voice) ==
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-parler/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Flash attention 2 is not installed
+Config of the text_encoder: <class 'transformers.models.t5.modeling_t5.T5EncoderModel'> is overwritten by shared text_encoder config: T5Config {
+  "_name_or_path": "google/flan-t5-large",
+  "architectures": [
+    "T5ForConditionalGeneration"
+  ],
+  "classifier_dropout": 0.0,
+  "d_ff": 2816,
+  "d_kv": 64,
+  "d_model": 1024,
+  "decoder_start_token_id": 0,
+  "dense_act_fn": "gelu_new",
+  "dropout_rate": 0.1,
+  "eos_token_id": 1,
+  "feed_forward_proj": "gated-gelu",
+  "initializer_factor": 1.0,
+  "is_encoder_decoder": true,
+  "is_gated_act": true,
+  "layer_norm_epsilon": 1e-06,
+  "model_type": "t5",
+  "n_positions": 512,
+  "num_decoder_layers": 24,
+  "num_heads": 16,
+  "num_layers": 24,
+  "output_past": true,
+  "pad_token_id": 0,
+  "relative_attention_max_distance": 128,
+  "relative_attention_num_buckets": 32,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.46.1",
+  "use_cache": true,
+  "vocab_size": 32128
+}
+
+Config of the audio_encoder: <class 'transformers.models.dac.modeling_dac.DacModel'> is overwritten by shared audio_encoder config: DacConfig {
+  "_name_or_path": "ylacombe/dac_44khz",
+  "architectures": [
+    "DacModel"
+  ],
+  "codebook_dim": 8,
+  "codebook_loss_weight": 1.0,
+  "codebook_size": 1024,
+  "commitment_loss_weight": 0.25,
+  "decoder_hidden_size": 1536,
+  "downsampling_ratios": [
+    2,
+    4,
+    8,
+    8
+  ],
+  "encoder_hidden_size": 64,
+  "hidden_size": 1024,
+  "hop_length": 512,
+  "model_type": "dac",
+  "n_codebooks": 9,
+  "quantizer_dropout": 0.0,
+  "sampling_rate": 44100,
+  "torch_dtype": "float32",
+  "transformers_version": "4.46.1",
+  "upsampling_ratios": [
+    8,
+    8,
+    4,
+    2
+  ]
+}
+
+Config of the decoder: <class 'parler_tts.modeling_parler_tts.ParlerTTSForCausalLM'> is overwritten by shared decoder config: ParlerTTSDecoderConfig {
+  "_name_or_path": "/fsx/yoach/tmp/artefacts/parler-tts-mini-v2-empty/decoder",
+  "activation_dropout": 0.0,
+  "activation_function": "gelu",
+  "add_cross_attention": true,
+  "architectures": [
+    "ParlerTTSForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 1025,
+  "codebook_weights": null,
+  "cross_attention_implementation_strategy": null,
+  "delay_strategy": "delay",
+  "dropout": 0.1,
+  "eos_token_id": 1024,
+  "ffn_dim": 4096,
+  "hidden_size": 1024,
+  "initializer_factor": 0.02,
+  "is_decoder": true,
+  "layerdrop": 0.0,
+  "max_position_embeddings": 4096,
+  "model_type": "parler_tts_decoder",
+  "num_attention_heads": 16,
+  "num_codebooks": 9,
+  "num_cross_attention_key_value_heads": 16,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 16,
+  "pad_token_id": 1024,
+  "rope_embeddings": false,
+  "rope_theta": 10000.0,
+  "scale_embedding": false,
+  "tie_word_embeddings": false,
+  "torch_dtype": "float32",
+  "transformers_version": "4.46.1",
+  "use_cache": true,
+  "use_fused_lm_heads": true,
+  "vocab_size": 1088
+}
+
+`prompt_attention_mask` is specified but `attention_mask` is not. A full `attention_mask` will be created. Make sure this is the intended behaviour.
+ok samples/01_parler_rohit_mix.wav  (80s)
+ok samples/02_parler_rohit_excited_mix.wav  (91s)
+ok samples/03_parler_divya_mix.wav  (89s)
+ok samples/04_parler_divya_calm_mix.wav  (99s)
+ok samples/05_parler_aman_mix.wav  (88s)
+ok samples/06_parler_rani_mix.wav  (88s)
+ok samples/01_parler_rohit_devanagari.wav  (89s)
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1011: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/Users/tejas/Repo/insta-reels/voice-tests/.venv-misc/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+skip samples/07_piper_pratham.wav
+skip samples/08_piper_priyamvada.wav
+skip samples/09_piper_rohan.wav
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+skip samples/10_kokoro_hf_alpha.wav
+skip samples/11_kokoro_hf_beta.wav
+skip samples/12_kokoro_hm_omega.wav
+skip samples/13_kokoro_hm_psi.wav
+
+DONE. Samples:
+01_parler_rohit_devanagari.wav
+01_parler_rohit_mix.wav
+02_parler_rohit_excited_mix.wav
+03_parler_divya_mix.wav
+04_parler_divya_calm_mix.wav
+05_parler_aman_mix.wav
+06_parler_rani_mix.wav
+07_piper_pratham.wav
+08_piper_priyamvada.wav
+09_piper_rohan.wav
+10_kokoro_hf_alpha.wav
+11_kokoro_hf_beta.wav
+12_kokoro_hm_omega.wav
+13_kokoro_hm_psi.wav

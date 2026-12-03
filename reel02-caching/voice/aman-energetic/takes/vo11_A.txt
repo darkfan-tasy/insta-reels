@@ -1,0 +1,1 @@
+Interview में बोलो, cache reads fast करता है, database का load घटाता है, पर trade-off है speed vs freshness।

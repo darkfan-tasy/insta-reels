@@ -1,0 +1,14 @@
+CAP Theorem explained in Hinglish | System Design Interview 🎯
+
+Do railway ticket counter aur kati hui phone line — isi analogy se poora concept:
+✅ C, A, P simple words mein
+✅ Partition kyun hoga hi (P chhod nahi sakte)
+✅ CP vs AP: booking roko ya chalu rakho
+✅ "Koi bhi 2 chuno" wala myth
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 Database sharding, rate limiting ya consistent hashing?
+
+#systemdesign #captheorem #codinginterview #softwareengineer #techhindi

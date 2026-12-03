@@ -1,0 +1,1 @@
+Fridge भर गया? जो चीज़ सबसे लंबे टाइम से use नहीं हुई, वो बाहर। ये है LRU, least recently used।

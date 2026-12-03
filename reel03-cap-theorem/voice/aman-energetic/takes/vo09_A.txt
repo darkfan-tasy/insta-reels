@@ -1,0 +1,1 @@
+पहला: booking रोक दो जब तक line ना जुड़े। गलत ticket नहीं कटेगा। ये है C P, जैसे bank balance।

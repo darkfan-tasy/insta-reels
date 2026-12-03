@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Caching in 1 minute — @reeltohire</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:104px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:396px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+#hdb { position:absolute; left:620px; top:700px; width:300px; height:250px; border-radius:30px; background:#3A1220;
+  border:6px solid #F43F5E; box-shadow:0 0 80px rgba(244,63,94,.55); }
+#hdb .nm { position:absolute; top:34px; width:100%; text-align:center; font-size:44px; font-weight:700; color:#FDA4AF; letter-spacing:.04em; }
+#hdb .cpu { position:absolute; left:34px; right:34px; top:118px; height:30px; border-radius:15px; background:rgba(255,255,255,.12); overflow:hidden; }
+#hdb .cpu i { position:absolute; left:0; top:0; bottom:0; width:100%; background:#F43F5E; transform-origin:0 50%; }
+#hdb .pct { position:absolute; top:168px; width:100%; text-align:center; font-size:38px; font-weight:700; color:#F43F5E; }
+.hq { position:absolute; width:44px; height:44px; border-radius:50%; box-shadow:0 0 14px rgba(238,242,247,.3); }
+
+
+#sbox { position:absolute; left:0; top:450px; width:1080px; height:650px; transform-origin:50% 50%; }
+#home { position:absolute; left:50px; top:220px; width:140px; text-align:center; }
+#home svg { width:120px; height:120px; }
+#home b { display:block; font-size:40px; color:#22C55E; }
+.lb { display:none; }
+#home .lb, #fridge .hd .lb, #mandi .nm .lb { display:block; opacity:0; position:absolute; left:0; right:0; }
+#home { height:200px; } #home b { position:absolute; left:0; right:0; top:130px; }
+#fridge { position:absolute; left:280px; top:64px; width:280px; height:500px; border-radius:30px; background:#13213D;
+  border:6px solid #38BDF8; box-shadow:0 0 40px rgba(56,189,248,.25); }
+#fridge .hd { position:absolute; left:0; right:0; top:18px; height:56px; text-align:center; font-size:44px; font-weight:700; color:#38BDF8; letter-spacing:.06em; }
+#fridge .hd span { position:absolute; left:0; right:0; }
+.slot { position:absolute; left:18px; right:18px; height:82px; border-radius:16px; border:3px dashed #27406B; }
+.slot .it { position:absolute; inset:-3px; border-radius:16px; background:#1A2B4C; border:3px solid #C3CEDD; opacity:0;
+  display:flex; align-items:center; padding:0 18px; }
+.slot .it b { font-size:37px; color:#EEF2F7; }
+.slot .pr { margin-left:auto; font-size:34px; font-weight:700; color:#C3CEDD; }
+.slot .lu { position:absolute; right:12px; top:22px; font-size:28px; font-weight:700; color:#38BDF8; opacity:0; white-space:nowrap; background:#1A2B4C; padding-left:10px; }
+.slot .tt { position:absolute; left:14px; right:14px; bottom:8px; height:8px; border-radius:4px; background:rgba(255,255,255,.1); opacity:0; overflow:hidden; }
+.slot .tt i { position:absolute; inset:0; background:#38BDF8; transform-origin:0 50%; }
+.tag { position:absolute; left:50%; top:-34px; transform:translateX(-50%); padding:6px 22px; border-radius:12px; font-size:34px; font-weight:700;
+  letter-spacing:.08em; background:#22C55E; color:#0A1222; opacity:0; }
+.tag.red { background:#F43F5E; color:#fff; }
+#redis { position:absolute; left:280px; width:280px; top:578px; text-align:center; font-size:34px; font-weight:700; color:#38BDF8; opacity:0; }
+#mandi { position:absolute; left:650px; top:170px; width:290px; height:290px; border-radius:30px; background:#13213D;
+  border:6px solid #C3CEDD; overflow:hidden; }
+#mandi .awn { position:absolute; left:0; right:0; top:0; height:70px;
+  background:repeating-linear-gradient(90deg,#38BDF8 0 36px,#1A2B4C 36px 72px); opacity:.85; }
+#mandi .nm { position:absolute; left:0; right:0; top:110px; height:60px; text-align:center; font-size:44px; font-weight:700; color:#EEF2F7; letter-spacing:.04em; }
+#mandi .nm span { position:absolute; left:0; right:0; }
+#mprice { position:absolute; left:0; right:0; top:196px; text-align:center; font-size:40px; font-weight:700; color:#C3CEDD; opacity:0; }
+#mprice .p1 { display:none; color:#22C55E; }
+#clock { position:absolute; left:347px; top:110px; width:220px; text-align:center; font-size:44px; font-weight:700;
+  color:#F43F5E; border:4px solid #F43F5E; border-radius:18px; padding:6px 0; opacity:0; background:rgba(244,63,94,.1); }
+#trips { position:absolute; left:30px; top:440px; width:180px; text-align:center; font-size:36px; font-weight:700; color:#F43F5E; opacity:0; }
+.spd { position:absolute; top:578px; width:220px; text-align:center; font-size:38px; font-weight:700; color:#22C55E; opacity:0; }
+#spdF { left:480px; top:514px; } #spdM { left:685px; top:480px; color:#C3CEDD; }
+.step { position:absolute; top:584px; width:296px; height:66px; border-radius:16px; background:#13213D; border:4px solid #27406B;
+  font-size:28px; font-weight:700; color:#C3CEDD; display:flex; align-items:center; gap:8px; padding:0 10px; opacity:0; white-space:nowrap; }
+.step i { font-style:normal; width:42px; height:42px; border-radius:50%; background:#27406B; color:#EEF2F7; display:flex; align-items:center; justify-content:center; }
+#st0 { left:40px; } #st1 { left:344px; } #st2 { left:648px; }
+.chip { position:absolute; left:650px; width:290px; top:484px; text-align:center; font-size:40px; font-weight:700; color:#22C55E;
+  border:4px solid #22C55E; border-radius:16px; padding:8px 0; background:rgba(34,197,94,.1); opacity:0; }
+.chip.red { color:#F43F5E; border-color:#F43F5E; background:rgba(244,63,94,.1); }
+#cStale { top:484px; } #cInv { top:484px; }
+.new { position:absolute; left:670px; top:70px; width:244px; height:82px; border-radius:16px; background:#1A2B4C;
+  border:3px solid #22C55E; display:flex; align-items:center; padding:0 18px; opacity:0; }
+.new b { font-size:40px; color:#EEF2F7; }
+.dot { position:absolute; left:98px; top:278px; width:44px; height:44px; border-radius:50%;
+  background:#38BDF8; box-shadow:0 0 18px rgba(56,189,248,.6); opacity:0; z-index:5; }
+
+#recap .rc { position:absolute; left:90px; right:130px; height:140px; display:flex; align-items:center; gap:30px; padding:0 36px;
+  font-size:46px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .ck { flex:none; width:80px; height:80px; border-radius:50%; background:#22C55E; color:#0A1222;
+  display:flex; align-items:center; justify-content:center; font-size:52px; }
+#rc0 { top:520px; } #rc1 { top:700px; } #rc2 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="73.82" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="73.82" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="5.252" data-track-index="1">
+<div id="hdb"><div class="nm">DATABASE</div><div class="cpu"><i></i></div><div class="pct">SLOW · 2.4 s</div></div>
+<div class="hq" id="hq0" style="left:560px;top:835px;background:#38BDF8"></div>
+<div class="hq" id="hq1" style="left:508px;top:835px;background:#EEF2F7"></div>
+<div class="hq" id="hq2" style="left:456px;top:835px;background:#C3CEDD"></div>
+<div class="hq" id="hq3" style="left:404px;top:835px;background:#38BDF8"></div>
+<div class="hq" id="hq4" style="left:352px;top:835px;background:#EEF2F7"></div>
+<div class="hq" id="hq5" style="left:534px;top:783px;background:#C3CEDD"></div>
+<div class="hq" id="hq6" style="left:482px;top:783px;background:#38BDF8"></div>
+<div class="hq" id="hq7" style="left:430px;top:783px;background:#EEF2F7"></div>
+<div class="hq" id="hq8" style="left:378px;top:783px;background:#C3CEDD"></div>
+        <div class="k2 disp"><span class="hl">CACHING</span></div>
+        <div class="k3">INTERVIEW KA #1 SAWAAL</div>
+      </div>
+      <div id="stage" class="clip scene" data-start="5.252" data-duration="56.013" data-track-index="2">
+<div id="sbox">
+<div id="home"><svg viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#22C55E"/><path d="M14 92 Q14 58 50 58 Q86 58 86 92 Z" fill="#22C55E"/></svg><b class="la">Ghar</b><b class="lb">App</b></div>
+<div id="fridge"><div class="hd"><span class="la">FRIDGE</span><span class="lb">CACHE</span></div><div class="slot" id="s0" style="top:90px"><div class="it" id="it0"><b>Doodh</b><span class="pr" id="pr0"></span><span class="lu" id="lu0"></span><span class="tt"><i id="tt0"></i></span></div></div>
+<div class="slot" id="s1" style="top:188px"><div class="it" id="it1"><b>Dahi</b><span class="pr" id="pr1"></span><span class="lu" id="lu1"></span><span class="tt"><i id="tt1"></i></span></div></div>
+<div class="slot" id="s2" style="top:286px"><div class="it" id="it2"><b>Paneer</b><span class="pr" id="pr2"></span><span class="lu" id="lu2"></span><span class="tt"><i id="tt2"></i></span></div></div>
+<div class="slot" id="s3" style="top:384px"><div class="it" id="it3"><b>Anda</b><span class="pr" id="pr3"></span><span class="lu" id="lu3"></span><span class="tt"><i id="tt3"></i></span></div></div>
+  <div class="tag" id="tHit">HIT</div><div class="tag red" id="tMiss">MISS</div><div class="tag red" id="tFull">FULL</div></div>
+<div id="redis">Redis · RAM</div>
+<div id="mandi"><div class="awn"></div><div class="nm"><span class="la">MANDI</span><span class="lb">DATABASE</span></div>
+  <div id="mprice">Doodh <span class="p0">₹55</span><span class="p1">₹60</span></div></div>
+<div id="clock">20 min</div>
+<div id="trips">Trip #<span class="n">1</span></div>
+<div class="spd" id="spdF">~1 ms</div><div class="spd slow" id="spdM">~50 ms</div>
+<div class="step" id="st0"><i>1</i>Cache?</div><div class="step" id="st1"><i>2</i>Miss → DB</div><div class="step" id="st2"><i>3</i>Cache mein save</div>
+<div class="chip" id="cTTL">TTL <svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="chip" id="cLRU">LRU eviction</div>
+<div class="chip red" id="cStale">STALE</div>
+<div class="chip" id="cInv">INVALIDATE <svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="new" id="butter"><b>Butter</b></div>
+<div class="dot" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="61.265" data-duration="6.486" data-track-index="2">
+<div class="rc" id="rc0"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reads fast</div>
+<div class="rc" id="rc1"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Database ka load kam</div>
+<div class="rc" id="rc2"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trade-off: speed vs freshness</div>
+      </div>
+      <div id="cta" class="clip scene" data-start="67.751" data-duration="6.069" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>SAVE KAR LO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Next: <span class="hl">CAP Theorem</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="5.252" data-duration="6.778" data-track-index="3"><h2>Har baar mandi jaoge?</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="12.03" data-duration="4.909" data-track-index="3"><h2>Fridge = Cache</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="16.939" data-duration="6.197" data-track-index="3"><h2>Ghar <svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Website</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="23.136" data-duration="6.817" data-track-index="3"><h2>Hit ya Miss</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="29.953" data-duration="6.629" data-track-index="3"><h2>1 · Cache-aside</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="36.582" data-duration="5.535" data-track-index="3"><h2>2 · TTL</h2></div>
+      <div class="clip ttl" id="ttl8" data-start="42.117" data-duration="7.193" data-track-index="3"><h2>3 · LRU Eviction</h2></div>
+      <div class="clip ttl" id="ttl9" data-start="49.31" data-duration="5.548" data-track-index="3"><h2>Problem: Stale data</h2></div>
+      <div class="clip ttl" id="ttl10" data-start="54.858" data-duration="6.407" data-track-index="3"><h2>Solution: Invalidate</h2></div>
+      <div class="clip ttl" id="ttl11" data-start="61.265" data-duration="6.486" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="1.385" data-track-index="4"><p>Interviewer ne pucha,</p></div>
+      <div class="clip cap" id="cap1_1" data-start="1.385" data-duration="0.780" data-track-index="4"><p><span class="hl">Caching</span> kya hai?</p></div>
+      <div class="clip cap" id="cap1_2" data-start="2.165" data-duration="0.818" data-track-index="4"><p>Aur tum atak gaye.</p></div>
+      <div class="clip cap" id="cap1_3" data-start="2.982" data-duration="2.270" data-track-index="4"><p>Ek minute do, poora samjha deta hoon.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="5.252" data-duration="1.980" data-track-index="4"><p>Socho, chai ke liye <span class="hl">doodh</span> chahiye,</p></div>
+      <div class="clip cap" id="cap2_1" data-start="7.232" data-duration="2.040" data-track-index="4"><p>aur har baar tum <span class="hl">mandi</span> bhaagte ho.</p></div>
+      <div class="clip cap" id="cap2_2" data-start="9.271" data-duration="1.080" data-track-index="4"><p>Bees minute jaana,</p></div>
+      <div class="clip cap" id="cap2_3" data-start="10.351" data-duration="1.679" data-track-index="4"><p>bees aana. Thak gaye na?</p></div>
+      <div class="clip cap" id="cap3_0" data-start="12.030" data-duration="1.225" data-track-index="4"><p>Isliye ghar mein <span class="hl">fridge</span> hai.</p></div>
+      <div class="clip cap" id="cap3_1" data-start="13.255" data-duration="1.669" data-track-index="4"><p>Jo cheez baar baar chahiye,</p></div>
+      <div class="clip cap" id="cap3_2" data-start="14.924" data-duration="2.015" data-track-index="4"><p>paas rakh lo. Yahi hai <span class="hl g">Caching</span>.</p></div>
+      <div class="clip cap" id="cap4_0" data-start="16.939" data-duration="1.986" data-track-index="4"><p>Website mein, mandi hai <span class="hl">database</span>,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="18.925" data-duration="1.055" data-track-index="4"><p>fridge hai <span class="hl">cache</span>,</p></div>
+      <div class="clip cap" id="cap4_2" data-start="19.981" data-duration="1.738" data-track-index="4"><p>jaise <span class="hl">Redis</span>. Memory mein hai,</p></div>
+      <div class="clip cap" id="cap4_3" data-start="21.719" data-duration="1.417" data-track-index="4"><p>isliye super fast.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="23.136" data-duration="1.117" data-track-index="4"><p>Pehle cache dekho.</p></div>
+      <div class="clip cap" id="cap5_1" data-start="24.253" data-duration="1.117" data-track-index="4"><p>Mila, to <span class="hl g">cache hit</span>.</p></div>
+      <div class="clip cap" id="cap5_2" data-start="25.370" data-duration="2.607" data-track-index="4"><p>Nahi mila, to <span class="hl">cache miss</span>: database se laao,</p></div>
+      <div class="clip cap" id="cap5_3" data-start="27.977" data-duration="1.976" data-track-index="4"><p>aur cache mein bhi rakh do.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="29.953" data-duration="1.836" data-track-index="4"><p>Ye read flow hai <span class="hl">cache-aside</span>.</p></div>
+      <div class="clip cap" id="cap6_1" data-start="31.789" data-duration="1.646" data-track-index="4"><p>Request aayi: pehle cache,</p></div>
+      <div class="clip cap" id="cap6_2" data-start="33.434" data-duration="1.076" data-track-index="4"><p>miss pe database,</p></div>
+      <div class="clip cap" id="cap6_3" data-start="34.510" data-duration="2.072" data-track-index="4"><p>phir result cache mein save.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="36.582" data-duration="1.309" data-track-index="4"><p>Par doodh <span class="hl">kharab</span> hota hai.</p></div>
+      <div class="clip cap" id="cap7_1" data-start="37.891" data-duration="1.309" data-track-index="4"><p>Jo data jaldi badalta hai,</p></div>
+      <div class="clip cap" id="cap7_2" data-start="39.200" data-duration="0.956" data-track-index="4"><p>us pe <span class="hl">expiry</span> lagao.</p></div>
+      <div class="clip cap" id="cap7_3" data-start="40.156" data-duration="1.961" data-track-index="4"><p>Isse kehte hain <span class="hl g">TTL</span>, time to live.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="42.117" data-duration="1.172" data-track-index="4"><p>Fridge bhar gaya?</p></div>
+      <div class="clip cap" id="cap8_1" data-start="43.289" data-duration="2.895" data-track-index="4"><p>Jo cheez <span class="hl">sabse lambe time se use nahi hui</span>,</p></div>
+      <div class="clip cap" id="cap8_2" data-start="46.184" data-duration="1.447" data-track-index="4"><p>woh bahar. Ye hai <span class="hl">LRU</span>,</p></div>
+      <div class="clip cap" id="cap8_3" data-start="47.631" data-duration="1.679" data-track-index="4"><p>least recently used.</p></div>
+      <div class="clip cap" id="cap9_0" data-start="49.310" data-duration="2.168" data-track-index="4"><p>Ab mandi mein doodh <span class="hl">60 rupaye</span> ho gaya,</p></div>
+      <div class="clip cap" id="cap9_1" data-start="51.478" data-duration="2.053" data-track-index="4"><p>par cache mein abhi bhi <span class="hl">55</span> pada hai.</p></div>
+      <div class="clip cap" id="cap9_2" data-start="53.531" data-duration="1.327" data-track-index="4"><p>Ye hai <span class="hl">stale data</span>.</p></div>
+      <div class="clip cap" id="cap10_0" data-start="54.858" data-duration="2.056" data-track-index="4"><p>Solution? Database update hote hi,</p></div>
+      <div class="clip cap" id="cap10_1" data-start="56.914" data-duration="2.056" data-track-index="4"><p>cache wali entry <span class="hl g">invalidate</span> karo.</p></div>
+      <div class="clip cap" id="cap10_2" data-start="58.971" data-duration="2.294" data-track-index="4"><p>Agli request fresh data laayegi.</p></div>
+      <div class="clip cap" id="cap11_0" data-start="61.265" data-duration="1.085" data-track-index="4"><p>Interview mein bolo,</p></div>
+      <div class="clip cap" id="cap11_1" data-start="62.350" data-duration="1.465" data-track-index="4"><p>cache <span class="hl">reads fast</span> karta hai,</p></div>
+      <div class="clip cap" id="cap11_2" data-start="63.816" data-duration="1.628" data-track-index="4"><p><span class="hl">database ka load</span> ghataata hai,</p></div>
+      <div class="clip cap" id="cap11_3" data-start="65.444" data-duration="2.307" data-track-index="4"><p>par trade-off hai <span class="hl g">speed vs freshness</span>.</p></div>
+      <div class="clip cap" id="cap12_0" data-start="67.751" data-duration="2.527" data-track-index="4"><p><span class="hl">Save</span> kar lo, interview se pehle kaam aayega.</p></div>
+      <div class="clip cap" id="cap12_1" data-start="70.278" data-duration="0.940" data-track-index="4"><p>Aur <span class="hl g">follow</span> karo,</p></div>
+      <div class="clip cap" id="cap12_2" data-start="71.218" data-duration="2.602" data-track-index="4"><p>roz ek system design concept.</p></div>
+      <audio id="vo1" class="clip" src="voice/aman-energetic/_tight/vo01.wav" data-start="0.25" data-duration="4.702" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="voice/aman-energetic/_tight/vo02.wav" data-start="5.252" data-duration="6.479" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="voice/aman-energetic/_tight/vo03.wav" data-start="12.03" data-duration="4.609" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="voice/aman-energetic/_tight/vo04.wav" data-start="16.939" data-duration="5.897" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="voice/aman-energetic/_tight/vo05.wav" data-start="23.136" data-duration="6.517" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="voice/aman-energetic/_tight/vo06.wav" data-start="29.953" data-duration="6.330" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="voice/aman-energetic/_tight/vo07.wav" data-start="36.582" data-duration="5.235" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="voice/aman-energetic/_tight/vo08.wav" data-start="42.117" data-duration="6.893" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo9" class="clip" src="voice/aman-energetic/_tight/vo09.wav" data-start="49.31" data-duration="5.248" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="voice/aman-energetic/_tight/vo10.wav" data-start="54.858" data-duration="6.107" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="voice/aman-energetic/_tight/vo11.wav" data-start="61.265" data-duration="6.187" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo12" class="clip" src="voice/aman-energetic/_tight/vo12.wav" data-start="67.751" data-duration="5.171" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="audio/sfx-aman-energetic.wav" data-start="0" data-duration="73.82" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 5.252, 12.03, 16.939, 23.136, 29.953, 36.582, 42.117, 49.31, 54.858, 61.265, 67.751], E = [5.252, 12.03, 16.939, 23.136, 29.953, 36.582, 42.117, 49.31, 54.858, 61.265, 67.751, 73.82], V = [0.25, 5.252, 12.03, 16.939, 23.136, 29.953, 36.582, 42.117, 49.31, 54.858, 61.265, 67.751], TOTAL = 73.82;
+      const D = [4.702, 6.479, 4.609, 5.897, 6.517, 6.33, 5.235, 6.893, 5.248, 6.107, 6.187, 5.171];          // voice length per line
+      const PZ = [[1.385, 2.165, 2.982, 4.869], [5.853, 7.428, 10.33, 11.111], [13.255, 14.924, 15.671], [18.745, 19.616, 20.681, 21.76], [24.037, 24.67, 25.351, 26.075, 27.021, 28.459, 29.575], [31.723, 31.915, 33.061, 33.651, 34.934], [37.736, 39.199, 40.42], [43.06, 44.231, 46.107, 46.71, 47.455], [51.258, 52.606, 53.45], [56.314, 57.317, 59.053, 59.14], [62.226], [68.539, 71.064]];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 70, "y": 700, "scale": 0.58};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+P.face(0, "q", E[0] - .7);
+tl.fromTo("#hdb .cpu i", { scaleX: .8 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 0)
+  .to("#hdb", { x: 7, duration: .05, yoyo: true, repeat: 11 }, .15)
+  .to("#hdb", { boxShadow: "0 0 130px rgba(244,63,94,.85)", duration: .35, yoyo: true, repeat: 5 }, 0)
+  .to("#hdb", { x: 7, duration: .05, yoyo: true, repeat: 11 }, 2.225);
+document.querySelectorAll(".hq").forEach((el, j) => {
+  tl.fromTo(el, { x: -260 - 40 * j, opacity: j < 6 ? 1 : 0 }, { x: 0, opacity: 1, duration: .5 + .07 * j, ease: "power2.out" }, j < 6 ? 0 : .25 * j)
+    .to(el, { y: -10, duration: .14, yoyo: true, repeat: 7, ease: "sine.inOut" }, 1.2 + .05 * j);
+});
+P.flick(.3); P.shake(2.225); P.flick(2.625);
+
+
+// ── scene stage ──
+
+const K = {"trip2": [7.584], "trip3": [9.139, 9.658, 10.176], "tired": 11.148, "fridge": 12.23, "aha": 15.671, "map": [17.089, 18.118, 18.885, 21.892], "redis": 19.711, "hit": 24.446, "miss": 26.27, "missdb": 1.303, "missback": 0.978, "steps": [33.118, 33.751, 35.144], "ca": 32.668, "ttl": 36.732, "expire": 37.577, "ttlok": 40.42, "full": 42.462, "lru": 42.217, "evict": 46.253, "lured": 45.219, "lruok": 46.942, "price": 50.622, "stale": 51.934, "staletag": 52.774, "inval": 58.217, "fresh": 59.194};
+const PF = [200, -105], PM = [560, -40];
+const glowOK = "0 0 70px rgba(34,197,94,.65)", glowCy = "0 0 40px rgba(56,189,248,.25)", glowRed = "0 0 60px rgba(244,63,94,.6)";
+function trip(sel, pts, t0, durs) {            // dot hops through pts (relative to home), then fades at home
+  tl.set(sel, { x: 0, y: 0, opacity: 1, scale: 1 }, t0);
+  let t = t0;
+  pts.forEach((p, j) => { tl.to(sel, { x: p[0], y: p[1], duration: durs[j], ease: "power1.inOut" }, t); t += durs[j]; });
+  tl.to(sel, { opacity: 0, scale: .4, duration: .2 }, t);
+  return t;
+}
+function pulse(sel, color, glow, t) {
+  tl.to(sel, { borderColor: color, boxShadow: glow, scale: 1.04, duration: .12 }, t)
+    .to(sel, { scale: 1, duration: .25 }, t + .15);
+}
+function tagIn(sel, t, hold) {
+  tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t)
+    .to(sel, { opacity: 0, duration: .2 }, t + hold);
+}
+function fill(k, t) {
+  tl.to("#it" + k, { opacity: 1, duration: .2 }, t).fromTo("#it" + k, { x: 120 }, { x: 0, duration: .35, ease: "back.out(2)" }, t);
+}
+
+// initial state
+tl.set("#fridge, #redis", { opacity: 0 }, 0).set("#sbox", { scale: 1.05, x: 20, y: -10 }, 0);
+
+// 2 · har baar mandi jaoge? — slow trip with a 20-min badge, faster trips, counter climbs, "thak gaye na?"
+tl.from("#home", { x: -160, opacity: 0, duration: .45, ease: "power3.out" }, S[1] + .05)
+  .from("#mandi", { x: 200, opacity: 0, duration: .45, ease: "power3.out" }, S[1] + .2);
+trip("#d0", [PM, [0, 0]], K.trip2[0], [1.1, 1.1]); pulse("#mandi", TOK.cyan, glowCy, K.trip2[0] + 1.1);
+tagIn("#clock", K.trip2[0] + .2, 99);
+K.trip3.forEach((t0, j) => trip("#d" + (j + 1), [PM, [0, 0]], t0, [.6, .6]));
+tl.to("#trips", { opacity: 1, duration: .2 }, K.trip3[0]);
+["2", "3", "4"].forEach((n, j) => tl.set("#trips .n", { textContent: n }, K.trip3[j] + .6));
+cam("#sbox", K.trip3[0], { scale: 1, x: 0, y: 0 }, .8);
+tl.to("#home b", { color: TOK.red, duration: .3 }, K.tired).to("#home svg", { x: 6, duration: .05, yoyo: true, repeat: 9 }, K.tired);
+P.face(K.tired, "x", 1.0); P.shake(K.tired);
+tl.to("#trips, #clock", { opacity: 0, duration: .2 }, E[1] - .25).to("#home b", { color: TOK.green, duration: .3 }, E[1] - .2);
+
+// 3 · fridge appears between home and mandi, stocked → Caching (green)
+tl.to("#fridge", { opacity: 1, duration: .2 }, K.fridge).from("#fridge", { scale: 0, duration: .5, ease: "back.out(2.2)" }, K.fridge);
+fill(0, K.fridge + .6); fill(1, K.fridge + .9);
+tl.set("#pr0", { textContent: "₹55" }, 0);
+P.hop(K.fridge + .2);
+tl.to("#fridge", { borderColor: TOK.green, boxShadow: glowOK, duration: .2 }, K.aha)
+  .to("#fridge", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .4 }, E[2] - .1);
+P.glow(K.aha, TOK.green, 1.0); P.face(K.aha, "ok", .9);
+
+// 4 · ghar → website relabel + speed
+const RL = (a, b, t) => tl.to(a, { opacity: 0, duration: .2 }, t).to(b, { opacity: 1, duration: .25 }, t + .1)
+                          .fromTo(b, { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t + .1);
+RL("#home .la", "#home .lb", K.map[0]);
+RL("#mandi .nm .la", "#mandi .nm .lb", K.map[1]);
+RL("#fridge .hd .la", "#fridge .hd .lb", K.map[2]);
+tl.to("#mandi", { borderColor: TOK.cyan, duration: .3 }, K.map[1]);
+tagIn("#redis", K.redis, 99);
+tl.to("#spdF", { opacity: 1, duration: .25 }, K.map[3]).to("#spdM", { opacity: 1, duration: .25 }, K.map[3] + .15)
+  .to("#spdF, #spdM", { opacity: 0, duration: .25 }, E[3] - .3);
+P.flick(K.map[3]);
+
+// 5 · hit (Doodh) then miss (Paneer → database → into the cache → back to the app)
+cam("#sbox", S[4], { scale: 1.04, x: 10, y: -8 }, 1.2);
+trip("#d0", [PF, [0, 0]], K.hit, [.45, .35]);
+pulse("#it0", TOK.green, glowOK, K.hit + .45); pulse("#fridge", TOK.green, glowOK, K.hit + .45);
+tl.to("#fridge", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, K.hit + 1.1);
+tagIn("#tHit", K.hit + .45, 1.0);
+trip("#d1", [PF, PM, PF, [0, 0]], K.miss, [.45, K.missdb, K.missback, .4]);
+pulse("#fridge", TOK.red, glowRed, K.miss + .45); tagIn("#tMiss", K.miss + .45, 1.0);
+pulse("#mandi", TOK.cyan, glowCy, K.miss + .45 + K.missdb);
+tl.to("#fridge", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, K.miss + 1.2);
+fill(2, K.miss + .45 + K.missdb + K.missback);
+P.face(K.miss + .45, "x", .8);
+cam("#sbox", E[4] - .4, { scale: 1, x: 0, y: 0 }, .6);
+
+// 6 · cache-aside read flow: each step lights up as it is said, while a request (Anda) plays it out
+tl.to("#redis", { opacity: 0, duration: .2 }, S[5]).to(".step", { opacity: 1, duration: .25, stagger: .1 }, S[5] + .1);
+const STEPC = (k, t) => tl.to("#st" + k, { borderColor: TOK.cyan, color: TOK.body, duration: .15 }, t)
+  .to("#st" + k + " i", { background: TOK.cyan, color: TOK.navy900, duration: .15 }, t)
+  .fromTo("#st" + k, { scale: 1.08 }, { scale: 1, duration: .3 }, t);
+const SA = K.steps;
+tl.set("#d2", { x: 0, y: 0, opacity: 1, scale: 1 }, K.ca)
+  .to("#d2", { x: PF[0], y: PF[1], duration: .45, ease: "power1.inOut" }, K.ca)
+  .to("#d2", { x: PM[0], y: PM[1], duration: Math.max(.3, SA[1] - SA[0]), ease: "power1.inOut" }, SA[0])
+  .to("#d2", { x: PF[0], y: PF[1], duration: Math.max(.3, SA[2] - SA[1]), ease: "power1.inOut" }, SA[1])
+  .to("#d2", { x: 0, y: 0, duration: .4, ease: "power1.inOut" }, SA[2] + .1)
+  .to("#d2", { opacity: 0, scale: .4, duration: .2 }, SA[2] + .5);
+STEPC(0, SA[0]); STEPC(1, SA[1]); STEPC(2, SA[2]);
+pulse("#fridge", TOK.red, glowRed, SA[0]);
+tl.to("#fridge", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, SA[0] + .5);
+fill(3, SA[2]);
+tl.to("#st2", { borderColor: TOK.green, duration: .2 }, SA[2] + .4).to("#st2 i", { background: TOK.green, duration: .2 }, SA[2] + .4);
+P.flick(SA[0]);
+tl.to(".step", { opacity: 0, duration: .25 }, E[5] - .3).to("#redis", { opacity: 1, duration: .25 }, E[5] - .1);
+
+// 7 · TTL — expiry only on data that changes (Doodh, Dahi); Doodh expires and leaves
+cam("#sbox", S[6], { scale: 1.05, x: 60, y: 0 }, 1.0);
+tl.to("#s0 .tt, #s1 .tt", { opacity: 1, duration: .2 }, K.ttl)
+  .fromTo("#tt0", { scaleX: 1 }, { scaleX: 0, duration: K.expire - K.ttl, ease: "none" }, K.ttl)
+  .fromTo("#tt1", { scaleX: 1 }, { scaleX: .4, duration: E[6] - K.ttl - .4, ease: "none" }, K.ttl)
+  .to("#it0", { borderColor: TOK.red, backgroundColor: "#3A1220", duration: .2 }, K.expire)
+  .to("#it0", { x: 8, duration: .05, yoyo: true, repeat: 7 }, K.expire)
+  .to("#it0", { opacity: 0, x: 140, duration: .4 }, K.expire + .6);
+tagIn("#cTTL", K.ttlok, 99);
+P.glow(K.ttlok, TOK.green, .9);
+tl.to(".slot .tt", { opacity: 0, duration: .2 }, E[6] - .3).to("#cTTL", { opacity: 0, duration: .2 }, E[6] - .3);
+cam("#sbox", E[6] - .5, { scale: 1, x: 0, y: 0 }, .5);
+
+// 8 · LRU — fridge full, Butter needs space → the item unused for the longest time (Dahi, 5 din) goes
+tl.set("#it0", { x: 0, borderColor: TOK.ear, backgroundColor: TOK.navy700 }, S[7] - .05);
+fill(0, S[7]);
+const LU = ["abhi", "5 din", "2 din", "1 din"];
+LU.forEach((s, k) => tl.set("#lu" + k, { textContent: s }, 0));
+tl.to("#butter", { opacity: 1, duration: .2 }, K.full - .2).from("#butter", { y: -40, duration: .35, ease: "back.out(2)" }, K.full - .2);
+pulse("#fridge", TOK.red, glowRed, K.full); tagIn("#tFull", K.full, .9);
+tl.to("#pr0", { opacity: 0, duration: .15 }, K.full + .2).to(".slot .lu", { opacity: 1, duration: .2, stagger: .08 }, K.full + .3)
+  .to("#lu1", { color: TOK.red, duration: .2 }, K.lured)
+  .to("#it1", { x: 200, opacity: 0, duration: .45, ease: "power2.in" }, K.evict)
+  .to("#lu1", { opacity: 0, duration: .2 }, K.evict)
+  .to("#butter", { x: -372, y: 182, duration: .6, ease: "power2.inOut" }, K.evict + .2)
+  .to("#fridge", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, K.evict + .2);
+tagIn("#cLRU", K.lruok, 99);
+P.face(K.full, "x", .8); P.glow(K.lruok, TOK.green, .8);
+tl.to(".slot .lu, #cLRU", { opacity: 0, duration: .2 }, E[7] - .3).to("#pr0", { opacity: 1, duration: .2 }, E[7] - .2);
+
+// 9 · problem — the database price changes, the cache still says ₹55
+tl.to("#mprice", { opacity: 1, duration: .25 }, S[8] + .1)
+  .set("#mprice .p0", { display: "none" }, K.price).set("#mprice .p1", { display: "inline" }, K.price)
+  .fromTo("#mprice", { scale: 1.25 }, { scale: 1, duration: .35, ease: "back.out(3)" }, K.price);
+pulse("#mandi", TOK.green, glowOK, K.price);
+tl.to("#pr0", { color: TOK.red, duration: .2 }, K.stale).to("#it0", { borderColor: TOK.red, duration: .2 }, K.stale)
+  .to("#it0", { x: 8, duration: .05, yoyo: true, repeat: 7 }, K.stale);
+tagIn("#cStale", K.staletag, E[8] - K.staletag + .15);
+P.face(K.stale, "x", 1.0);
+
+// 10 · solution — invalidate the entry on update; the next request misses, reads ₹60, cache refilled
+tl.to("#it0", { opacity: 0, x: 140, duration: .35 }, K.inval)
+  .set("#pr0", { textContent: "₹60", color: TOK.green }, K.inval + .4)
+  .set("#it0", { x: 0, borderColor: TOK.green, backgroundColor: TOK.navy700 }, K.inval + .4);
+tagIn("#cInv", K.inval, 99);
+trip("#d3", [PF, PM, PF, [0, 0]], K.fresh, [.4, .5, .5, .35]);
+pulse("#fridge", TOK.red, glowRed, K.fresh + .4);
+tl.to("#fridge", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, K.fresh + .9);
+fill(0, K.fresh + 1.4);
+P.glow(K.fresh + 1.4, TOK.green, 1.0); P.face(K.fresh + 1.4, "ok", .9);
+
+// ── scene recap ──
+
+tl.from("#recap .rc", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[10] + .05);
+tl.set("#recap .ck", { background: TOK.line, color: TOK.line }, 0);
+[62.9711, 64.51785, 66.18834].forEach((t, k) => {
+  tl.to("#rc" + k + " .ck", { background: TOK.green, color: TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc" + k + " .ck", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc" + k, { borderColor: TOK.green, scale: 1.03, duration: .2 }, t)
+    .to("#rc" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(62.971, "ok", 4.680); P.glow(66.188, TOK.green, .8);
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 67.851, FOLLOW_T = 70.3365;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

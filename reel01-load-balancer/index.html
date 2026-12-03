@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Load Balancer in 1 minute — @reeltohire</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:104px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:500px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+#hsrv { position:absolute; left:620px; top:700px; width:300px; height:250px; border-radius:30px; background:#3A1220;
+  border:6px solid #F43F5E; box-shadow:0 0 80px rgba(244,63,94,.55); }
+#hsrv .nm { position:absolute; top:34px; width:100%; text-align:center; font-size:46px; font-weight:700; color:#FDA4AF; letter-spacing:.06em; }
+#hsrv .cpu { position:absolute; left:34px; right:34px; top:118px; height:30px; border-radius:15px; background:rgba(255,255,255,.12); overflow:hidden; }
+#hsrv .cpu i { position:absolute; left:0; top:0; bottom:0; width:100%; background:#F43F5E; transform-origin:0 50%; }
+#hsrv .pct { position:absolute; top:168px; width:100%; text-align:center; font-size:38px; font-weight:700; color:#F43F5E; }
+.hq { position:absolute; width:46px; height:46px; border-radius:50%; box-shadow:0 0 14px rgba(238,242,247,.3); }
+
+
+#sbox { position:absolute; left:0; top:450px; width:1080px; height:650px; transform-origin:50% 50%; }
+.counter { position:absolute; left:510px; width:420px; height:130px; border-radius:30px; background:#13213D;
+  border:5px solid #38BDF8; box-shadow:0 0 36px rgba(56,189,248,.22); }
+.counter .lab { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:700; }
+.counter .lab.b { opacity:0; color:#38BDF8; }
+.counter .down { position:absolute; right:-16px; top:-26px; background:#F43F5E; color:#fff; font-size:30px; font-weight:700;
+  letter-spacing:.06em; padding:5px 16px; border-radius:10px; opacity:0; }
+.counter .load { position:absolute; left:-38px; top:50%; margin-top:-36px; width:72px; height:72px; border-radius:50%; opacity:0;
+  background:#0A1222; border:5px solid #C3CEDD; font-size:40px; font-weight:700; color:#EEF2F7; }
+.counter .load i { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-style:normal; }
+.counter .load .n1 { opacity:0; }
+.dot { position:absolute; width:46px; height:46px; border-radius:50%; box-shadow:0 0 16px rgba(238,242,247,.25);
+  display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; color:#0A1222; }
+.dot.f { left:-70px; top:303px; opacity:0; }
+.guard { position:absolute; left:100px; top:181px; width:290px; height:290px; border-radius:50%;
+  background:#0B1324; border:7px solid #38BDF8; box-shadow:0 0 60px rgba(56,189,248,.45); transform-origin:50% 50%; }
+#guard2 { top:500px; opacity:0; border-color:#C3CEDD; box-shadow:none; transform-origin:50% 0; }
+#guard { z-index:2; }
+.guard .lab { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:700; color:#38BDF8; }
+.guard .lab.a { font-size:54px; letter-spacing:.04em; }
+#guard .lab.b { opacity:0; font-size:104px; }
+#guard2 .lab { color:#C3CEDD; font-size:88px; }
+.gtag { position:absolute; left:135px; width:220px; text-align:center; top:127px; opacity:0;
+  font-size:30px; font-weight:700; letter-spacing:.1em; color:#0A1222; background:#22C55E; padding:6px 0; border-radius:12px; }
+.gtag.sb { top:550px; left:331px; width:180px; background:#C3CEDD; }
+#stTag { position:absolute; left:482px; top:0px; width:60px; height:60px; border-radius:50%; opacity:0; z-index:3;
+  background:#22C55E; color:#0A1222; font-size:34px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+#userA { position:absolute; left:34px; top:20px; width:110px; opacity:0; text-align:center; }
+#sbox .dot.st { left:66px; top:130px; opacity:0; }
+#userA svg { width:100px; height:100px; }
+#userA b { display:block; font-size:30px; color:#22C55E; }
+#pin { position:absolute; left:0; top:0; width:1080px; height:650px; opacity:0; overflow:visible; }
+#pin path { stroke-dasharray:14 12; stroke-dashoffset:900; }
+.hb { position:absolute; left:227px; top:308px; width:36px; height:36px; border-radius:50%;
+  border:6px solid #38BDF8; opacity:0; }
+#qmarks { position:absolute; left:70px; top:150px; font-size:110px; color:#38BDF8; opacity:0; letter-spacing:.1em; }
+#reqlab { position:absolute; left:60px; width:370px; text-align:center; top:501px; font-size:38px; font-weight:700; color:#C3CEDD; opacity:0; }
+#reqlab i { display:inline-block; width:30px; height:30px; border-radius:50%; background:#38BDF8; vertical-align:-3px; }
+#hc { position:absolute; left:70px; width:350px; text-align:center; top:495px; font-size:38px; font-weight:700; color:#22C55E; opacity:0;
+  border:4px solid #22C55E; padding:10px 0; border-radius:16px; background:rgba(34,197,94,.1); }
+
+#recap .rc { position:absolute; left:90px; right:130px; height:140px; display:flex; align-items:center; gap:30px; padding:0 36px;
+  font-size:50px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .ck { flex:none; width:80px; height:80px; border-radius:50%; background:#22C55E; color:#0A1222;
+  display:flex; align-items:center; justify-content:center; font-size:52px; }
+#rc0 { top:520px; } #rc1 { top:700px; } #rc2 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.12" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="69.12" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="6.589" data-track-index="1">
+<div id="hsrv"><div class="nm">SERVER</div><div class="cpu"><i></i></div><div class="pct">CPU 100%</div></div>
+<div class="hq" id="hq0" style="left:560px;top:835px;background:#38BDF8"></div>
+<div class="hq" id="hq1" style="left:508px;top:835px;background:#EEF2F7"></div>
+<div class="hq" id="hq2" style="left:456px;top:835px;background:#C3CEDD"></div>
+<div class="hq" id="hq3" style="left:404px;top:835px;background:#38BDF8"></div>
+<div class="hq" id="hq4" style="left:352px;top:835px;background:#EEF2F7"></div>
+<div class="hq" id="hq5" style="left:534px;top:783px;background:#C3CEDD"></div>
+<div class="hq" id="hq6" style="left:482px;top:783px;background:#38BDF8"></div>
+<div class="hq" id="hq7" style="left:430px;top:783px;background:#EEF2F7"></div>
+<div class="hq" id="hq8" style="left:378px;top:783px;background:#C3CEDD"></div>
+<div id="hin"></div>
+        <div class="k2 disp">LOAD<br/><span class="hl">BALANCER</span></div>
+        <div class="k3">INTERVIEW KA #1 SAWAAL</div>
+      </div>
+      <div id="stage" class="clip scene" data-start="6.589" data-duration="49.488" data-track-index="2">
+<div id="sbox">
+<svg id="pin" viewBox="0 0 1080 650"><path d="M 390 326 C 450 206, 390 95, 504 95" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/></svg>
+<div class="counter" id="c0" style="top:30px"><span class="lab a">Cashier 1</span><span class="lab b">Server 1</span><span class="down">DOWN</span><span class="load" id="ld0"><i class="n0">3</i><i class="n1">3</i></span></div>
+<div class="counter" id="c1" style="top:184px"><span class="lab a">Cashier 2</span><span class="lab b">Server 2</span><span class="down">DOWN</span><span class="load" id="ld1"><i class="n0">1</i><i class="n1">2</i></span></div>
+<div class="counter" id="c2" style="top:338px"><span class="lab a">Cashier 3</span><span class="lab b">Server 3</span><span class="down">DOWN</span><span class="load" id="ld2"><i class="n0">4</i><i class="n1">4</i></span></div>
+<div class="counter" id="c3" style="top:492px"><span class="lab a">Cashier 4</span><span class="lab b">Server 4</span><span class="down">DOWN</span><span class="load" id="ld3"><i class="n0">2</i><i class="n1">2</i></span></div>
+<div class="dot q" id="q0" style="left:450px;top:72px;background:#38BDF8"></div>
+<div class="dot q" id="q1" style="left:394px;top:72px;background:#EEF2F7"></div>
+<div class="dot q" id="q2" style="left:338px;top:72px;background:#C3CEDD"></div>
+<div class="dot q" id="q3" style="left:282px;top:72px;background:#38BDF8"></div>
+<div class="dot q" id="q4" style="left:226px;top:72px;background:#EEF2F7"></div>
+<div class="dot q" id="q5" style="left:170px;top:72px;background:#C3CEDD"></div>
+<div class="dot q" id="q6" style="left:114px;top:72px;background:#38BDF8"></div>
+<div class="dot q" id="q7" style="left:58px;top:72px;background:#EEF2F7"></div>
+<div id="qmarks" class="disp">? ? ?</div>
+<div id="guard2" class="guard"><span class="lab disp">LB2</span></div>
+<div id="guard" class="guard"><span class="lab a">GUARD</span><span class="lab b disp">LB</span></div>
+<div class="gtag" id="tagActive">ACTIVE</div>
+<div class="gtag sb" id="tagStandby">STANDBY</div>
+<div id="userA"><svg viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#22C55E"/><path d="M14 92 Q14 58 50 58 Q86 58 86 92 Z" fill="#22C55E"/></svg><b>User A</b></div>
+<div id="stTag">A</div>
+<div class="hb" id="hb0_0"></div>
+<div class="hb" id="hb0_1"></div>
+<div class="hb" id="hb1_0"></div>
+<div class="hb" id="hb1_1"></div>
+<div class="hb" id="hb2_0"></div>
+<div class="hb" id="hb2_1"></div>
+<div class="hb" id="hb3_0"></div>
+<div class="hb" id="hb3_1"></div>
+<div class="dot f" id="f0" style="background:#38BDF8"></div>
+<div class="dot f" id="f1" style="background:#EEF2F7"></div>
+<div class="dot f" id="f2" style="background:#C3CEDD"></div>
+<div class="dot f" id="f3" style="background:#38BDF8"></div>
+<div class="dot f" id="f4" style="background:#EEF2F7"></div>
+<div class="dot f" id="f5" style="background:#C3CEDD"></div>
+<div class="dot f" id="f6" style="background:#38BDF8"></div>
+<div class="dot f" id="f7" style="background:#EEF2F7"></div>
+<div class="dot f" id="f8" style="background:#C3CEDD"></div>
+<div class="dot f" id="f9" style="background:#38BDF8"></div>
+<div class="dot f" id="f10" style="background:#EEF2F7"></div>
+<div class="dot f" id="f11" style="background:#C3CEDD"></div>
+<div class="dot f" id="f12" style="background:#38BDF8"></div>
+<div class="dot f" id="f13" style="background:#EEF2F7"></div>
+<div class="dot f" id="f14" style="background:#C3CEDD"></div>
+<div class="dot f" id="f15" style="background:#38BDF8"></div>
+<div class="dot f" id="f16" style="background:#EEF2F7"></div>
+<div class="dot f" id="f17" style="background:#C3CEDD"></div>
+<div class="dot f" id="rr0" style="background:#38BDF8">1</div>
+<div class="dot f" id="rr1" style="background:#38BDF8">2</div>
+<div class="dot f" id="rr2" style="background:#38BDF8">3</div>
+<div class="dot f" id="rr3" style="background:#38BDF8">4</div>
+<div class="dot f" id="rr4" style="background:#38BDF8">1</div>
+<div class="dot f" id="lc0" style="background:#EEF2F7"></div>
+<div class="dot st" id="st0" style="background:#22C55E">A</div>
+<div class="dot st" id="st1" style="background:#22C55E">A</div>
+<div class="dot st" id="st2" style="background:#22C55E">A</div>
+<div id="reqlab"><i></i> = request</div>
+<div id="hc">HEALTH CHECK <svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="56.077" data-duration="6.132" data-track-index="2">
+<div class="rc" id="rc0"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Traffic baant-ta hai</div>
+<div class="rc" id="rc1"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Down servers hataata hai</div>
+<div class="rc" id="rc2"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>System ko scale karta hai</div>
+      </div>
+      <div id="cta" class="clip scene" data-start="62.209" data-duration="6.911" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>SAVE KAR LO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Next: <span class="hl">Caching</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="6.589" data-duration="5.146" data-track-index="3"><h2>Ek bank, ek cashier</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="11.735" data-duration="4.093" data-track-index="3"><h2>Counters badha diye…</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="15.828" data-duration="5.467" data-track-index="3"><h2>Guard = Load Balancer</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="21.295" data-duration="4.426" data-track-index="3"><h2>Bank <svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Website</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="25.721" data-duration="5.305" data-track-index="3"><h2>1 · Round Robin</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="31.026" data-duration="6.006" data-track-index="3"><h2>2 · Least Connections</h2></div>
+      <div class="clip ttl" id="ttl8" data-start="37.032" data-duration="6.713" data-track-index="3"><h2>Health Check</h2></div>
+      <div class="clip ttl" id="ttl9" data-start="43.745" data-duration="6.656" data-track-index="3"><h2>Sticky Session</h2></div>
+      <div class="clip ttl" id="ttl10" data-start="50.401" data-duration="5.676" data-track-index="3"><h2>Guard hi gir gaya?</h2></div>
+      <div class="clip ttl" id="ttl11" data-start="56.077" data-duration="6.132" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="1.592" data-track-index="4"><p>Interviewer ne pucha,</p></div>
+      <div class="clip cap" id="cap1_1" data-start="1.592" data-duration="1.406" data-track-index="4"><p><span class="hl">load balancer</span> kya hai?</p></div>
+      <div class="clip cap" id="cap1_2" data-start="2.998" data-duration="1.150" data-track-index="4"><p>Aur tum atak gaye.</p></div>
+      <div class="clip cap" id="cap1_3" data-start="4.148" data-duration="2.441" data-track-index="4"><p>Ek minute do, poora samjha deta hoon.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="6.589" data-duration="1.126" data-track-index="4"><p>Socho ek <span class="hl">bank</span> hai,</p></div>
+      <div class="clip cap" id="cap2_1" data-start="7.715" data-duration="1.252" data-track-index="4"><p>aur sirf <span class="hl">ek cashier</span>.</p></div>
+      <div class="clip cap" id="cap2_2" data-start="8.967" data-duration="1.314" data-track-index="4"><p>Customer badhte gaye,</p></div>
+      <div class="clip cap" id="cap2_3" data-start="10.281" data-duration="1.454" data-track-index="4"><p>line lambi hoti gayi.</p></div>
+      <div class="clip cap" id="cap3_0" data-start="11.735" data-duration="1.922" data-track-index="4"><p>Bank ne <span class="hl">teen aur cashier</span> rakh liye.</p></div>
+      <div class="clip cap" id="cap3_1" data-start="13.657" data-duration="0.878" data-track-index="4"><p>Par ab customer,</p></div>
+      <div class="clip cap" id="cap3_2" data-start="14.535" data-duration="1.293" data-track-index="4"><p><span class="hl">kis counter</span> pe jaaye?</p></div>
+      <div class="clip cap" id="cap4_0" data-start="15.828" data-duration="1.498" data-track-index="4"><p>Gate pe ek <span class="hl">guard</span> khada hai,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="17.326" data-duration="2.552" data-track-index="4"><p>jo har customer ko <span class="hl">sahi counter</span> pe bhejta hai.</p></div>
+      <div class="clip cap" id="cap4_2" data-start="19.878" data-duration="1.417" data-track-index="4"><p>Yahi hai <span class="hl g">Load Balancer</span>.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="21.295" data-duration="1.715" data-track-index="4"><p>Website mein, cashier hain <span class="hl">servers</span>,</p></div>
+      <div class="clip cap" id="cap5_1" data-start="23.010" data-duration="1.160" data-track-index="4"><p>customer hain <span class="hl">requests</span>,</p></div>
+      <div class="clip cap" id="cap5_2" data-start="24.169" data-duration="1.552" data-track-index="4"><p>aur guard hai <span class="hl">load balancer</span>.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="25.721" data-duration="1.791" data-track-index="4"><p>Pehla tareeka, <span class="hl">Round Robin</span>.</p></div>
+      <div class="clip cap" id="cap6_1" data-start="27.512" data-duration="1.171" data-track-index="4"><p>Ek, do, teen, chaar,</p></div>
+      <div class="clip cap" id="cap6_2" data-start="28.682" data-duration="2.344" data-track-index="4"><p>phir se ek. Sabko <span class="hl">baari baari</span> se.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="31.026" data-duration="2.730" data-track-index="4"><p>Par kisi counter pe lamba kaam chal raha ho to?</p></div>
+      <div class="clip cap" id="cap7_1" data-start="33.756" data-duration="1.045" data-track-index="4"><p><span class="hl">Least Connections</span>.</p></div>
+      <div class="clip cap" id="cap7_2" data-start="34.801" data-duration="2.231" data-track-index="4"><p>Jiske paas <span class="hl">sabse kam</span> log, usse bhejo.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="37.032" data-duration="1.350" data-track-index="4"><p>Ek server <span class="hl">down</span> ho gaya?</p></div>
+      <div class="clip cap" id="cap8_1" data-start="38.382" data-duration="2.524" data-track-index="4"><p>Guard har kuch second mein check karta hai.</p></div>
+      <div class="clip cap" id="cap8_2" data-start="40.905" data-duration="1.702" data-track-index="4"><p>Isse kehte hain <span class="hl g">health check</span>.</p></div>
+      <div class="clip cap" id="cap8_3" data-start="42.607" data-duration="1.138" data-track-index="4"><p>Down server <span class="hl">skip</span>.</p></div>
+      <div class="clip cap" id="cap9_0" data-start="43.745" data-duration="2.750" data-track-index="4"><p>Kabhi user ka session <span class="hl">ek hi server</span> pe chahiye.</p></div>
+      <div class="clip cap" id="cap9_1" data-start="46.495" data-duration="1.913" data-track-index="4"><p>Tab guard usse wahin bhejta hai.</p></div>
+      <div class="clip cap" id="cap9_2" data-start="48.408" data-duration="1.993" data-track-index="4"><p>Isse kehte hain <span class="hl">sticky session</span>.</p></div>
+      <div class="clip cap" id="cap10_0" data-start="50.401" data-duration="1.758" data-track-index="4"><p>Aur agar <span class="hl">guard hi gir gaya</span>?</p></div>
+      <div class="clip cap" id="cap10_1" data-start="52.159" data-duration="2.410" data-track-index="4"><p>Isliye do load balancers rakhte hain,</p></div>
+      <div class="clip cap" id="cap10_2" data-start="54.569" data-duration="1.508" data-track-index="4"><p>ek <span class="hl">active</span>, ek <span class="hl">standby</span>.</p></div>
+      <div class="clip cap" id="cap11_0" data-start="56.077" data-duration="2.914" data-track-index="4"><p>Interview mein bolo,</p></div>
+      <div class="clip cap" id="cap11_1" data-start="58.991" data-duration="1.412" data-track-index="4"><p>load balancer <span class="hl">traffic baant-ta</span> hai,</p></div>
+      <div class="clip cap" id="cap11_2" data-start="60.403" data-duration="1.546" data-track-index="4"><p><span class="hl">down servers hataata</span> hai,</p></div>
+      <div class="clip cap" id="cap11_3" data-start="61.949" data-duration="0.260" data-track-index="4"><p>aur system ko <span class="hl g">scale</span> karta hai.</p></div>
+      <div class="clip cap" id="cap12_0" data-start="62.209" data-duration="2.939" data-track-index="4"><p><span class="hl">Save</span> kar lo, interview se pehle kaam aayega.</p></div>
+      <div class="clip cap" id="cap12_1" data-start="65.148" data-duration="1.093" data-track-index="4"><p>Aur <span class="hl g">follow</span> karo,</p></div>
+      <div class="clip cap" id="cap12_2" data-start="66.241" data-duration="2.879" data-track-index="4"><p>roz ek system design concept.</p></div>
+      <audio id="vo1" class="clip" src="voice/aman-energetic/_tight/vo01.wav" data-start="0.25" data-duration="6.199" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="voice/aman-energetic/_tight/vo02.wav" data-start="6.589" data-duration="5.007" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="voice/aman-energetic/_tight/vo03.wav" data-start="11.735" data-duration="3.953" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="voice/aman-energetic/_tight/vo04.wav" data-start="15.828" data-duration="5.327" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="voice/aman-energetic/_tight/vo05.wav" data-start="21.295" data-duration="4.286" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="voice/aman-energetic/_tight/vo06.wav" data-start="25.721" data-duration="5.165" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="voice/aman-energetic/_tight/vo07.wav" data-start="31.026" data-duration="5.866" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="voice/aman-energetic/_tight/vo08.wav" data-start="37.032" data-duration="6.573" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo9" class="clip" src="voice/aman-energetic/_tight/vo09.wav" data-start="43.745" data-duration="6.516" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="voice/aman-energetic/_tight/vo10.wav" data-start="50.401" data-duration="5.536" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="voice/aman-energetic/_tight/vo11.wav" data-start="56.077" data-duration="5.993" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo12" class="clip" src="voice/aman-energetic/_tight/vo12.wav" data-start="62.209" data-duration="6.014" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="audio/sfx-aman-energetic.wav" data-start="0" data-duration="69.12" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 6.589, 11.735, 15.828, 21.295, 25.721, 31.026, 37.032, 43.745, 50.401, 56.077, 62.209], E = [6.589, 11.735, 15.828, 21.295, 25.721, 31.026, 37.032, 43.745, 50.401, 56.077, 62.209, 69.12], V = [0.25, 6.589, 11.735, 15.828, 21.295, 25.721, 31.026, 37.032, 43.745, 50.401, 56.077, 62.209], TOTAL = 69.12;
+      const D = [6.199, 5.007, 3.953, 5.327, 4.286, 5.165, 5.866, 6.573, 6.516, 5.536, 5.993, 6.014];          // voice length per line
+      const PZ = [[1.419, 3.002, 3.364, 4.122, 4.264, 6.328], [7.605, 8.37, 8.972, 10.051, 10.196, 11.476], [13.549, 13.947, 14.552, 15.597], [17.247, 19.699, 21.029], [24.109], [26.596, 27.43, 29.38, 30.743], [31.53, 33.437, 34.62, 36.774], [38.237, 39.833, 40.463, 42.248, 43.486], [45.087, 46.561, 48.351, 50.132], [51.676, 54.012, 54.792, 55.818], [58.991, 60.403, 61.949], [63.089, 63.904, 64.908, 65.994, 67.85, 68.101]];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 70, "y": 700, "scale": 0.58};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+P.face(0, "q", E[0] - .7);                                  // confused from frame 0
+tl.fromTo("#hsrv .cpu i", { scaleX: .82 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 0)
+  .to("#hsrv", { x: 7, duration: .05, yoyo: true, repeat: 11 }, .15)
+  .to("#hsrv", { boxShadow: "0 0 130px rgba(244,63,94,.85)", duration: .35, yoyo: true, repeat: 5 }, 0)
+  .to("#hsrv", { x: 7, duration: .05, yoyo: true, repeat: 11 }, 2.854);
+document.querySelectorAll(".hq").forEach((el, j) => {
+  tl.fromTo(el, { x: -260 - 40 * j, opacity: j < 6 ? 1 : 0 }, { x: 0, opacity: 1, duration: .5 + .07 * j, ease: "power2.out" }, j < 6 ? 0 : .25 * j)
+    .to(el, { y: -10, duration: .14, yoyo: true, repeat: 7, ease: "sine.inOut" }, 1.2 + .05 * j);
+});
+P.flick(.3); P.shake(2.854); P.flick(3.254);
+
+
+// ── scene stage ──
+
+const FLIGHTS = [["#f0", 0, 17.428, true], ["#f1", 1, 17.808, true], ["#f2", 2, 18.188, true], ["#f3", 3, 18.568, true], ["#f4", 0, 18.948, true], ["#f5", 2, 22.581, true], ["#f6", 3, 23.081, true], ["#rr0", 0, 27.27, true], ["#rr1", 1, 27.71, true], ["#rr2", 2, 28.149, true], ["#rr3", 3, 28.588, true], ["#rr4", 0, 29.027, true], ["#lc0", 1, 34.663, true], ["#f7", 0, 41.896, true], ["#f8", 1, 42.246, true], ["#f9", 3, 42.596, true], ["#f10", 2, 45.7, true], ["#f11", 3, 46.0, true], ["#f12", 1, 55.53, true], ["#f13", 3, 55.83, true]];
+const CC = [95, 249, 403, 557], GCY = 326, XG = 292, XIN = 546, XOUT = 640;
+const glowOK = "0 0 60px rgba(34,197,94,.6)", glowCy = "0 0 36px rgba(56,189,248,.22)";
+const DEAD = new Set();                        // counters currently down (never flash green)
+function flash(k, t) {
+  tl.to("#c" + k, { borderColor: TOK.green, boxShadow: glowOK, scale: 1.04, duration: .1 }, t)
+    .to("#c" + k, { borderColor: TOK.cyan, boxShadow: glowCy, scale: 1, duration: .3 }, t + .2);
+}
+FLIGHTS.forEach(([sel, k, t0, fl]) => {        // request → guard → counter k (flashes green = served)
+  tl.set(sel, { x: 0, y: 0, opacity: 1, scale: 1 }, t0)
+    .to(sel, { x: XG, duration: .38, ease: "power1.in" }, t0)
+    .to(sel, { x: XIN, y: CC[k] - GCY, duration: .48, ease: "power2.out" }, t0 + .38)
+    .to(sel, { x: XOUT, scale: .3, opacity: 0, duration: .2 }, t0 + .86);
+  if (fl) flash(k, t0 + .86);
+});
+
+// 2 · one cashier, queue grows — camera starts pushed in on the single counter
+tl.set("#sbox", { scale: 1.06, x: -30, y: -10, transformOrigin: "50% 50%" }, 0);
+["#c1", "#c2", "#c3"].forEach(id => tl.set(id, { opacity: 0 }, 0));
+tl.set("#guard", { opacity: 0 }, 0).set(".dot.q", { opacity: 0 }, 0);
+tl.from("#c0", { x: 220, opacity: 0, duration: .45, ease: "power3.out" }, S[1] + .05);
+tl.to(".dot.q", { opacity: 1, duration: .15, stagger: D[1] / 12 }, S[1] + .4)
+  .from(".dot.q", { scale: 0, duration: .25, stagger: D[1] / 12, ease: "back.out(3)" }, S[1] + .4)
+  .to("#c0", { borderColor: TOK.red, boxShadow: "0 0 50px rgba(244,63,94,.45)", duration: .3 }, at(1, .7))
+  .to("#c0", { x: 6, duration: .05, yoyo: true, repeat: 7 }, at(1, .72));
+// 3 · more cashiers (camera pulls back), confusion
+cam("#sbox", S[2], { scale: 1, x: 0, y: 0 }, .8);
+tl.to("#c0", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, S[2] + .1)
+  .to(["#c1", "#c2", "#c3"], { opacity: 1, duration: .25, stagger: .2 }, S[2] + .15)
+  .from(["#c1", "#c2", "#c3"], { x: 220, duration: .4, stagger: .2, ease: "power3.out" }, S[2] + .15);
+tl.to("#qmarks", { opacity: 1, duration: .25 }, at(2, .55))
+  .from("#qmarks", { y: 20, duration: .3, ease: "back.out(3)" }, at(2, .55))
+  .to(".dot.q", { y: -14, duration: .16, yoyo: true, repeat: 5, stagger: .04 }, at(2, .55))
+  .to("#qmarks", { opacity: 0, duration: .25 }, E[2] - .3);
+P.face(at(2, .55), "q", 1.4); P.flick(at(2, .58));
+
+// 4 · guard appears (camera nudges toward it), queue spreads, customers routed
+cam("#sbox", S[3], { scale: 1.04, x: 0, y: -8 }, 1.0);
+tl.to("#guard", { opacity: 1, duration: .25 }, S[3] + .05)
+  .from("#guard", { scale: 0, duration: .5, ease: "back.out(2.5)" }, S[3] + .05);
+P.hop(S[3] + .2);
+document.querySelectorAll(".dot.q").forEach((el, j) => {
+  const k = j % 4;
+  tl.to(el, { x: j * 56, y: CC[k] - CC[0], duration: .45, ease: "power2.inOut" }, S[3] + .55 + j * .06)
+    .to(el, { x: 110 + j * 56, scale: .3, opacity: 0, duration: .3 }, S[3] + 1.05 + j * .06);
+});
+const AHA = 21.029;
+tl.to("#guard", { boxShadow: "0 0 100px rgba(34,197,94,.75)", borderColor: TOK.green, scale: 1.06, duration: .2 }, AHA)
+  .to("#guard", { boxShadow: "0 0 60px rgba(56,189,248,.45)", borderColor: TOK.cyan, scale: 1, duration: .3 }, E[3] - .1);
+P.glow(AHA, TOK.green, 1.0); P.face(AHA, "ok", .9);
+cam("#sbox", E[3] - .4, { scale: 1, x: 0, y: 0 }, .6);
+
+// 5 · relabel bank → website
+tl.to(".counter .lab.a", { opacity: 0, duration: .25 }, S[4] + .15)
+  .to(".counter .lab.b", { opacity: 1, duration: .25, stagger: .12 }, S[4] + .25)
+  .to("#guard .lab.a", { opacity: 0, duration: .2 }, at(4, .72))
+  .to("#guard .lab.b", { opacity: 1, duration: .25 }, at(4, .74))
+  .from("#guard .lab.b", { scale: .4, duration: .35, ease: "back.out(3)" }, at(4, .74))
+  .to("#reqlab", { opacity: 1, duration: .25 }, at(4, .35))
+  .to("#reqlab", { opacity: 0, duration: .2 }, E[4] - .2);
+P.flick(S[4] + .3);
+
+// 6 · round robin — order badges light up 1→2→3→4
+cam("#sbox", S[5], { scale: 1.03, x: -5, y: -5 }, 1.4);
+P.flick(at(5, .3));
+
+// 7 · least connections — camera onto the counters, loads shown, emptiest wins
+cam("#sbox", S[6], { scale: 1.06, x: -30, y: -12 }, 1.0);
+tl.to(".counter .load", { opacity: 1, duration: .25, stagger: .1 }, S[6] + .15)
+  .from(".counter .load", { scale: 0, duration: .35, stagger: .1, ease: "back.out(3)" }, S[6] + .15)
+  .to("#ld2", { borderColor: TOK.red, duration: .2 }, at(6, .15))
+  .to("#ld2", { scale: 1.25, duration: .18, yoyo: true, repeat: 3 }, at(6, .15))
+  .to("#ld1", { borderColor: TOK.green, duration: .2 }, at(6, .55))
+  .to("#ld1 .n0", { opacity: 0, duration: .15 }, 35.523).to("#ld1 .n1", { opacity: 1, duration: .15 }, 35.523)
+  .to(".counter .load", { opacity: 0, duration: .25 }, E[6] - .25);
+P.flick(at(6, .55));
+cam("#sbox", E[6] - .5, { scale: 1, x: 0, y: 0 }, .5);
+
+// 8 · health check — server 3 dies (camera onto it), heartbeats, traffic skips it
+const DOWN_T = 37.232;
+cam("#sbox", DOWN_T, { scale: 1.06, x: -30, y: -15 }, .7);
+tl.to("#c2", { borderColor: TOK.red, backgroundColor: "#3A1220", boxShadow: "0 0 50px rgba(244,63,94,.5)", duration: .25 }, DOWN_T)
+  .to("#c2 .lab.b", { color: "#FDA4AF", duration: .25 }, DOWN_T)
+  .to("#c2 .down", { opacity: 1, duration: .2 }, DOWN_T)
+  .from("#c2 .down", { scale: 2.2, duration: .3, ease: "back.out(3)" }, DOWN_T)
+  .to("#c2", { x: 10, duration: .05, yoyo: true, repeat: 9 }, DOWN_T + .05);
+P.face(DOWN_T, "x", 1.6); P.shake(DOWN_T + .05); P.flick(DOWN_T + .1);
+cam("#sbox", 38.572, { scale: 1, x: 0, y: 0 }, .6);
+[38.87244, 39.98985].forEach((t0, r) => {
+  for (let k = 0; k < 4; k++) {
+    const id = "#hb" + k + "_" + r;
+    tl.set(id, { x: 0, y: 0, opacity: 1, scale: 1 }, t0)
+      .to(id, { x: 259, y: CC[k] - GCY, duration: .55, ease: "power1.inOut" }, t0)
+      .to(id, { opacity: 0, scale: 1.8, duration: .2 }, t0 + .55);
+    if (k !== 2) flash(k, t0 + .55);
+    else tl.to("#c2", { x: 8, duration: .05, yoyo: true, repeat: 5 }, t0 + .55);
+  }
+});
+tl.to("#hc", { opacity: 1, duration: .25 }, 41.107).from("#hc", { scale: .5, duration: .4, ease: "back.out(3)" }, 41.107);
+P.glow(41.107, TOK.green, 1.2); P.face(41.107, "ok", 1.0);
+
+// 9 · sticky session — new diagram: user A is pinned to Server 1
+tl.to("#hc", { opacity: 0, duration: .2 }, S[8])
+  .to("#c2", { borderColor: TOK.cyan, backgroundColor: TOK.panel, boxShadow: glowCy, duration: .3 }, S[8] + .1)
+  .to("#c2 .lab.b", { color: TOK.cyan, duration: .3 }, S[8] + .1)
+  .to("#c2 .down", { opacity: 0, duration: .2 }, S[8] + .1)
+  .to("#userA", { opacity: 1, duration: .3 }, S[8] + .1)
+  .from("#userA", { x: -120, duration: .45, ease: "back.out(2)" }, S[8] + .1)
+  .to("#pin", { opacity: 1, duration: .2 }, 45.778)
+  .fromTo("#pin path", { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: .6, ease: "power2.out" }, 45.778)
+  .to("#stTag", { opacity: 1, duration: .2 }, 45.778)
+  .from("#stTag", { scale: 0, duration: .35, ease: "back.out(3)" }, 45.778)
+  .to("#c0", { borderColor: TOK.green, boxShadow: glowOK, duration: .3 }, 45.818);
+[44.91788, 46.6772, 48.436519999999994].forEach((t0, j) => {      // user A → guard → always Server 1
+  const id = "#st" + j;
+  tl.set(id, { x: 0, y: 0, opacity: 1, scale: 1 }, t0)
+    .to(id, { x: 156, y: 173, duration: .38, ease: "power1.in" }, t0)
+    .to(id, { x: 410, y: -58, duration: .48, ease: "power2.out" }, t0 + .38)
+    .to(id, { x: 504, scale: .3, opacity: 0, duration: .2 }, t0 + .86);
+  flash(0, t0 + .86);
+});
+cam("#sbox", S[8] + .2, { scale: 1.04, x: 0, y: -10 }, 1.2);
+P.flick(at(8, .75));
+tl.to("#userA, #pin, #stTag", { opacity: 0, duration: .25 }, E[8] - .3)
+  .to("#c0", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, E[8] - .3);
+
+// 10 · the LB itself fails → standby swaps in
+const FAIL = 50.844, SB = 52.892, TAKE = 54.830;
+cam("#sbox", S[9], { scale: 1.05, x: -15, y: -10 }, 1.0);
+tl.to("#guard", { x: 12, duration: .05, yoyo: true, repeat: 9 }, FAIL)
+  .to("#guard", { borderColor: TOK.red, boxShadow: "0 0 70px rgba(244,63,94,.6)", duration: .2 }, FAIL)
+  .to("#guard .lab.b", { color: TOK.red, duration: .2 }, FAIL);
+P.face(FAIL, "x", 1.4); P.shake(FAIL + .05);
+tl.to("#guard2", { opacity: 1, duration: .25 }, SB)
+  .fromTo("#guard2", { scale: .3 }, { scale: 0.5, duration: .45, ease: "back.out(2)" }, SB)
+  .to("#tagStandby", { opacity: 1, duration: .2 }, SB + .2)
+  // swap: dead LB drops into the standby slot, LB2 rises into the active slot
+  .to("#tagStandby", { opacity: 0, duration: .15 }, TAKE - .1)
+  .to("#guard", { y: 319, scale: 0.5, transformOrigin: "50% 0", opacity: .45, duration: .6, ease: "power3.inOut" }, TAKE)
+  .to("#guard2", { y: -319, scale: 1, borderColor: TOK.green, boxShadow: "0 0 80px rgba(34,197,94,.6)", duration: .6, ease: "power3.inOut" }, TAKE)
+  .to("#guard2 .lab", { color: TOK.green, duration: .3 }, TAKE)
+  .to("#tagActive", { opacity: 1, duration: .2 }, TAKE + .5)
+  .from("#tagActive", { y: 20, duration: .3, ease: "back.out(3)" }, TAKE + .5);
+P.glow(TAKE + .5, TOK.green, 1.0); P.face(TAKE + .5, "ok", 1.0);
+cam("#sbox", TAKE + .2, { scale: 1, x: 0, y: 0 }, .8);
+
+// ── scene recap ──
+
+tl.from("#recap .rc", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[10] + .05);
+tl.set("#recap .ck", { background: TOK.line, color: TOK.line }, 0);
+[57.84476, 59.40294, 61.08098].forEach((t, k) => {     // each point ticks green as it is said
+  tl.to("#rc" + k + " .ck", { background: TOK.green, color: TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc" + k + " .ck", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc" + k, { borderColor: TOK.green, scale: 1.03, duration: .2 }, t)
+    .to("#rc" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(57.845, "ok", 4.264); P.glow(61.081, TOK.green, .8);
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 62.309000000000005, FOLLOW_T = 65.21600000000001;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

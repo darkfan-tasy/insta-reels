@@ -1,0 +1,1 @@
+whole take (eleven_v3, Bunty, tags) split by timestamps; line 1 = elevenlabs/vo01_r2 (whole-take L1 garbled CAP)

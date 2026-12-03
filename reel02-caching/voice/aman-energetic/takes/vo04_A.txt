@@ -1,0 +1,1 @@
+Website में, मंडी है database, fridge है cache, जैसे Redis। Memory में है, इसलिए super fast।

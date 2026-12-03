@@ -1,0 +1,15 @@
+Rate Limiting explained in Hinglish | System Design Interview 🎯
+
+Office canteen ke coupons — isi analogy se poora concept:
+✅ Rate limiting kyun: bots, attacks, fair share
+✅ Fixed Window + boundary burst problem
+✅ Sliding Window: hamesha pichhle 60 minute
+✅ Token Bucket: burst allowed, average capped
+✅ 429 Too Many Requests + Retry-After, counter in Redis
++ interview mein bolne wala 1-line answer
+
+📌 Save karo, interview se pehle revise karna. Follow @reeltohire, roz ek system design concept.
+
+Next kaunsa concept? 👇 Message queues, CDN ya DB replication?
+
+#systemdesign #ratelimiting #codinginterview #softwareengineer #techhindi

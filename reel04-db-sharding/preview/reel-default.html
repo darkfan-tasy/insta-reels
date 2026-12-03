@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Database Sharding in 1 minute — @reeltohire</title>
+    <script src="../assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(../assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(../assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(../assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(../assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:96px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:484px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+#hdb { position:absolute; left:560px; top:700px; width:300px; height:250px; border-radius:30px; background:#3A1220; border:6px solid #F43F5E;
+  box-shadow:0 0 90px rgba(244,63,94,.6); }
+#hdb .dbt { position:absolute; top:48px; width:100%; text-align:center; font-size:76px; font-weight:800; color:#FDA4AF; }
+#hdb .pct { position:absolute; top:160px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#F43F5E; }
+.hu { position:absolute; width:32px; height:32px; border-radius:50%; background:#38BDF8; box-shadow:0 0 12px rgba(56,189,248,.5); }
+.hp { position:absolute; top:760px; width:170px; height:130px; border-radius:24px; background:#13213D; border:5px solid #22C55E;
+  display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:800; color:#EEF2F7; opacity:0; }
+#hp0 { left:520px; } #hp1 { left:700px; } #hp2 { left:880px; width:120px; }
+
+
+#sbox { position:absolute; left:0; top:450px; width:1080px; height:650px; transform-origin:50% 50%; }
+.lb { opacity:0; }
+#big { position:absolute; left:360px; top:150px; width:320px; height:250px; border-radius:28px; background:#13213D; border:6px solid #F43F5E; overflow:hidden; }
+.awn { position:absolute; left:0; right:0; top:0; height:40px; background:repeating-linear-gradient(90deg,#38BDF8 0 30px,#1A2B4C 30px 60px); opacity:.8; }
+#big .nm { position:absolute; top:80px; width:100%; text-align:center; font-size:42px; font-weight:800; color:#EEF2F7; }
+#big .sub { position:absolute; top:150px; width:100%; text-align:center; font-size:32px; font-weight:700; color:#8FA3C7; }
+#queue { position:absolute; left:0; top:440px; width:1080px; height:40px; }
+.qd { position:absolute; top:0; width:28px; height:28px; border-radius:6px; background:#C3CEDD; }
+.off { position:absolute; top:170px; width:260px; height:240px; border-radius:26px; background:#13213D; border:5px solid #38BDF8; overflow:hidden; opacity:0; }
+.off .nm { position:absolute; top:58px; left:0; right:0; height:48px; text-align:center; font-size:38px; font-weight:800; color:#EEF2F7; }
+.off .nm span { position:absolute; left:0; right:0; }
+.off .pin { position:absolute; top:116px; width:100%; text-align:center; font-size:40px; font-weight:800; color:#38BDF8; }
+.off .mt { position:absolute; left:24px; right:24px; bottom:26px; height:22px; border-radius:11px; background:rgba(255,255,255,.1); overflow:hidden; }
+.off .mt i { position:absolute; inset:0; background:#38BDF8; transform-origin:0 50%; transform:scaleX(0); }
+.off .sk { position:absolute; top:160px; width:100%; text-align:center; font-size:30px; font-weight:700; color:#8FA3C7; opacity:0; }
+.chip { position:absolute; left:310px; width:420px; top:58px; text-align:center; font-size:36px; font-weight:800; color:#0A1222;
+  background:#38BDF8; border-radius:16px; padding:10px 0; opacity:0; }
+.chip.red { background:#F43F5E; color:#fff; }
+.lbl { position:absolute; left:560px; top:112px; font-size:28px; font-weight:800; color:#C3CEDD; opacity:0; }
+.lt { position:absolute; left:502px; top:122px; width:36px; height:26px; border-radius:5px; background:#EEF2F7; box-shadow:0 0 14px rgba(238,242,247,.5); opacity:0; z-index:5; }
+.tag { position:absolute; left:290px; width:460px; top:470px; text-align:center; font-size:38px; font-weight:800; color:#0A1222;
+  background:#22C55E; border-radius:14px; padding:8px 0; opacity:0; z-index:4; }
+.tag.red { background:#F43F5E; color:#fff; }
+#tLong { top:60px; }
+
+#recap .rc { position:absolute; left:90px; right:130px; height:140px; display:flex; align-items:center; gap:30px; padding:0 36px;
+  font-size:44px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .ck { flex:none; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:800; }
+#rc0 { top:520px; } #rc1 { top:700px; } #rc2 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="64.45" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="64.45" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="5.550" data-track-index="1">
+<div class="hu" id="hu0" style="left:430px;top:700px"></div>
+<div class="hu" id="hu1" style="left:390px;top:700px"></div>
+<div class="hu" id="hu2" style="left:350px;top:700px"></div>
+<div class="hu" id="hu3" style="left:310px;top:700px"></div>
+<div class="hu" id="hu4" style="left:430px;top:746px"></div>
+<div class="hu" id="hu5" style="left:390px;top:746px"></div>
+<div class="hu" id="hu6" style="left:350px;top:746px"></div>
+<div class="hu" id="hu7" style="left:310px;top:746px"></div>
+<div class="hu" id="hu8" style="left:430px;top:792px"></div>
+<div class="hu" id="hu9" style="left:390px;top:792px"></div>
+<div class="hu" id="hu10" style="left:350px;top:792px"></div>
+<div class="hu" id="hu11" style="left:310px;top:792px"></div><div id="hdb"><div class="dbt">DB</div><div class="pct">99% CPU</div></div>
+<div class="hp" id="hp0">DB 1</div><div class="hp" id="hp1">DB 2</div><div class="hp" id="hp2">DB 3</div>
+        <div class="k2 disp">DATABASE<br/><span class="hl">SHARDING</span></div>
+        <div class="k3">INTERVIEW KA #1 SAWAAL</div>
+      </div>
+      <div id="stage" class="clip scene" data-start="5.55" data-duration="47.700" data-track-index="2">
+<div id="sbox">
+<div id="big"><div class="awn"></div><div class="nm">POST OFFICE</div><div class="sub">Poora India</div></div>
+<div id="queue"><div class="qd" style="left:40px"></div>
+<div class="qd" style="left:74px"></div>
+<div class="qd" style="left:108px"></div>
+<div class="qd" style="left:142px"></div>
+<div class="qd" style="left:176px"></div>
+<div class="qd" style="left:210px"></div>
+<div class="qd" style="left:244px"></div>
+<div class="qd" style="left:278px"></div>
+<div class="qd" style="left:312px"></div>
+<div class="qd" style="left:346px"></div></div><div class="tag red" id="tLong">LINE: 2 KM</div>
+<div class="off" id="oA" style="left:64px"><div class="awn"></div><div class="nm"><span class="la">OFFICE A</span><span class="lb">SHARD A</span></div><div class="pin" id="pinA"></div><div class="mt"><i id="mA"></i></div><div class="sk" id="skA">skip</div></div>
+<div class="off" id="oB" style="left:377px"><div class="awn"></div><div class="nm"><span class="la">OFFICE B</span><span class="lb">SHARD B</span></div><div class="pin" id="pinB"></div><div class="mt"><i id="mB"></i></div><div class="sk" id="skB">skip</div></div>
+<div class="off" id="oC" style="left:690px"><div class="awn"></div><div class="nm"><span class="la">OFFICE C</span><span class="lb">SHARD C</span></div><div class="pin" id="pinC"></div><div class="mt"><i id="mC"></i></div><div class="sk" id="skC">skip</div></div>
+<div class="chip" id="key">PIN code = shard key</div>
+<div class="chip" id="hashf">hash(PIN) % 3</div>
+<div class="chip" id="key2">hash(user ID)</div>
+<div class="chip red" id="qry">Sender: Rahul?</div>
+<div class="lbl" id="lab">PIN 4xxxxx</div>
+<div class="lt" id="d0"></div>
+<div class="lt" id="d1"></div>
+<div class="lt" id="d2"></div>
+<div class="lt" id="d3"></div>
+<div class="lt" id="d4"></div>
+<div class="lt" id="d5"></div>
+<div class="lt" id="d6"></div>
+<div class="lt" id="d7"></div>
+<div class="lt" id="d8"></div>
+<div class="lt" id="d9"></div>
+<div class="tag" id="tFast">FAST <svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="tag" id="tEven">ZYADA BARABAR</div>
+<div class="tag red" id="tHot">HOT SHARD</div>
+<div class="tag" id="tRisk">RISK KAM, KHATAM NAHI</div>
+<div class="tag red" id="tCost">MEHENGA: 3x KAAM</div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="53.25" data-duration="5.300" data-track-index="2">
+<div class="rc" id="rc0"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Data ko shard key se baanto</div>
+<div class="rc" id="rc1"><span class="ck"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Achhi key: behtar load</div>
+<div class="rc" id="rc2"><span class="ck">!</span>Galat key: hot shard ka risk</div>
+      </div>
+      <div id="cta" class="clip scene" data-start="58.55" data-duration="5.900" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>SAVE KAR LO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Next: <span class="hl">Consistent Hashing</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="5.55" data-duration="5.300" data-track-index="3"><h2>Ek post office, poora desh</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="10.85" data-duration="5.300" data-track-index="3"><h2>PIN code se baanto</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="16.15" data-duration="5.300" data-track-index="3"><h2>Post <svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Database</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="21.45" data-duration="5.300" data-track-index="3"><h2>Shard key</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="26.75" data-duration="5.300" data-track-index="3"><h2>1 · Range sharding</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="32.05" data-duration="5.300" data-track-index="3"><h2>2 · Hash sharding</h2></div>
+      <div class="clip ttl" id="ttl8" data-start="37.35" data-duration="5.300" data-track-index="3"><h2>Problem: Hot shard</h2></div>
+      <div class="clip ttl" id="ttl9" data-start="42.65" data-duration="5.300" data-track-index="3"><h2>Solution: Sahi shard key</h2></div>
+      <div class="clip ttl" id="ttl10" data-start="47.95" data-duration="5.300" data-track-index="3"><h2>Trade-off: Scatter-gather</h2></div>
+      <div class="clip ttl" id="ttl11" data-start="53.25" data-duration="5.300" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="1.117" data-track-index="4"><p>Crore users aaye,</p></div>
+      <div class="clip cap" id="cap1_1" data-start="1.117" data-duration="1.684" data-track-index="4"><p>database ne haath khade kar diye!</p></div>
+      <div class="clip cap" id="cap1_2" data-start="2.801" data-duration="1.531" data-track-index="4"><p>Solution? Data ke <span class="hl">tukde</span> kar do.</p></div>
+      <div class="clip cap" id="cap1_3" data-start="4.332" data-duration="1.218" data-track-index="4"><p>Yahi hai <span class="hl g">Sharding</span>.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="5.550" data-duration="0.349" data-track-index="4"><p>Socho,</p></div>
+      <div class="clip cap" id="cap2_1" data-start="5.899" data-duration="1.744" data-track-index="4"><p>poore India ki chitthiyan sirf</p></div>
+      <div class="clip cap" id="cap2_2" data-start="7.643" data-duration="1.628" data-track-index="4"><p><span class="hl">ek post office</span> mein aayein.</p></div>
+      <div class="clip cap" id="cap2_3" data-start="9.271" data-duration="1.579" data-track-index="4"><p>Line kitni lambi hogi?</p></div>
+      <div class="clip cap" id="cap3_0" data-start="10.850" data-duration="1.522" data-track-index="4"><p>Isliye India Post chitthiyan</p></div>
+      <div class="clip cap" id="cap3_1" data-start="12.372" data-duration="1.359" data-track-index="4"><p><span class="hl">PIN code</span> se baantta hai.</p></div>
+      <div class="clip cap" id="cap3_2" data-start="13.730" data-duration="2.420" data-track-index="4"><p>Har area ka apna post office. Kaam <span class="hl g">fast</span>.</p></div>
+      <div class="clip cap" id="cap4_0" data-start="16.150" data-duration="1.859" data-track-index="4"><p>System mein, chitthi hai <span class="hl">data</span>,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="18.009" data-duration="1.410" data-track-index="4"><p>post office hai <span class="hl">shard</span>,</p></div>
+      <div class="clip cap" id="cap4_2" data-start="19.419" data-duration="2.031" data-track-index="4"><p>aur PIN code hai <span class="hl">shard key</span>.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="21.450" data-duration="1.698" data-track-index="4"><p>Naya data aaya? Uski shard key dekho,</p></div>
+      <div class="clip cap" id="cap5_1" data-start="23.148" data-duration="1.462" data-track-index="4"><p>aur seedha <span class="hl">sahi shard</span> pe bhejo.</p></div>
+      <div class="clip cap" id="cap5_2" data-start="24.610" data-duration="2.140" data-track-index="4"><p>Baaki shards ko poochhna hi nahi padta.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="26.750" data-duration="0.707" data-track-index="4"><p>Pehla tareeka,</p></div>
+      <div class="clip cap" id="cap6_1" data-start="27.457" data-duration="2.121" data-track-index="4"><p><span class="hl">range sharding</span>: PIN ka pehla digit 1 se 3,</p></div>
+      <div class="clip cap" id="cap6_2" data-start="29.578" data-duration="0.808" data-track-index="4"><p>office A. 4 se 6,</p></div>
+      <div class="clip cap" id="cap6_3" data-start="30.386" data-duration="1.664" data-track-index="4"><p>office B. Seedha aur simple.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="32.050" data-duration="0.330" data-track-index="4"><p>Doosra,</p></div>
+      <div class="clip cap" id="cap7_1" data-start="32.380" data-duration="2.311" data-track-index="4"><p><span class="hl">hash sharding</span>: PIN ko ek formula se number banao,</p></div>
+      <div class="clip cap" id="cap7_2" data-start="34.692" data-duration="0.943" data-track-index="4"><p>wahi office chunega.</p></div>
+      <div class="clip cap" id="cap7_3" data-start="35.635" data-duration="1.715" data-track-index="4"><p>Data <span class="hl g">zyada barabar</span> failta hai.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="37.350" data-duration="2.426" data-track-index="4"><p>Par Diwali pe ek hi PIN area mein <span class="hl">parcel ka dher</span>.</p></div>
+      <div class="clip cap" id="cap8_1" data-start="39.776" data-duration="1.089" data-track-index="4"><p>Uska office doob raha,</p></div>
+      <div class="clip cap" id="cap8_2" data-start="40.865" data-duration="1.785" data-track-index="4"><p>baaki khaali. Ye hai <span class="hl">hot shard</span>.</p></div>
+      <div class="clip cap" id="cap9_0" data-start="42.650" data-duration="0.450" data-track-index="4"><p>Solution?</p></div>
+      <div class="clip cap" id="cap9_1" data-start="43.100" data-duration="1.950" data-track-index="4"><p>Aisi shard key chuno jo load <span class="hl">phaila</span> de,</p></div>
+      <div class="clip cap" id="cap9_2" data-start="45.050" data-duration="1.100" data-track-index="4"><p>jaise user ID ka hash.</p></div>
+      <div class="clip cap" id="cap9_3" data-start="46.150" data-duration="1.800" data-track-index="4"><p>Risk kam hota hai, khatam nahi.</p></div>
+      <div class="clip cap" id="cap10_0" data-start="47.950" data-duration="1.619" data-track-index="4"><p>Par ek sender ki <span class="hl">saari chitthiyan</span>?</p></div>
+      <div class="clip cap" id="cap10_1" data-start="49.569" data-duration="0.952" data-track-index="4"><p>Shard key nahi pata,</p></div>
+      <div class="clip cap" id="cap10_2" data-start="50.521" data-duration="1.238" data-track-index="4"><p>toh har office se poochho,</p></div>
+      <div class="clip cap" id="cap10_3" data-start="51.760" data-duration="1.490" data-track-index="4"><p>phir jodo. Ye <span class="hl">mehenga</span> hai.</p></div>
+      <div class="clip cap" id="cap11_0" data-start="53.250" data-duration="2.475" data-track-index="4"><p>Interview mein bolo: data ko <span class="hl">shard key</span> se baanto.</p></div>
+      <div class="clip cap" id="cap11_1" data-start="55.725" data-duration="1.111" data-track-index="4"><p>Achhi key, behtar load.</p></div>
+      <div class="clip cap" id="cap11_2" data-start="56.836" data-duration="1.714" data-track-index="4"><p>Galat key, <span class="hl g">hot shard</span> ka risk.</p></div>
+      <div class="clip cap" id="cap12_0" data-start="58.550" data-duration="2.443" data-track-index="4"><p><span class="hl">Save</span> kar lo, interview se pehle kaam aayega.</p></div>
+      <div class="clip cap" id="cap12_1" data-start="60.993" data-duration="0.909" data-track-index="4"><p>Aur <span class="hl g">follow</span> karo,</p></div>
+      <div class="clip cap" id="cap12_2" data-start="61.902" data-duration="2.548" data-track-index="4"><p>roz ek system design concept.</p></div>
+      <audio id="sfx" class="clip" src="../audio/sfx-aman-energetic.wav" data-start="0" data-duration="64.45" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 5.55, 10.85, 16.15, 21.45, 26.75, 32.05, 37.35, 42.65, 47.95, 53.25, 58.55], E = [5.55, 10.85, 16.15, 21.45, 26.75, 32.05, 37.35, 42.65, 47.95, 53.25, 58.55, 64.45], V = [0.25, 5.55, 10.85, 16.15, 21.45, 26.75, 32.05, 37.35, 42.65, 47.95, 53.25, 58.55], TOTAL = 64.45;
+      const D = [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0];          // voice length per line
+      const PZ = [[], [], [], [], [], [], [], [], [], [], [], []];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 70, "y": 700, "scale": 0.58};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+P.face(0, "q", E[0] - .7);
+tl.to("#hdb", { x: 7, duration: .05, yoyo: true, repeat: 15 }, .1)
+  .to("#hdb", { boxShadow: "0 0 140px rgba(244,63,94,.9)", duration: .3, yoyo: true, repeat: 5 }, 0);
+document.querySelectorAll(".hu").forEach((el, j) => tl.fromTo(el, { x: -220 - 30 * j, opacity: j < 8 ? 1 : 0 }, { x: 0, opacity: 1, duration: .45 + .05 * j, ease: "power2.out" }, j < 8 ? 0 : .2 * j));
+tl.to("#hdb", { opacity: 0, scale: .6, duration: .25 }, 3.150)
+  .to(".hp", { opacity: 1, duration: .2, stagger: .08 }, 3.150)
+  .fromTo(".hp", { scale: .3, x: -120 }, { scale: 1, x: 0, duration: .4, stagger: .08, ease: "back.out(2)" }, 3.150)
+  .to(".hu", { opacity: .25, duration: .3 }, 3.150);
+P.shake(.3); P.glow(4.350, TOK.green, .8); P.face(4.350, "ok", E[0] - 4.350 - .4);
+
+
+// ── scene stage ──
+
+const K = {"queue": 6.55, "long": 9.45, "split": 13.1, "fast": 15.25, "map": [17.65, 18.9, 20.4], "new": 21.95, "route": 23.7, "skip": 25.35, "r13": 28.85, "r46": 30.15, "hash": 33.05, "spread": 34.8, "even": 36.3, "flood": 38.85, "drown": 40.1, "hot": 41.6, "newkey": 44.15, "risk": 46.65, "ask": 49.7, "join": 51.05, "cost": 52.2}, CX = [194, 507, 820], RX = 520, OY = 170, OH = 240, RY = 92;
+const glowCy = "0 0 30px rgba(56,189,248,.2)", glowOK = "0 0 60px rgba(34,197,94,.6)", glowRed = "0 0 60px rgba(244,63,94,.7)";
+function tagIn(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function chipIn(sel, t, out) { tl.to(sel, { opacity: 1, duration: .2 }, t).fromTo(sel, { y: -20 }, { y: 0, duration: .3, ease: "back.out(2)" }, t); if (out) tl.to(sel, { opacity: 0, duration: .2 }, out); }
+function send(j, k, t, d = .5) {   // letter j from the router to office k (0..2)
+  tl.set("#d" + j, { x: 0, y: 0, opacity: 1, scale: 1 }, t)
+    .to("#d" + j, { x: CX[k] - RX, y: OY + 60 - RY - 30, duration: d, ease: "power2.in" }, t)
+    .to("#d" + j, { opacity: 0, scale: .4, duration: .15 }, t + d);
+}
+function meter(k, v, t, col) { tl.to("#m" + "ABC"[k], { scaleX: v, background: col || TOK.cyan, duration: .4 }, t); }
+function pulse(sel, col, glow, t) { tl.to(sel, { borderColor: col, boxShadow: glow, scale: 1.04, duration: .12 }, t).to(sel, { scale: 1, duration: .25 }, t + .15); }
+
+tl.set("#sbox", { scale: 1.04, y: -8 }, 0);
+// 2 · one post office for all of India — queue piles up
+tl.from("#big", { scale: .6, opacity: 0, duration: .45, ease: "back.out(2)" }, S[1] + .05)
+  .from(".qd", { x: -500, opacity: 0, duration: .6, stagger: .12, ease: "power2.out" }, K.queue)
+  .to("#big", { x: 6, duration: .05, yoyo: true, repeat: 9 }, K.long);
+tagIn("#tLong", K.long, E[1] - K.long + .05);
+P.face(K.long, "x", .9); P.shake(K.long);
+cam("#sbox", S[1] + .3, { scale: 1, y: 0 }, 1.2);
+
+// 3 · split by PIN code: three offices, queue drains
+tl.to("#big, #queue", { opacity: 0, duration: .3 }, K.split)
+  .to(".off", { opacity: 1, duration: .25, stagger: .1 }, K.split)
+  .fromTo(".off", { scale: .5, x: (i) => [180, 0, -180][i] }, { scale: 1, x: 0, duration: .5, stagger: .1, ease: "back.out(1.8)" }, K.split);
+[0, 1, 2].forEach(k => { send(k, k, K.split + .6 + .15 * k, .45); meter(k, .3, K.split + 1.1 + .15 * k); });
+tl.to(".off", { borderColor: TOK.green, boxShadow: glowOK, duration: .2 }, K.fast).to(".off", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .4 }, E[2] - .2);
+tagIn("#tFast", K.fast, E[2] - K.fast + .05);
+P.glow(K.fast, TOK.green, .8);
+
+// 4 · post → database: office → shard, PIN code → shard key
+const RL = (a, b, t) => tl.to(a, { opacity: 0, duration: .2 }, t).to(b, { opacity: 1, duration: .25 }, t + .1).fromTo(b, { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t + .1);
+["A", "B", "C"].forEach((k, i) => RL("#o" + k + " .nm .la", "#o" + k + " .nm .lb", K.map[1] + .1 * i));
+chipIn("#key", K.map[2], E[3] - .2);
+P.flick(K.map[1]);
+
+// 5 · new data: look at its key, go straight to the right shard; the others are not asked
+tl.to("#lab", { opacity: 1, duration: .2 }, K.new).set("#lab", { textContent: "PIN 4xxxxx" }, 0);
+tl.set("#d3", { x: 0, y: 0, opacity: 1 }, K.new);
+tl.to("#d3", { x: CX[1] - RX, y: OY + 60 - RY - 30, duration: .5, ease: "power2.in" }, K.route).to("#d3", { opacity: 0, duration: .15 }, K.route + .5)
+  .to("#lab", { opacity: 0, duration: .2 }, K.route);
+pulse("#oB", TOK.green, glowOK, K.route + .5); meter(1, .45, K.route + .5);
+tl.to("#oA, #oC", { opacity: .35, duration: .25 }, K.skip).to("#skA, #skC", { opacity: 1, duration: .2 }, K.skip)
+  .to("#oA, #oC", { opacity: 1, duration: .25 }, E[4] - .2).to("#skA, #skC", { opacity: 0, duration: .2 }, E[4] - .2)
+  .to("#oB", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, E[4] - .2);
+
+// 6 · range sharding: first digit 1-3 → A, 4-6 → B
+tl.set("#pinA", { textContent: "1-3" }, 0).set("#pinB", { textContent: "4-6" }, 0).set("#pinC", { textContent: "7-9" }, 0)
+  .from("#pinA, #pinB, #pinC", { opacity: 0, scale: .4, duration: .3, stagger: .1 }, S[5] + .3);
+send(4, 0, K.r13, .5); send(5, 1, K.r46, .5);
+pulse("#oA", TOK.green, glowOK, K.r13 + .5); pulse("#oB", TOK.green, glowOK, K.r46 + .5);
+tl.to("#oA, #oB", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, E[5] - .2);
+
+// 7 · hash sharding: a formula picks the office, data spreads more evenly
+tl.to("#pinA, #pinB, #pinC", { opacity: 0, duration: .2 }, K.hash);
+chipIn("#hashf", K.hash, E[6] - .2);
+[0, 2, 1, 0, 1, 2].forEach((k, j) => send(j % 6, k, K.spread + .22 * j, .45));
+[0, 1, 2].forEach(k => meter(k, .5, K.spread + 1.4));
+tagIn("#tEven", K.even, E[6] - K.even + .05);
+
+// 8 · hot shard: Diwali flood on one PIN area → its office drowns, the others idle
+tl.set("#pinB", { textContent: "Diwali!" }, K.flood).to("#pinB", { opacity: 1, color: TOK.red, duration: .2 }, K.flood);
+[0, 1, 2, 3, 4, 5, 6].forEach(j => send(j, 1, K.flood + .12 * j, .4));
+meter(1, 1, K.drown, TOK.red); meter(0, .12, K.drown); meter(2, .12, K.drown);
+tl.to("#oB", { borderColor: TOK.red, boxShadow: glowRed, duration: .2 }, K.drown).to("#oB", { x: 8, duration: .05, yoyo: true, repeat: 11 }, K.drown)
+  .to("#skA, #skC", { opacity: 1, duration: .2 }, K.drown).set("#skA, #skC", { textContent: "khaali" }, 0);
+tagIn("#tHot", K.hot, E[7] - K.hot + .05);
+P.face(K.drown, "x", 1.0); P.shake(K.drown);
+
+// 9 · better key: hash(user ID) spreads the load; risk lower, not zero
+tl.to("#skA, #skC, #pinB", { opacity: 0, duration: .2 }, S[8]).to("#oB", { borderColor: TOK.cyan, boxShadow: glowCy, x: 0, duration: .3 }, S[8]);
+chipIn("#key2", K.newkey, E[8] - .2);
+meter(0, .55, K.newkey + .4); meter(1, .62, K.newkey + .4, TOK.cyan); meter(2, .5, K.newkey + .4);
+tagIn("#tRisk", K.risk, E[8] - K.risk + .05);
+P.glow(K.newkey + .6, TOK.green, .8);
+
+// 10 · scatter-gather: no shard key → ask every office, then combine
+chipIn("#qry", S[9] + .1, E[9] - .2);
+[0, 1, 2].forEach(k => {
+  tl.set("#d" + (7 + k), { x: 0, y: 0, opacity: 1, scale: 1, background: TOK.red }, K.ask)
+    .to("#d" + (7 + k), { x: CX[k] - RX, y: OY + 60 - RY - 30, duration: .5, ease: "power2.out" }, K.ask)
+    .to("#d" + (7 + k), { x: 0, y: 0, background: TOK.green, duration: .5, ease: "power2.in" }, K.join - .5)
+    .to("#d" + (7 + k), { opacity: 0, duration: .15 }, K.join);
+  pulse("#o" + "ABC"[k], TOK.red, glowRed, K.ask + .5);
+});
+tl.to(".off", { borderColor: TOK.cyan, boxShadow: glowCy, duration: .3 }, K.join);
+tagIn("#tCost", K.cost, E[9] - K.cost + .05);
+P.face(K.cost, "x", .8);
+
+// ── scene recap ──
+
+tl.from("#recap .rc", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[10] + .05);
+tl.set("#recap .ck", { background: TOK.line, color: TOK.line }, 0);
+const RT = [54.85, 56.2, 57.35];
+RT.forEach((t, k) => {
+  const bad = k === 2, col = bad ? TOK.red : TOK.green;
+  tl.to("#rc" + k + " .ck", { background: col, color: bad ? "#fff" : TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc" + k + " .ck", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc" + k, { borderColor: col, scale: 1.03, duration: .2 }, t).to("#rc" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(RT[0], "ok", 3.600); P.glow(RT[1], TOK.green, .8);
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 58.65, FOLLOW_T = 61.05;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

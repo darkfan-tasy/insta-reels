@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#DDE1DE;font-family:'Space Grotesk',sans-serif;color:#0A0F1C}a{color:#15803D}a:hover{color:#0A0F1C}</style>
+</helmet>
+<section style="padding:80px;display:flex;flex-direction:column;gap:48px;border-bottom:2px solid #C5CAC6">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:20px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#4B5563">Turn 4 · Ping, recoloured</div>
+    <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:56px">Ping, pro palettes</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+    <div id="4a" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">4a</div>
+        <div style="font-size:32px;font-weight:700">Midnight + cyan</div>
+        <div style="font-size:22px;color:#4B5563">Light bot on deep navy, cyan ▶. Calm, premium, very “tech product”.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><defs><radialGradient id="bg4af" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1A2B4C"></stop><stop offset="1" stop-color="#0A1222"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4af)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#EEF2F7"></rect><circle cx="540" cy="205" r="32" fill="#38BDF8"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"></rect><polygon points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><defs><radialGradient id="bg4al1" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1A2B4C"></stop><stop offset="1" stop-color="#0A1222"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4al1)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#EEF2F7"></rect><circle cx="540" cy="205" r="32" fill="#38BDF8"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"></rect><polygon points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><defs><radialGradient id="bg4al2" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1A2B4C"></stop><stop offset="1" stop-color="#0A1222"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4al2)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#EEF2F7"></rect><circle cx="540" cy="205" r="32" fill="#38BDF8"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"></rect><polygon points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><defs><radialGradient id="bg4ad1" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1A2B4C"></stop><stop offset="1" stop-color="#0A1222"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4ad1)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#EEF2F7"></rect><circle cx="540" cy="205" r="32" fill="#38BDF8"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"></rect><polygon points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><defs><radialGradient id="bg4ad2" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1A2B4C"></stop><stop offset="1" stop-color="#0A1222"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4ad2)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#EEF2F7"></rect><circle cx="540" cy="205" r="32" fill="#38BDF8"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"></rect><polygon points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+    <div id="4b" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">4b</div>
+        <div style="font-size:32px;font-weight:700">Indigo + mint</div>
+        <div style="font-size:22px;color:#4B5563">Dark bot on electric indigo, mint ▶. Dev-tool energy, pops in the feed.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><defs><radialGradient id="bg4bf" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6E6BFF"></stop><stop offset="1" stop-color="#4338CA"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4bf)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#0E1116"></rect><circle cx="540" cy="205" r="32" fill="#5EEAD4"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#0E1116"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#1E2333"></rect><polygon points="432,452 432,540 505,496" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.5);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><defs><radialGradient id="bg4bl1" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6E6BFF"></stop><stop offset="1" stop-color="#4338CA"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4bl1)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#0E1116"></rect><circle cx="540" cy="205" r="32" fill="#5EEAD4"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#0E1116"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#1E2333"></rect><polygon points="432,452 432,540 505,496" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><defs><radialGradient id="bg4bl2" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6E6BFF"></stop><stop offset="1" stop-color="#4338CA"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4bl2)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#0E1116"></rect><circle cx="540" cy="205" r="32" fill="#5EEAD4"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#0E1116"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#1E2333"></rect><polygon points="432,452 432,540 505,496" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><defs><radialGradient id="bg4bd1" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6E6BFF"></stop><stop offset="1" stop-color="#4338CA"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4bd1)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#0E1116"></rect><circle cx="540" cy="205" r="32" fill="#5EEAD4"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#0E1116"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#1E2333"></rect><polygon points="432,452 432,540 505,496" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><defs><radialGradient id="bg4bd2" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6E6BFF"></stop><stop offset="1" stop-color="#4338CA"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4bd2)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#0E1116" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#0E1116"></rect><circle cx="540" cy="205" r="32" fill="#5EEAD4"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#0E1116"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#1E2333"></rect><polygon points="432,452 432,540 505,496" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+    <div id="4c" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">4c</div>
+        <div style="font-size:32px;font-weight:700">Graphite + amber</div>
+        <div style="font-size:22px;color:#4B5563">Graphite bot on light grey, amber ▶. Clean and editorial, LinkedIn-safe.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><defs><radialGradient id="bg4cf" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#F4F6F8"></stop><stop offset="1" stop-color="#DCE1E6"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4cf)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#111418"></rect><circle cx="540" cy="205" r="32" fill="#FFB020"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#111418"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#272B33"></rect><polygon points="432,452 432,540 505,496" fill="#FFB020" stroke="#FFB020" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(17,20,24,0.4);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><defs><radialGradient id="bg4cl1" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#F4F6F8"></stop><stop offset="1" stop-color="#DCE1E6"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4cl1)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#111418"></rect><circle cx="540" cy="205" r="32" fill="#FFB020"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#111418"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#272B33"></rect><polygon points="432,452 432,540 505,496" fill="#FFB020" stroke="#FFB020" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><defs><radialGradient id="bg4cl2" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#F4F6F8"></stop><stop offset="1" stop-color="#DCE1E6"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4cl2)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#111418"></rect><circle cx="540" cy="205" r="32" fill="#FFB020"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#111418"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#272B33"></rect><polygon points="432,452 432,540 505,496" fill="#FFB020" stroke="#FFB020" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><defs><radialGradient id="bg4cd1" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#F4F6F8"></stop><stop offset="1" stop-color="#DCE1E6"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4cd1)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#111418"></rect><circle cx="540" cy="205" r="32" fill="#FFB020"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#111418"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#272B33"></rect><polygon points="432,452 432,540 505,496" fill="#FFB020" stroke="#FFB020" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><defs><radialGradient id="bg4cd2" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#F4F6F8"></stop><stop offset="1" stop-color="#DCE1E6"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg4cd2)"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#111418" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#111418"></rect><circle cx="540" cy="205" r="32" fill="#FFB020"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#111418"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#272B33"></rect><polygon points="432,452 432,540 505,496" fill="#FFB020" stroke="#FFB020" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"></rect></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding:80px;display:flex;flex-direction:column;gap:48px;border-bottom:2px solid #C5CAC6">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:20px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#4B5563">Turn 3 · mascot built from 2d’s ▶_</div>
+    <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:56px">Meet the pet</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+
+    <div id="3a" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#FF6B8A;color:#101114;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">3a</div>
+        <div style="font-size:32px;font-weight:700">Byte the cat</div>
+        <div style="font-size:22px;color:#4B5563">The ▶_ becomes a wink. One eye plays, one eye types.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 55)"><polygon points="300,420 330,230 470,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><polygon points="780,420 750,230 610,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><rect x="280" y="300" width="520" height="440" rx="170" fill="#FF6B8A"></rect><polygon points="410,452 410,558 498,505" fill="#101114" stroke="#101114" stroke-width="24" stroke-linejoin="round"></polygon><rect x="580" y="520" width="110" height="36" rx="10" fill="#101114"></rect><path d="M505 625 q35 32 70 0" fill="none" stroke="#101114" stroke-width="18" stroke-linecap="round"></path></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 55)"><polygon points="300,420 330,230 470,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><polygon points="780,420 750,230 610,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><rect x="280" y="300" width="520" height="440" rx="170" fill="#FF6B8A"></rect><polygon points="410,452 410,558 498,505" fill="#101114" stroke="#101114" stroke-width="24" stroke-linejoin="round"></polygon><rect x="580" y="520" width="110" height="36" rx="10" fill="#101114"></rect><path d="M505 625 q35 32 70 0" fill="none" stroke="#101114" stroke-width="18" stroke-linecap="round"></path></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 55)"><polygon points="300,420 330,230 470,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><polygon points="780,420 750,230 610,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><rect x="280" y="300" width="520" height="440" rx="170" fill="#FF6B8A"></rect><polygon points="410,452 410,558 498,505" fill="#101114" stroke="#101114" stroke-width="24" stroke-linejoin="round"></polygon><rect x="580" y="520" width="110" height="36" rx="10" fill="#101114"></rect><path d="M505 625 q35 32 70 0" fill="none" stroke="#101114" stroke-width="18" stroke-linecap="round"></path></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 55)"><polygon points="300,420 330,230 470,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><polygon points="780,420 750,230 610,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><rect x="280" y="300" width="520" height="440" rx="170" fill="#FF6B8A"></rect><polygon points="410,452 410,558 498,505" fill="#101114" stroke="#101114" stroke-width="24" stroke-linejoin="round"></polygon><rect x="580" y="520" width="110" height="36" rx="10" fill="#101114"></rect><path d="M505 625 q35 32 70 0" fill="none" stroke="#101114" stroke-width="18" stroke-linecap="round"></path></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 55)"><polygon points="300,420 330,230 470,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><polygon points="780,420 750,230 610,330" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="40" stroke-linejoin="round"></polygon><rect x="280" y="300" width="520" height="440" rx="170" fill="#FF6B8A"></rect><polygon points="410,452 410,558 498,505" fill="#101114" stroke="#101114" stroke-width="24" stroke-linejoin="round"></polygon><rect x="580" y="520" width="110" height="36" rx="10" fill="#101114"></rect><path d="M505 625 q35 32 70 0" fill="none" stroke="#101114" stroke-width="18" stroke-linecap="round"></path></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="3b" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#FF6B8A;color:#101114;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">3b</div>
+        <div style="font-size:32px;font-weight:700">Gyaani the owl</div>
+        <div style="font-size:22px;color:#4B5563">The know-it-all senior. ▶ pupils, _ on the chest.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 20)"><polygon points="320,360 330,230 450,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><polygon points="760,360 750,230 630,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><rect x="290" y="290" width="500" height="520" rx="230" fill="#F2F0EA"></rect><circle cx="440" cy="500" r="95" fill="#101114"></circle><circle cx="640" cy="500" r="95" fill="#101114"></circle><polygon points="422,466 422,534 476,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="622,466 622,534 676,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="515,605 565,605 540,650" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><rect x="480" y="705" width="120" height="30" rx="10" fill="#101114"></rect></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 20)"><polygon points="320,360 330,230 450,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><polygon points="760,360 750,230 630,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><rect x="290" y="290" width="500" height="520" rx="230" fill="#F2F0EA"></rect><circle cx="440" cy="500" r="95" fill="#101114"></circle><circle cx="640" cy="500" r="95" fill="#101114"></circle><polygon points="422,466 422,534 476,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="622,466 622,534 676,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="515,605 565,605 540,650" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><rect x="480" y="705" width="120" height="30" rx="10" fill="#101114"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 20)"><polygon points="320,360 330,230 450,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><polygon points="760,360 750,230 630,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><rect x="290" y="290" width="500" height="520" rx="230" fill="#F2F0EA"></rect><circle cx="440" cy="500" r="95" fill="#101114"></circle><circle cx="640" cy="500" r="95" fill="#101114"></circle><polygon points="422,466 422,534 476,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="622,466 622,534 676,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="515,605 565,605 540,650" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><rect x="480" y="705" width="120" height="30" rx="10" fill="#101114"></rect></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 20)"><polygon points="320,360 330,230 450,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><polygon points="760,360 750,230 630,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><rect x="290" y="290" width="500" height="520" rx="230" fill="#F2F0EA"></rect><circle cx="440" cy="500" r="95" fill="#101114"></circle><circle cx="640" cy="500" r="95" fill="#101114"></circle><polygon points="422,466 422,534 476,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="622,466 622,534 676,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="515,605 565,605 540,650" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><rect x="480" y="705" width="120" height="30" rx="10" fill="#101114"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><g transform="translate(0 20)"><polygon points="320,360 330,230 450,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><polygon points="760,360 750,230 630,310" fill="#F2F0EA" stroke="#F2F0EA" stroke-width="36" stroke-linejoin="round"></polygon><rect x="290" y="290" width="500" height="520" rx="230" fill="#F2F0EA"></rect><circle cx="440" cy="500" r="95" fill="#101114"></circle><circle cx="640" cy="500" r="95" fill="#101114"></circle><polygon points="422,466 422,534 476,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="622,466 622,534 676,500" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><polygon points="515,605 565,605 540,650" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="16" stroke-linejoin="round"></polygon><rect x="480" y="705" width="120" height="30" rx="10" fill="#101114"></rect></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="3c" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#FF6B8A;color:#101114;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">3c</div>
+        <div style="font-size:32px;font-weight:700">Ping the bot-pup</div>
+        <div style="font-size:22px;color:#4B5563">A terminal with floppy ears. ▶_ lives on its screen-face.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#FF6B8A"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#101114"></rect><circle cx="540" cy="205" r="32" fill="#F2F0EA"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#101114"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#24272F"></rect><polygon points="432,452 432,540 505,496" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#F2F0EA"></rect></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(16,17,20,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF6B8A"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#101114"></rect><circle cx="540" cy="205" r="32" fill="#F2F0EA"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#101114"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#24272F"></rect><polygon points="432,452 432,540 505,496" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#F2F0EA"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF6B8A"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#101114"></rect><circle cx="540" cy="205" r="32" fill="#F2F0EA"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#101114"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#24272F"></rect><polygon points="432,452 432,540 505,496" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#F2F0EA"></rect></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF6B8A"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#101114"></rect><circle cx="540" cy="205" r="32" fill="#F2F0EA"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#101114"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#24272F"></rect><polygon points="432,452 432,540 505,496" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#F2F0EA"></rect></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF6B8A"></rect><g transform="translate(0 90)"><rect x="230" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(15 285 360)"></rect><rect x="740" y="360" width="110" height="260" rx="55" fill="#101114" transform="rotate(-15 795 360)"></rect><rect x="528" y="210" width="24" height="100" fill="#101114"></rect><circle cx="540" cy="205" r="32" fill="#F2F0EA"></circle><rect x="300" y="300" width="480" height="420" rx="120" fill="#101114"></rect><rect x="350" y="360" width="380" height="280" rx="64" fill="#24272F"></rect><polygon points="432,452 432,540 505,496" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="20" stroke-linejoin="round"></polygon><rect x="570" y="518" width="100" height="32" rx="8" fill="#F2F0EA"></rect></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section style="padding:80px;display:flex;flex-direction:column;gap:48px;border-bottom:2px solid #C5CAC6">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:20px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#4B5563">Turn 2 · free palette</div>
+    <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:56px">Four new directions</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+
+    <div id="2a" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">2a</div>
+        <div style="font-size:32px;font-weight:700">Baat-cheet play</div>
+        <div style="font-size:22px;color:#4B5563">Speech bubble + play. Hinglish, explained like a friend would.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#2B3BFF"></rect><rect x="270" y="300" width="540" height="400" rx="130" fill="#F5F1E8"></rect><polygon points="370,660 330,810 500,690" fill="#F5F1E8" stroke="#F5F1E8" stroke-width="20" stroke-linejoin="round"></polygon><polygon points="492,412 492,588 638,500" fill="#2B3BFF" stroke="#2B3BFF" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.5);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#2B3BFF"></rect><rect x="270" y="300" width="540" height="400" rx="130" fill="#F5F1E8"></rect><polygon points="370,660 330,810 500,690" fill="#F5F1E8" stroke="#F5F1E8" stroke-width="20" stroke-linejoin="round"></polygon><polygon points="492,412 492,588 638,500" fill="#2B3BFF" stroke="#2B3BFF" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#2B3BFF"></rect><rect x="270" y="300" width="540" height="400" rx="130" fill="#F5F1E8"></rect><polygon points="370,660 330,810 500,690" fill="#F5F1E8" stroke="#F5F1E8" stroke-width="20" stroke-linejoin="round"></polygon><polygon points="492,412 492,588 638,500" fill="#2B3BFF" stroke="#2B3BFF" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#2B3BFF"></rect><rect x="270" y="300" width="540" height="400" rx="130" fill="#F5F1E8"></rect><polygon points="370,660 330,810 500,690" fill="#F5F1E8" stroke="#F5F1E8" stroke-width="20" stroke-linejoin="round"></polygon><polygon points="492,412 492,588 638,500" fill="#2B3BFF" stroke="#2B3BFF" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#2B3BFF"></rect><rect x="270" y="300" width="540" height="400" rx="130" fill="#F5F1E8"></rect><polygon points="370,660 330,810 500,690" fill="#F5F1E8" stroke="#F5F1E8" stroke-width="20" stroke-linejoin="round"></polygon><polygon points="492,412 492,588 638,500" fill="#2B3BFF" stroke="#2B3BFF" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="2b" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">2b</div>
+        <div style="font-size:32px;font-weight:700">Fast-forward</div>
+        <div style="font-size:22px;color:#4B5563">⏩ — skip the 2-hour lecture, get the concept in 30s.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#FF5A1F"></rect><polygon points="310,370 310,710 560,540" fill="#14110F" stroke="#14110F" stroke-width="44" stroke-linejoin="round"></polygon><polygon points="520,370 520,710 770,540" fill="#FFF3E6" stroke="#FFF3E6" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(20,17,15,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF5A1F"></rect><polygon points="310,370 310,710 560,540" fill="#14110F" stroke="#14110F" stroke-width="44" stroke-linejoin="round"></polygon><polygon points="520,370 520,710 770,540" fill="#FFF3E6" stroke="#FFF3E6" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF5A1F"></rect><polygon points="310,370 310,710 560,540" fill="#14110F" stroke="#14110F" stroke-width="44" stroke-linejoin="round"></polygon><polygon points="520,370 520,710 770,540" fill="#FFF3E6" stroke="#FFF3E6" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF5A1F"></rect><polygon points="310,370 310,710 560,540" fill="#14110F" stroke="#14110F" stroke-width="44" stroke-linejoin="round"></polygon><polygon points="520,370 520,710 770,540" fill="#FFF3E6" stroke="#FFF3E6" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#FF5A1F"></rect><polygon points="310,370 310,710 560,540" fill="#14110F" stroke="#14110F" stroke-width="44" stroke-linejoin="round"></polygon><polygon points="520,370 520,710 770,540" fill="#FFF3E6" stroke="#FFF3E6" stroke-width="44" stroke-linejoin="round"></polygon></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="2c" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">2c</div>
+        <div style="font-size:32px;font-weight:700">Sticker</div>
+        <div style="font-size:22px;color:#4B5563">Tilted acid-yellow R2H sticker. Most Gen Z, still clean.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#111111"></rect><g transform="rotate(-10 540 540)"><circle cx="540" cy="540" r="340" fill="#E4FF3A"></circle><text x="540" y="612" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="200" letter-spacing="-8" fill="#111111">R2H</text></g></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#111111"></rect><g transform="rotate(-10 540 540)"><circle cx="540" cy="540" r="340" fill="#E4FF3A"></circle><text x="540" y="612" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="200" letter-spacing="-8" fill="#111111">R2H</text></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#111111"></rect><g transform="rotate(-10 540 540)"><circle cx="540" cy="540" r="340" fill="#E4FF3A"></circle><text x="540" y="612" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="200" letter-spacing="-8" fill="#111111">R2H</text></g></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#111111"></rect><g transform="rotate(-10 540 540)"><circle cx="540" cy="540" r="340" fill="#E4FF3A"></circle><text x="540" y="612" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="200" letter-spacing="-8" fill="#111111">R2H</text></g></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#111111"></rect><g transform="rotate(-10 540 540)"><circle cx="540" cy="540" r="340" fill="#E4FF3A"></circle><text x="540" y="612" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="200" letter-spacing="-8" fill="#111111">R2H</text></g></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="2d" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#FFFFFF;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">2d</div>
+        <div style="font-size:32px;font-weight:700">Prompt ▶_</div>
+        <div style="font-size:22px;color:#4B5563">Play button as a terminal prompt. Engineer-credible, still playful.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block"><rect width="1080" height="1080" fill="#101114"></rect><polygon points="300,400 300,640 480,520" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="44" stroke-linejoin="round"></polygon><rect x="540" y="600" width="260" height="66" rx="12" fill="#F2F0EA"></rect></svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><polygon points="300,400 300,640 480,520" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="44" stroke-linejoin="round"></polygon><rect x="540" y="600" width="260" height="66" rx="12" fill="#F2F0EA"></rect></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><polygon points="300,400 300,640 480,520" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="44" stroke-linejoin="round"></polygon><rect x="540" y="600" width="260" height="66" rx="12" fill="#F2F0EA"></rect></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><polygon points="300,400 300,640 480,520" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="44" stroke-linejoin="round"></polygon><rect x="540" y="600" width="260" height="66" rx="12" fill="#F2F0EA"></rect></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#101114"></rect><polygon points="300,400 300,640 480,520" fill="#FF6B8A" stroke="#FF6B8A" stroke-width="44" stroke-linejoin="round"></polygon><rect x="540" y="600" width="260" height="66" rx="12" fill="#F2F0EA"></rect></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section style="padding:80px;display:flex;flex-direction:column;gap:48px">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:20px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#4B5563">Turn 1 · @reeltohire profile picture</div>
+    <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:56px">Four directions</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+
+    <!-- 1a -->
+    <div id="1a" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#22C55E;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">1a</div>
+        <div style="font-size:32px;font-weight:700">Play-check</div>
+        <div style="font-size:22px;color:#4B5563">The play button carries the ✓. Watch → hired, in one shape.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block">
+          <defs><radialGradient id="g1a" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#132036"></stop><stop offset="1" stop-color="#0A0F1C"></stop></radialGradient></defs>
+          <rect width="1080" height="1080" fill="url(#g1a)"></rect>
+          <polygon points="396,290 396,790 829,540" fill="#22C55E" stroke="#22C55E" stroke-width="90" stroke-linejoin="round"></polygon>
+          <polyline points="462,548 548,632 690,470" fill="none" stroke="#0A0F1C" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0E1729"></rect><polygon points="396,290 396,790 829,540" fill="#22C55E" stroke="#22C55E" stroke-width="90" stroke-linejoin="round"></polygon><polyline points="462,548 548,632 690,470" fill="none" stroke="#0A0F1C" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0E1729"></rect><polygon points="396,290 396,790 829,540" fill="#22C55E" stroke="#22C55E" stroke-width="90" stroke-linejoin="round"></polygon><polyline points="462,548 548,632 690,470" fill="none" stroke="#0A0F1C" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0E1729"></rect><polygon points="396,290 396,790 829,540" fill="#22C55E" stroke="#22C55E" stroke-width="90" stroke-linejoin="round"></polygon><polyline points="462,548 548,632 690,470" fill="none" stroke="#0A0F1C" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0E1729"></rect><polygon points="396,290 396,790 829,540" fill="#22C55E" stroke="#22C55E" stroke-width="90" stroke-linejoin="round"></polygon><polyline points="462,548 548,632 690,470" fill="none" stroke="#0A0F1C" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1b -->
+    <div id="1b" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#22C55E;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">1b</div>
+        <div style="font-size:32px;font-weight:700">R2H monogram</div>
+        <div style="font-size:22px;color:#4B5563">Heavy wide type, green “2” as the bridge from reel to hire.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block">
+          <rect width="1080" height="1080" fill="#0B0D10"></rect>
+          <text x="540" y="620" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="270" letter-spacing="-14" fill="#F4F6F5">R<tspan fill="#22C55E">2</tspan>H</text>
+          <rect x="430" y="700" width="220" height="40" rx="20" fill="#22C55E"></rect>
+        </svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0B0D10"></rect><text x="540" y="620" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="270" letter-spacing="-14" fill="#F4F6F5">R<tspan fill="#22C55E">2</tspan>H</text><rect x="430" y="700" width="220" height="40" rx="20" fill="#22C55E"></rect></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0B0D10"></rect><text x="540" y="620" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="270" letter-spacing="-14" fill="#F4F6F5">R<tspan fill="#22C55E">2</tspan>H</text><rect x="430" y="700" width="220" height="40" rx="20" fill="#22C55E"></rect></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0B0D10"></rect><text x="540" y="620" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="270" letter-spacing="-14" fill="#F4F6F5">R<tspan fill="#22C55E">2</tspan>H</text><rect x="430" y="700" width="220" height="40" rx="20" fill="#22C55E"></rect></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0B0D10"></rect><text x="540" y="620" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="270" letter-spacing="-14" fill="#F4F6F5">R<tspan fill="#22C55E">2</tspan>H</text><rect x="430" y="700" width="220" height="40" rx="20" fill="#22C55E"></rect></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1c -->
+    <div id="1c" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#22C55E;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">1c</div>
+        <div style="font-size:32px;font-weight:700">Check breaks the reel</div>
+        <div style="font-size:22px;color:#4B5563">A 9:16 reel frame; the ✓ bursts out of it. Loudest in the feed.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block">
+          <rect width="1080" height="1080" fill="#22C55E"></rect>
+          <rect x="370" y="230" width="340" height="620" rx="76" fill="none" stroke="#06140C" stroke-width="56"></rect>
+          <polyline points="440,560 540,660 790,350" fill="none" stroke="#22C55E" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="440,560 540,660 790,350" fill="none" stroke="#06140C" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(6,20,12,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#22C55E"></rect><rect x="370" y="230" width="340" height="620" rx="76" fill="none" stroke="#06140C" stroke-width="56"></rect><polyline points="440,560 540,660 790,350" fill="none" stroke="#22C55E" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="440,560 540,660 790,350" fill="none" stroke="#06140C" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#22C55E"></rect><rect x="370" y="230" width="340" height="620" rx="76" fill="none" stroke="#06140C" stroke-width="56"></rect><polyline points="440,560 540,660 790,350" fill="none" stroke="#22C55E" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="440,560 540,660 790,350" fill="none" stroke="#06140C" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#22C55E"></rect><rect x="370" y="230" width="340" height="620" rx="76" fill="none" stroke="#06140C" stroke-width="56"></rect><polyline points="440,560 540,660 790,350" fill="none" stroke="#22C55E" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="440,560 540,660 790,350" fill="none" stroke="#06140C" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#22C55E"></rect><rect x="370" y="230" width="340" height="620" rx="76" fill="none" stroke="#06140C" stroke-width="56"></rect><polyline points="440,560 540,660 790,350" fill="none" stroke="#22C55E" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="440,560 540,660 790,350" fill="none" stroke="#06140C" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1d -->
+    <div id="1d" style="display:flex;flex-direction:column;gap:24px;width:1080px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:#0A0F1C;color:#22C55E;font-weight:700;font-size:22px;padding:6px 14px;border-radius:999px">1d</div>
+        <div style="font-size:32px;font-weight:700">30-second ring</div>
+        <div style="font-size:22px;color:#4B5563">Countdown ring around play. The format is the logo.</div>
+      </div>
+      <div style="position:relative;width:1080px;height:1080px">
+        <svg viewBox="0 0 1080 1080" width="1080" height="1080" style="display:block">
+          <rect width="1080" height="1080" fill="#0A0F1C"></rect>
+          <circle cx="540" cy="540" r="330" fill="none" stroke="#1B2638" stroke-width="64"></circle>
+          <circle cx="540" cy="540" r="330" fill="none" stroke="#22C55E" stroke-width="64" stroke-linecap="round" stroke-dasharray="1555 2073" transform="rotate(-90 540 540)"></circle>
+          <polygon points="478,420 478,660 670,540" fill="#F4F6F5" stroke="#F4F6F5" stroke-width="60" stroke-linejoin="round"></polygon>
+        </svg>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;outline:3px dashed rgba(255,255,255,0.45);outline-offset:-3px;pointer-events:none"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0A0F1C"></rect><circle cx="540" cy="540" r="330" fill="none" stroke="#1B2638" stroke-width="64"></circle><circle cx="540" cy="540" r="330" fill="none" stroke="#22C55E" stroke-width="64" stroke-linecap="round" stroke-dasharray="1555 2073" transform="rotate(-90 540 540)"></circle><polygon points="478,420 478,660 670,540" fill="#F4F6F5" stroke="#F4F6F5" stroke-width="60" stroke-linejoin="round"></polygon></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0A0F1C"></rect><circle cx="540" cy="540" r="330" fill="none" stroke="#1B2638" stroke-width="64"></circle><circle cx="540" cy="540" r="330" fill="none" stroke="#22C55E" stroke-width="64" stroke-linecap="round" stroke-dasharray="1555 2073" transform="rotate(-90 540 540)"></circle><polygon points="478,420 478,660 670,540" fill="#F4F6F5" stroke="#F4F6F5" stroke-width="60" stroke-linejoin="round"></polygon></svg>
+          <div style="font-size:20px;color:#4B5563">110px · 44px on light</div>
+        </div>
+        <div style="background:#000000;border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px">
+          <svg viewBox="0 0 1080 1080" width="110" height="110" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0A0F1C"></rect><circle cx="540" cy="540" r="330" fill="none" stroke="#1B2638" stroke-width="64"></circle><circle cx="540" cy="540" r="330" fill="none" stroke="#22C55E" stroke-width="64" stroke-linecap="round" stroke-dasharray="1555 2073" transform="rotate(-90 540 540)"></circle><polygon points="478,420 478,660 670,540" fill="#F4F6F5" stroke="#F4F6F5" stroke-width="60" stroke-linejoin="round"></polygon></svg>
+          <svg viewBox="0 0 1080 1080" width="44" height="44" style="border-radius:50%;display:block"><rect width="1080" height="1080" fill="#0A0F1C"></rect><circle cx="540" cy="540" r="330" fill="none" stroke="#1B2638" stroke-width="64"></circle><circle cx="540" cy="540" r="330" fill="none" stroke="#22C55E" stroke-width="64" stroke-linecap="round" stroke-dasharray="1555 2073" transform="rotate(-90 540 540)"></circle><polygon points="478,420 478,660 670,540" fill="#F4F6F5" stroke="#F4F6F5" stroke-width="60" stroke-linejoin="round"></polygon></svg>
+          <div style="font-size:20px;color:#9CA3AF">110px · 44px on dark</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showGuide&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { showGuide: this.props.showGuide ?? true };
+  }
+}
+</script>
+</body>
+</html>

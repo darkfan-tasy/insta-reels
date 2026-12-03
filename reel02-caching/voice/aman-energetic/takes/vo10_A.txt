@@ -1,0 +1,1 @@
+Solution? Database update होते ही, cache वाली entry invalidate करो। अगली request fresh data लाएगी।
