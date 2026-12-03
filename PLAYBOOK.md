@@ -225,3 +225,5 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
   Daily slot: 10:00 IST (Metricool best time, weekday peak; benchmark-shaped). After scheduling: send_later a 10:15 publish check + +24h / +7d metrics.
   Note: drive_put.py files are drive.file-scoped (not visible to the connector) — for auto-posting, upload the mp4 + cover with the connector (<7.5 MB) or make drive_put share them.
 
+- R08: VERIFY every scheduled post: getScheduledPosts text == caption file; curl the static.metricool.com media + thumbnail URLs
+  (host allowed on "reels") and sha256 them against out/reelNN.mp4 + cover. Reel 08: all three identical (3 Dec).
