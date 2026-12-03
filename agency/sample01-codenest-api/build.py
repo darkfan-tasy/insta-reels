@@ -82,23 +82,23 @@ for i, ln in enumerate(LINES):
 INK = f'stroke="{C["ink"]}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"'
 
 def phone(x, y, w, h, inner="", pid=""):
-    return (f'<g id="{pid}" transform="translate({x},{y})">'
+    return (f'<g id="{pid}"><g transform="translate({x},{y})">'
             f'<rect width="{w}" height="{h}" rx="46" fill="{C["ink"]}"/>'
             f'<rect x="16" y="16" width="{w-32}" height="{h-32}" rx="34" fill="{C["white"]}"/>'
-            f'<rect x="{w/2-40}" y="28" width="80" height="12" rx="6" fill="{C["ink"]}"/>{inner}</g>')
+            f'<rect x="{w/2-40}" y="28" width="80" height="12" rx="6" fill="{C["ink"]}"/>{inner}</g></g>')
 
 def kitchen(pid, x, y, label="KITCHEN"):
-    return (f'<g id="{pid}" transform="translate({x},{y})">'
+    return (f'<g id="{pid}"><g transform="translate({x},{y})">'
             f'<rect x="120" y="-40" width="34" height="70" fill="{C["mute"]}" {INK}/>'
             f'<path d="M-10 60 L100 -10 L210 60 Z" fill="{C["orange"]}" {INK}/>'
             f'<rect x="0" y="60" width="200" height="200" fill="{C["bg2"]}" {INK}/>'
             f'<rect x="20" y="80" width="160" height="44" rx="10" fill="{C["ink"]}"/>'
             f'<text x="100" y="112" text-anchor="middle" class="svgt" font-size="26" fill="{C["white"]}">{label}</text>'
             f'<rect x="70" y="150" width="60" height="110" rx="6" fill="{C["teal"]}" {INK} class="door"/>'
-            f'<circle cx="118" cy="208" r="5" fill="{C["ink"]}"/></g>')
+            f'<circle cx="118" cy="208" r="5" fill="{C["ink"]}"/></g></g>')
 
 def waiter(pid, x, y):  # feet at (0,0)
-    return (f'<g id="{pid}" transform="translate({x},{y})"><g class="wbody">'
+    return (f'<g id="{pid}"><g transform="translate({x},{y})"><g class="wbody">'
             f'<rect x="-34" y="-110" width="26" height="110" rx="10" fill="{C["ink"]}"/>'
             f'<rect x="8" y="-110" width="26" height="110" rx="10" fill="{C["ink"]}"/>'
             f'<rect x="-52" y="-250" width="104" height="150" rx="30" fill="{C["white"]}" {INK}/>'
@@ -117,10 +117,10 @@ def waiter(pid, x, y):  # feet at (0,0)
             f'<circle cx="115" cy="-322" r="8" fill="{C["ink"]}"/></g>'
             f'<g class="badge" opacity="0"><rect x="-58" y="-200" width="116" height="54" rx="14" fill="{C["orange"]}" {INK}/>'
             f'<text x="0" y="-162" text-anchor="middle" class="svgt" font-size="34" fill="{C["white"]}">API</text></g>'
-            f'</g></g>')
+            f'</g></g></g>')
 
 def customer(pid, x, y):  # table centre-bottom at (0,0)
-    return (f'<g id="{pid}" transform="translate({x},{y})">'
+    return (f'<g id="{pid}"><g transform="translate({x},{y})">'
             f'<circle cx="-40" cy="-250" r="40" fill="{C["skin"]}" {INK}/>'
             f'<path d="M-80 -160 Q-80 -205 -40 -205 Q0 -205 0 -160 L0 -100 L-80 -100 Z" fill="{C["teal"]}" {INK}/>'
             f'<circle cx="-52" cy="-254" r="5" fill="{C["ink"]}"/><circle cx="-28" cy="-254" r="5" fill="{C["ink"]}"/>'
@@ -128,14 +128,14 @@ def customer(pid, x, y):  # table centre-bottom at (0,0)
             f'<rect x="-120" y="-110" width="240" height="22" rx="8" fill="{C["orange"]}" {INK}/>'
             f'<rect x="-100" y="-88" width="16" height="88" fill="{C["ink"]}"/><rect x="84" y="-88" width="16" height="88" fill="{C["ink"]}"/>'
             f'<g class="food" opacity="0"><ellipse cx="50" cy="-118" rx="56" ry="12" fill="{C["white"]}" {INK}/>'
-            f'<path d="M10 -124 Q50 -150 92 -124 Z" fill="{C["yellow"]}" {INK}/></g></g>')
+            f'<path d="M10 -124 Q50 -150 92 -124 Z" fill="{C["yellow"]}" {INK}/></g></g></g>')
 
 def server(pid, x, y):
     rows = "".join(f'<rect x="14" y="{20+k*72}" width="172" height="56" rx="10" fill="{C["ink"]}"/>'
                    f'<circle cx="40" cy="{48+k*72}" r="9" class="led" fill="{C["green"]}"/>'
                    f'<rect x="64" y="{42+k*72}" width="100" height="10" rx="5" fill="{C["mute"]}"/>' for k in range(3))
-    return (f'<g id="{pid}" transform="translate({x},{y})"><rect width="200" height="250" rx="20" fill="{C["bg2"]}" {INK}/>{rows}'
-            f'<text x="100" y="300" text-anchor="middle" class="svgt" font-size="34" fill="{C["ink"]}">SERVER</text></g>')
+    return (f'<g id="{pid}"><g transform="translate({x},{y})"><rect width="200" height="250" rx="20" fill="{C["bg2"]}" {INK}/>{rows}'
+            f'<text x="100" y="300" text-anchor="middle" class="svgt" font-size="34" fill="{C["ink"]}">SERVER</text></g></g>')
 
 def logo(size=90):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26" fill="{C["orange"]}"/>'
@@ -171,10 +171,10 @@ scene("hook", 0, 0,
 js.append(f"""
 tl.fromTo("#hook .k1", {{scale:1.12}}, {{scale:1, duration:.45, ease:"back.out(2.5)"}}, 0)
   .fromTo("#hook .k2", {{scale:1.2}}, {{scale:1, duration:.4, ease:"back.out(3)"}}, .15)
-  .fromTo("#h-card", {{scale:.9, transformOrigin:"300px 895px"}}, {{scale:1, duration:.4, ease:"back.out(3)"}}, .1)
+  .fromTo("#h-card", {{scale:.9, transformOrigin:"50% 50%"}}, {{scale:1, duration:.4, ease:"back.out(3)"}}, .1)
   .fromTo("#h-line", {{strokeDashoffset:0}}, {{strokeDashoffset:-136, duration:{E[0]:.2f}, ease:"none"}}, 0)
-  .fromTo("#h-q", {{scale:0, transformOrigin:"630px 900px"}}, {{scale:1, duration:.4, ease:"back.out(3)"}}, {at(0,.45)})
-  .to("#h-q", {{rotation:12, transformOrigin:"630px 900px", duration:.18, yoyo:true, repeat:5}}, {at(0,.6)})
+  .fromTo("#h-q", {{scale:0, transformOrigin:"50% 50%"}}, {{scale:1, duration:.4, ease:"back.out(3)"}}, {at(0,.45)})
+  .to("#h-q", {{rotation:12, transformOrigin:"50% 50%", duration:.18, yoyo:true, repeat:5}}, {at(0,.6)})
   .to("#h-phone", {{y:-14, duration:.5, yoyo:true, repeat:3, ease:"sine.inOut"}}, .5);
 """)
 
@@ -194,12 +194,12 @@ scene("wall", 1, 1,
 js.append(f"""
 tl.fromTo("#w-phone", {{x:-300}}, {{x:0, duration:.5, ease:"back.out(1.6)"}}, {S[1]})
   .fromTo("#w-kit", {{x:300}}, {{x:0, duration:.5, ease:"back.out(1.6)"}}, {S[1]+.1})
-  .fromTo("#w-wall", {{y:700}}, {{y:0, duration:.6, ease:"power3.out"}}, {at(1,.35)})
+  .fromTo("#w-wall", {{scaleY:0, transformOrigin:"50% 100%"}}, {{scaleY:1, duration:.6, ease:"power3.out"}}, {at(1,.35)})
   .fromTo("#w-dot", {{x:0, opacity:1}}, {{x:80, duration:.4, ease:"power2.in"}}, {at(1,.62)})
   .to("#w-dot", {{x:-60, duration:.35, ease:"power2.out"}}, {at(1,.62)+.4})
   .to("#w-wall", {{x:10, duration:.05, yoyo:true, repeat:5}}, {at(1,.62)+.4})
   .to("#w-x", {{opacity:1, duration:.01}}, {at(1,.66)})
-  .fromTo("#w-x", {{scale:0, transformOrigin:"540px 470px"}}, {{scale:1, duration:.35, ease:"back.out(3)"}}, {at(1,.66)});
+  .fromTo("#w-x", {{scale:0, transformOrigin:"50% 50%"}}, {{scale:1, duration:.35, ease:"back.out(3)"}}, {at(1,.66)});
 """)
 
 # L3-L5 one evolving scene: waiter = API
@@ -214,12 +214,12 @@ scene("flow", 2, 4,
           f'<path d="M720 640 L748 660 L720 680 Z" fill="{C["orange"]}"/>'
           f'<rect x="420" y="582" width="230" height="52" rx="12" fill="{C["ink"]}"/>'
           f'<text x="535" y="618" text-anchor="middle" class="mono" font-size="28" fill="#fff">GET /menu</text>'
-          f'<text x="535" y="712" text-anchor="middle" class="svgt" font-size="28" fill="{C["orange"]}">REQUEST</text></g>'
+          f'<text x="535" y="566" text-anchor="middle" class="svgt" font-size="28" fill="{C["orange"]}">REQUEST</text></g>'
           f'<g id="f-res" opacity="0"><path d="M730 1150 L360 1150" stroke="{C["teal"]}" stroke-width="10" fill="none"/>'
           f'<path d="M360 1130 L332 1150 L360 1170 Z" fill="{C["teal"]}"/>'
-          f'<rect x="390" y="1072" width="300" height="52" rx="12" fill="{C["ink"]}"/>'
-          f'<text x="540" y="1108" text-anchor="middle" class="mono" font-size="26" fill="#fff">{{ "dosa": "✓" }}</text>'
-          f'<text x="545" y="1210" text-anchor="middle" class="svgt" font-size="28" fill="{C["teal"]}">RESPONSE</text></g>'
+          f'<rect x="350" y="1072" width="280" height="52" rx="12" fill="{C["ink"]}"/>'
+          f'<text x="490" y="1108" text-anchor="middle" class="mono" font-size="26" fill="#fff">{{ "dosa": "✓" }}</text>'
+          f'<text x="645" y="1108" class="svgt" font-size="28" fill="{C["teal"]}">RESPONSE</text></g>'
           + waiter("f-wait", 540, 1060) +
           f'<g id="f-pkt" opacity="0"><circle cx="0" cy="0" r="20" fill="{C["orange"]}" {INK}/></g>'))
 # waiter path timings (line index 3 = "Tum order dete ho, waiter kitchen tak..., aur khana wapas laata hai...")
@@ -230,7 +230,7 @@ tl.fromTo("#f-cust", {{opacity:0}}, {{opacity:0, duration:.01}}, {S[2]})
   .fromTo("#f-wait", {{x:0, y:400}}, {{y:0, duration:.55, ease:"back.out(1.5)"}}, {w_in})
   .fromTo("#f-acr", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.4, ease:"power3.out"}}, {at(2,.12)})
   .fromTo("#f-acr b", {{color:"{C['ink']}"}}, {{color:"{C['orange']}", duration:.2, stagger:.25}}, {at(2,.2)})
-  .fromTo("#f-wait .badge", {{opacity:0, scale:.4, transformOrigin:"540px 887px"}}, {{opacity:1, scale:1, duration:.4, ease:"back.out(3)"}}, {at(2,.12)})
+  .fromTo("#f-wait .badge", {{opacity:0, scale:.4, transformOrigin:"50% 50%"}}, {{opacity:1, scale:1, duration:.4, ease:"back.out(3)"}}, {at(2,.12)})
   .to("#f-wait .wbody", {{y:-14, duration:.18, yoyo:true, repeat:1}}, {at(2,.78)})
   .to("#f-acr", {{opacity:0, y:-20, duration:.3}}, {S[3]})
   .to("#f-wait .badge", {{opacity:0, duration:.25}}, {S[3]})
@@ -248,9 +248,9 @@ tl.fromTo("#f-cust", {{opacity:0}}, {{opacity:0, duration:.01}}, {S[2]})
   .to("#f-wait .wbody", {{y:-10, duration:.15, yoyo:true, repeat:5}}, {w_back})
   .to("#f-wait .plate", {{opacity:0, duration:.15}}, {w_serve})
   .to("#f-cust .food", {{opacity:1, duration:.2}}, {w_serve})
-  .fromTo("#f-cust .food", {{scale:.5, transformOrigin:"250px 940px"}}, {{scale:1, duration:.35, ease:"back.out(3)"}}, {w_serve})
+  .fromTo("#f-cust .food", {{scale:.5, transformOrigin:"50% 50%"}}, {{scale:1, duration:.35, ease:"back.out(3)"}}, {w_serve})
   .to("#f-cust .mouth", {{attr:{{d:"M-56 -236 Q-40 -216 -24 -236"}}, duration:.2}}, {w_serve})
-  .to("#f-kit", {{scale:1.05, transformOrigin:"845px 930px", duration:.2, yoyo:true, repeat:1}}, {w_door})
+  .to("#f-kit", {{scale:1.05, transformOrigin:"50% 50%", duration:.2, yoyo:true, repeat:1}}, {w_door})
   // L5: morph to tech — customer -> APP, kitchen -> SERVER, waiter wears API badge
   .to("#f-cust", {{opacity:0, duration:.3}}, {S[4]})
   .to("#f-kit", {{opacity:0, duration:.3}}, {S[4]})
@@ -260,7 +260,7 @@ tl.fromTo("#f-cust", {{opacity:0}}, {{opacity:0, duration:.01}}, {S[2]})
   .to("#f-wait .badge", {{opacity:1, duration:.25}}, {S[4]+.2})
   .to("#f-req", {{opacity:1, duration:.3}}, {at(4,.12)})
   .to("#f-pkt", {{opacity:1, duration:.01}}, {at(4,.15)})
-  .fromTo("#f-pkt", {{x:360, y:760}}, {{x:540, y:760, duration:.5, ease:"power1.inOut"}}, {at(4,.15)})
+  .fromTo("#f-pkt", {{x:360, y:770}}, {{x:650, y:770, duration:.5, ease:"power1.inOut"}}, {at(4,.15)})
   .to("#f-pkt", {{x:740, y:860, duration:.6, ease:"power1.inOut"}}, {at(4,.38)})
   .to("#f-srv .led", {{fill:"{C['yellow']}", duration:.12, yoyo:true, repeat:5, stagger:.06}}, {at(4,.55)})
   .to("#f-pkt", {{fill:"{C['teal']}", duration:.01}}, {at(4,.62)})
@@ -268,7 +268,7 @@ tl.fromTo("#f-cust", {{opacity:0}}, {{opacity:0, duration:.01}}, {S[2]})
   .to("#f-res", {{opacity:1, duration:.3}}, {at(4,.62)})
   .to("#f-pkt", {{x:360, y:960, duration:.9, ease:"power1.inOut"}}, {at(4,.65)})
   .to("#f-pkt", {{opacity:0, duration:.15}}, {at(4,.65)+.9})
-  .to("#f-app", {{scale:1.05, transformOrigin:"220px 820px", duration:.2, yoyo:true, repeat:1}}, {at(4,.65)+.9});
+  .to("#f-app", {{scale:1.05, transformOrigin:"50% 50%", duration:.2, yoyo:true, repeat:1}}, {at(4,.65)+.9});
 """)
 
 # L6 examples
@@ -330,6 +330,7 @@ CSS = f"""
 @font-face {{ font-family: UB; src: url(assets/fonts/unbounded-latin-800-normal.woff2); font-weight: 800; }}
 @font-face {{ font-family: SG; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2); font-weight: 700; }}
 @font-face {{ font-family: SG; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2); font-weight: 500; }}
+@font-face {{ font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }}
 * {{ margin:0; padding:0; box-sizing:border-box; }}
 html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:{C['bg']}; }}
 body {{ font-family: SG, 'Noto Color Emoji', sans-serif; color:{C['ink']}; }}
@@ -352,17 +353,17 @@ text {{ font-family: SG, 'Noto Color Emoji'; }}
 .ttl h2 {{ position:absolute; left:64px; top:330px; font-family: UB; font-weight:800; font-size:54px; }}
 .cap {{ display:flex; justify-content:center; }}
 .cap p {{ position:absolute; bottom:{H-1340}px; left:64px; right:130px; margin:0 auto; text-align:center; width:fit-content; max-width:886px;
-         background:{C['ink']}; color:#fff; font-weight:700; font-size:54px; line-height:1.22; padding:18px 30px; border-radius:26px; }}
-#hook .k1 {{ position:absolute; left:64px; right:130px; top:300px; font-size:120px; line-height:1.05; text-align:left; }}
+         background:{C['ink']}; color:#fff; font-weight:700; font-size:54px; line-height:1.22; padding:18px 30px; border-radius:26px; text-wrap:balance; }}
+#hook .k1 {{ position:absolute; left:64px; right:130px; top:300px; font-size:100px; white-space:nowrap; line-height:1.05; text-align:left; }}
 #hook .k2 {{ position:absolute; left:64px; top:470px; font-size:44px; font-weight:700; background:{C['yellow']}; padding:10px 26px; border-radius:40px; border:5px solid {C['ink']}; }}
 .acr {{ position:absolute; left:64px; right:130px; top:440px; text-align:center; font-size:46px; font-weight:700; }}
 .acr b {{ font-family: UB; font-weight:900; font-size:60px; }}
 #cta > div {{ position:absolute; left:0; right:0; text-align:center; }}
-#cta .c0 {{ top:470px; }}
-#cta .c1 {{ top:730px; font-size:84px; line-height:1.1; }}
-#cta .c2 {{ top:950px; font-size:44px; font-weight:500; color:{C['mute']}; }}
-#cta .c3 {{ top:1040px; left:300px; right:300px; font-family: UB; font-weight:900; font-size:60px; color:#fff; background:{C['orange']}; padding:22px 0; border-radius:60px; border:6px solid {C['ink']}; }}
-#cta .c4 {{ top:1180px; font-size:44px; font-weight:700; }}
+#cta .c0 {{ top:360px; }}
+#cta .c1 {{ top:610px; font-size:84px; line-height:1.1; }}
+#cta .c2 {{ top:830px; font-size:44px; font-weight:500; color:{C['mute']}; }}
+#cta .c3 {{ top:910px; left:300px; right:300px; font-family: UB; font-weight:900; font-size:60px; color:#fff; background:{C['orange']}; padding:22px 0; border-radius:60px; border:6px solid {C['ink']}; }}
+#cta .c4 {{ top:1060px; font-size:44px; font-weight:700; }}
 """
 
 audio = []

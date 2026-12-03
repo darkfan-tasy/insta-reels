@@ -181,3 +181,14 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   Check-ins: Fri 4 Dec 10:15 (did it publish?), Sat 5 Dec 10:05 (+24h), Fri 11 Dec 10:05 (+7d).
 - Metricool best time (instagram, Asia/Calcutta, 4-10 Dec): 10 AM peak every weekday (Fri 6734, Wed 6506), 6 PM second; weekends ~half.
 - Branch claude/practical-curie-niv1hi not yet pushed to main (waiting for Anupam's OK).
+
+## 3 Dec 2026 — ExplainFrame Studio sample 01 done (agency/sample01-codenest-api, CodeNest Academy "What is an API?")
+- Client-style sample (own brand, no Ping / @reeltohire). out/sample01.mp4 45.0 s, -14.9 LUFS, peak -1.4 dBFS, 0 clipped; sent to Anupam.
+- Voice: new `make_voice.py` in the folder (whole take eleven_v3 Bunty -> silence-snapped split -> trim/fade/-16 LUFS -> voice/voNN.wav;
+  `--reroll N` for one line). Picks in voice/PICKS.txt: L2 re-roll c ("restaurant" was heard as "एस्ट्रों"), L3 re-roll b ("Socho ek waiter"
+  was heard as "Equator"). Whisper: API, Application Programming Interface, request, response, server, UPI, Google Login all come back.
+  L1 "app ko" reads as "aapko" to Whisper (vowel-length ambiguity; caption shows "app ko") — accepted.
+- build.py fixes: SVG groups now carry the id on an untransformed outer <g> (GSAP x/y tweens were wiping translate(): kitchen jumped into
+  the phone, the waiter never appeared); SVG transformOrigins -> "50% 50%"; hook title 100px nowrap; CTA stack moved up clear of the caption;
+  wall grows from the ground; REQUEST/RESPONSE labels moved clear of waiter + caption; packet rides the tray; captions text-wrap:balance;
+  emoji @font-face local() (lint 0 errors).
