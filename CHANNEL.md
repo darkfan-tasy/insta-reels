@@ -21,6 +21,11 @@ Limits (be honest about them)
 - Spend: ElevenLabs Starter (~30k credits/month = ~60 reels). Any new paid tool = Anupam's call.
 - Rules: general tech only (no employer internals), no stock/finance tips (SEBI), never "Claude" in branding.
 
+Goal (set by Claude, approved 3 Dec): build an audience first, monetise later (brand deals / interview-prep product).
+- North-star: followers. Target 1,000 by 31 Jan 2027 (from ~41). Leading signals optimised per reel: 3-s hold rate, avg watch %,
+  saves + shares per reach (the signals IG uses to push to non-followers), follows per reel.
+- Comments: Claude drafts replies in each publish check (10:15); Anupam posts them in the first hour.
+
 Current phase: RESTART TEST (3-11 Dec)
 - Reel 07 (73 s, posted 3 Dec 20:05) vs Reel 08 (47 s short format, auto-posted 4 Dec 10:00).
 - Decision after Reel 08's +24 h read (Sat 5 Dec 10:05): format, hook style, length -> plan for the next 7 reels.
