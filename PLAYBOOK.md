@@ -218,4 +218,10 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
 - R08: v3 whole-take timestamps drift late (~0.9 s by line 7) -> split_whole_take.py snaps cuts to real silences. If Whisper drops a line's last words, check the cut before re-rolling.
 - R08: Roman spelling beats Devanagari for short English tech words in v3 ("edge", "purge"); a lone short word in a re-roll can still go wrong ("edge" -> "H"): give it context ("edge server") and keep it off the line's last word.
 - R08: Google Drive connector uploads max ~7.5 MB per file -> keep short reels under that (47 s = 6.3 MB); longer renders need another route.
+- R08: AUTO-POSTING works (first test 3 Dec): Drive file (made by the claude.ai Drive connector) -> share_file anyoneWithLink ->
+  Metricool createScheduledPost (blogId 7447061, providers instagram, instagramData {type: REEL, showReelOnFeed: true}, autoPublish true,
+  media = ["https://drive.google.com/uc?export=download&id=<mp4 id>"], videoThumbnailUrl = same form for the cover png, text = caption file).
+  Metricool copies both into static.metricool.com at scheduling time. Only after Anupam's explicit "yes, schedule" in chat.
+  Daily slot: 10:00 IST (Metricool best time, weekday peak; benchmark-shaped). After scheduling: send_later a 10:15 publish check + +24h / +7d metrics.
+  Note: drive_put.py files are drive.file-scoped (not visible to the connector) — for auto-posting, upload the mp4 + cover with the connector (<7.5 MB) or make drive_put share them.
 

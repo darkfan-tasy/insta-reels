@@ -172,3 +172,12 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   All four files in Drive reel08-cdn (the 6.3 MB mp4 fits).
 - split_whole_take.py now snaps each cut to the nearest real silence: v3 timestamps drifted ~0.9 s late by line 7 and cut line endings.
 - Posting plan: Reel 07 first (its CTA says "Next: CDN"), Reel 08 the next day; then one reel a day at a fixed time.
+
+## 3 Dec 2026 ~20:10 IST — Reel 07 POSTED (by Anupam); Reel 08 SCHEDULED via Metricool (auto-publish)
+- Reel 07 posted ~20:05 IST 3 Dec. Check-ins: Fri 4 Dec 20:05 IST (+24h), Thu 10 Dec 20:05 IST (+7d) — send_later into this session.
+- Reel 08 scheduled: Fri 4 Dec 10:00 IST, Metricool post id 452648939 / uuid 8420682921065465513, REEL + cover, caption from out/reel08-caption.txt.
+  Planner: https://app.metricool.com/planner/calendar?blogId=7447061&openWithPostUuid=8420682921065465513
+  Drive reel08.mp4 + cover are now "anyone with link" (needed for Metricool to fetch). No IG music track (API can't add it).
+  Check-ins: Fri 4 Dec 10:15 (did it publish?), Sat 5 Dec 10:05 (+24h), Fri 11 Dec 10:05 (+7d).
+- Metricool best time (instagram, Asia/Calcutta, 4-10 Dec): 10 AM peak every weekday (Fri 6734, Wed 6506), 6 PM second; weekends ~half.
+- Branch claude/practical-curie-niv1hi not yet pushed to main (waiting for Anupam's OK).
