@@ -6,13 +6,16 @@
 | 02 Caching | Fri 16 Oct, 19:52 | 74 s | +24h | 142 | 170 | 8.8 s (12 %) | – | 25.5 % | 1 | 7 | 0 | 1 | 0 |
 | 02 Caching | | | +7d | 1064 | 1300 | 12.1 s (16 %) | – | 34.3 % | 35 | 16 | 0 | 32 | acct |
 | 03 CAP Theorem | Thu 22 Oct, 01:02 | 69 s | ~36h | 392 | 479 | 10.9 s (16 %) | – | 30.6 % | 7 | 1 | 0 | 10 | acct |
-| 03 CAP Theorem | | | +7d | | | | | | | | | | |
+| 03 CAP Theorem | | | lifetime (4 Dec)* | 415 | 505 | 11.0 s (16 %) | – | 31.2 % | 7 | 1 | 0 | 10 | acct |
 | 04 DB Sharding | Thu 22 Oct, 01:19 | 73 s | ~36h | 321 | 414 | 8.7 s (12 %) | – | 38.3 % | 2 | 3 | 0 | 2 | acct |
-| 04 DB Sharding | | | +7d | | | | | | | | | | |
+| 04 DB Sharding | | | lifetime (4 Dec)* | 1059 | 1213 | 13.8 s (19 %) | – | 41.6 % | 11 | 4 | 0 | 18 | acct |
 | 05 Consistent Hashing | Thu 22 Oct, 01:35 | 69 s | ~36h | 801 | 920 | 13.5 s (20 %) | – | 38.1 % | 8 | 8 | 0 | 18 | acct |
-| 05 Consistent Hashing | | | +7d | | | | | | | | | | |
-| 06 Rate Limiting | Fri 23 Oct, ~13:55 | 73 s | +24h | | | | | | | | | | |
-| 06 Rate Limiting | | | +7d | | | | | | | | | | |
+| 05 Consistent Hashing | | | lifetime (4 Dec)* | 947 | 1061 | 13.5 s (20 %) | – | 38.5 % | 9 | 8 | 0 | 19 | acct |
+| 06 Rate Limiting | Fri 23 Oct, ~13:55 | 73 s | lifetime (4 Dec)* | 1034 | 1190 | 11.4 s (16 %) | – | 39.2 % | 8 | 5 | 0 | 14 | acct |
+| 07 Message Queues | Thu 3 Dec, 19:57 | 74 s | +24h | 31 | 37 | 3.4 s (5 %) | – | 12.1 % | 0 | 0 | 0 | 0 | 0 (acct 50) |
+| 08 CDN | Fri 4 Dec, 10:00 (auto) | 40 s | +24h | | | | | | | | | | |
+
+*+7d reads for 03-06 were missed (6-week pause); these are lifetime numbers read 4 Dec, ~6 weeks after posting.
 
 Followers + is per account, not per reel ("acct"): Metricool followers 23 (16 Oct) -> 32 (17-18) -> 31 (19-20) -> 41 (21-22 Oct batch).
 Account reach by day (UTC dates): 16: 664 · 17: 1133 · 18: 37 · 19: 3 · 20: 2 · 21: 806 · 22: 651 -> a reel's push lasts ~48 h, then reach drops to ~0 until the next post.
@@ -38,3 +41,14 @@ Retention / 3-s rate not returned by Metricool yet. Both reels hold ~9 s avg wat
 - Caching's 7 shares with 1 like: worth checking in the IG app whether they were own shares (stories/DMs) before reading it as virality.
 
 Reel 03 notes: new tension hook; voice = ElevenLabs eleven_v3 'Bunty' (whole take); posted ~1 AM IST (weak slot per Metricool benchmark).
+
+### +24h read — Reel 07 (Metricool, 4 Dec 20:05 IST)
+- Reel 07: reach 31, views 37, avg watch 3.4 s of 74 s (5 %), 3-s rate 12.1 %, skip 87.9 %, 0 saves/shares/comments/likes. Followers flat at 50.
+- Metricool's reels numbers are stale (identical to the 4 Dec morning pull) and Reel 08 is not listed yet; the IG grid at 14:04 showed R07 54 / R08 111 views.
+  -> Metricool syncs reels about once a day; use the IG grid / app insights for same-day reads.
+- Vs the Oct batch (03-06 lifetime: reach 415-1059, 3-s rate 31-42 %, avg watch 11-14 s): R07 is ~1/30th the reach and a third of the 3-s rate.
+  Two causes we can't separate: the account went cold after a 6-week gap (account reach 0-1/day 28 Nov-2 Dec), and a slow 74 s format.
+- Same-day signal: R08 (40 s, auto 10:00) had 2x R07's views in 1/5 of the time -> shorter + morning slot looks better; confirm at R08 +24h.
+- Change list for the next reel: keep 35-45 s / 8 lines; the visual payoff must show in the first 1.5 s (R07 lost 88 % before 3 s);
+  open on the question the viewer searches ("Website slow kyun?"-style); keep the daily 10:00 slot so the account warms back up;
+  add a share CTA ("ye dost ko bhejo jo interview de raha hai") to test shares; read same-day numbers from the IG grid.
