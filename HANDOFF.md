@@ -209,3 +209,10 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - Metricool connector refused its sign-in at the check (needs re-auth in claude.ai connector settings) -> no getScheduledPosts / analytics.
 - Asked Anupam to confirm on Instagram / Metricool app, reconnect Metricool, and paste any comments for reply drafts.
   Fallback files (mp4 + cover + caption) are in reel08-cdn/out/ in this container and in Drive reel08-cdn.
+
+## 4 Dec 2026 — Reel 08 auto-published OK; cover did not show
+- Metricool status PUBLISHED at 10:00 IST: https://www.instagram.com/reel/Dgg2cIKypvT/ (first fully automated post).
+- Anupam: the reel shows no custom cover, although videoThumbnailUrl (verified png) was sent. Fix now: IG app -> reel -> ... -> Edit ->
+  Edit cover -> Add from camera roll (reel08-cover.png). Next reel: check IGRE05 (thumbnail) after publishing; try videoCoverMilliseconds or
+  ask Metricool support if videoThumbnailUrl is ignored for this account.
+- Reel 07 at ~19 h (Metricool): reach 31, views 37, avg watch 3.4 s, 3-s view rate 12.1 %, 0 saves/shares/comments/likes.

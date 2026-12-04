@@ -227,3 +227,5 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
 
 - R08: VERIFY every scheduled post: getScheduledPosts text == caption file; curl the static.metricool.com media + thumbnail URLs
   (host allowed on "reels") and sha256 them against out/reelNN.mp4 + cover. Reel 08: all three identical (3 Dec).
+- R08: Metricool videoThumbnailUrl did NOT become the visible IG reel cover (Anupam, 4 Dec) -> after every auto-post check the cover;
+  set it in the IG app (Edit -> Edit cover -> camera roll) until a working API route is found. Frame 0 = hook title is the fallback.
