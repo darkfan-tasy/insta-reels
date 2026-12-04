@@ -181,3 +181,8 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   Check-ins: Fri 4 Dec 10:15 (did it publish?), Sat 5 Dec 10:05 (+24h), Fri 11 Dec 10:05 (+7d).
 - Metricool best time (instagram, Asia/Calcutta, 4-10 Dec): 10 AM peak every weekday (Fri 6734, Wed 6506), 6 PM second; weekends ~half.
 - Branch claude/practical-curie-niv1hi not yet pushed to main (waiting for Anupam's OK).
+
+## 4 Dec 2026 10:15 IST — Reel 08 publish check: COULD NOT VERIFY
+- Metricool connector refused its sign-in at the check (needs re-auth in claude.ai connector settings) -> no getScheduledPosts / analytics.
+- Asked Anupam to confirm on Instagram / Metricool app, reconnect Metricool, and paste any comments for reply drafts.
+  Fallback files (mp4 + cover + caption) are in reel08-cdn/out/ in this container and in Drive reel08-cdn.
