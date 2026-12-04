@@ -1,0 +1,3 @@
+vo02 = reroll c (restaurant clearer)
+vo03 = reroll b ("Socho ek waiter" was heard as "Equator")
+others = whole take

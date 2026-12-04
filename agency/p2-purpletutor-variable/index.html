@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>PurpleTutor — What is a variable? (ExplainFrame Studio, private sample)</title>
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; inset:0; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.cap p { text-wrap:balance; }
+
+@font-face { font-family: FR; src: url(assets/fonts/fredoka-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: FR; src: url(assets/fonts/fredoka-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: FR; src: url(assets/fonts/fredoka-latin-500-normal.woff2); font-weight: 500; }
+body { font-family: FR, 'Noto Color Emoji', sans-serif; color:#2A1B5C; font-weight:600; }
+#root { background: radial-gradient(circle at 15% 20%, #E7DCFF 0, transparent 40%), radial-gradient(circle at 90% 75%, #FFE3F0 0, transparent 40%), #F4EEFF; }
+.fr { font-family: FR; font-weight:700; }
+text { font-family: FR, 'Noto Color Emoji'; }
+.mono { font-family: 'DejaVu Sans Mono', monospace; }
+#chrome .wm { position:absolute; left:64px; top:170px; font-weight:700; font-size:46px; color:#fff; background:#6C3CE1; padding:10px 30px 10px 20px; border-radius:40px; border:5px solid #2A1B5C; }
+#chrome .dot { display:inline-block; width:30px; height:30px; border-radius:50%; background:#FFC83D; border:4px solid #2A1B5C; margin-right:12px; vertical-align:-3px; }
+#chrome .age { position:absolute; right:64px; top:186px; font-weight:600; font-size:32px; color:#6C3CE1; }
+.cap p { position:absolute; bottom:560px; left:64px; right:64px; margin:0 auto; width:fit-content; max-width:900px; text-align:center;
+         background:#fff; color:#2A1B5C; font-weight:700; font-size:54px; line-height:1.2; padding:16px 32px; border-radius:40px; border:6px solid #2A1B5C; }
+.hl { color:#6C3CE1; } .ok { color:#6C3CE1; }
+#hook .k0 { position:absolute; left:0; right:0; top:330px; text-align:center; font-weight:600; font-size:56px; }
+#hook .k1 { position:absolute; left:0; right:0; top:440px; text-align:center; }
+#hook .k1 span { display:inline-block; font-weight:700; font-size:170px; color:#fff; background:#6C3CE1; padding:0 50px 16px; border-radius:60px; border:8px solid #2A1B5C; box-shadow:0 16px 0 #2A1B5C; }
+#hook .q { position:absolute; right:110px; top:690px; width:150px; height:150px; border-radius:50%; background:#FFC83D; border:7px solid #2A1B5C;
+           font-weight:700; font-size:110px; text-align:center; line-height:140px; }
+#box .day { position:absolute; left:0; right:0; top:390px; text-align:center; }
+#box .day { font-weight:700; font-size:60px; }
+#box .d1 { color:#22B573; } #box .d2 { color:#FF6FA8; }
+#code .ed { position:absolute; left:64px; right:64px; top:420px; background:#1E1440; border-radius:40px; border:7px solid #2A1B5C; box-shadow:0 16px 0 #2A1B5C; padding:0 0 40px; overflow:hidden; }
+#code .bar { background:#2F2260; padding:20px 28px; }
+#code .bar i { display:inline-block; width:22px; height:22px; border-radius:50%; background:#FF6FA8; margin-right:10px; }
+#code .bar i:nth-child(2) { background:#FFC83D; } #code .bar i:nth-child(3) { background:#22B573; }
+#code .bar span { color:#B9A8F5; font-size:32px; margin-left:20px; vertical-align:3px; }
+#code .ln { font-family:'DejaVu Sans Mono', monospace; font-weight:700; font-size:76px; color:#fff; padding:56px 50px 20px; white-space:nowrap; }
+#code .n, #code .v { padding:2px 10px; border-radius:16px; }
+#code .n { color:#9EE6FF; } #code .op { color:#FFC83D; } #code .v { color:#B8F28E; }
+#code .cur { display:inline-block; width:8px; height:76px; background:#fff; vertical-align:-10px; margin-left:8px; }
+#code .tags { display:flex; gap:24px; padding:20px 50px 0; }
+#code .tags div { font-weight:700; font-size:42px; color:#fff; padding:12px 28px; border-radius:36px; border:5px solid #fff; }
+#code .t1 { background:#22B573; } #code .t2 { background:#FF6FA8; }
+#code .mini { position:absolute; left:0; right:0; top:960px; text-align:center; font-size:64px; font-weight:600; }
+#vary .w { position:absolute; left:0; right:0; top:470px; text-align:center; font-weight:700; font-size:190px; }
+#vary .w span { display:inline-block; padding:0 20px; border-radius:40px; border:8px solid #2A1B5C; }
+#vary .a { background:#FFC83D; } #vary .b { background:#fff; color:#6C3CE1; }
+#vary .m { position:absolute; left:0; right:0; top:760px; text-align:center; font-size:64px; font-weight:600; }
+#vary .m span { font-weight:700; } #vary .a2 { color:#C79100; } #vary .b2 { color:#6C3CE1; }
+#vary .res { position:absolute; left:140px; right:140px; top:900px; text-align:center; font-weight:700; font-size:80px; color:#fff; background:#6C3CE1; padding:20px; border-radius:60px; border:7px solid #2A1B5C; box-shadow:0 14px 0 #2A1B5C; }
+#vary .res b { color:#FFC83D; }
+#game .scr { position:absolute; left:64px; right:64px; top:330px; height:720px; background:#2F2260; border-radius:44px; border:7px solid #2A1B5C; box-shadow:0 16px 0 #2A1B5C; overflow:hidden; }
+#game .hud { display:flex; justify-content:space-between; padding:24px 34px; font-weight:700; font-size:40px; color:#B9A8F5; }
+#game .hud b { color:#fff; font-size:50px; margin-left:8px; display:inline-block; }
+#game .hud > div { display:inline-block; }
+#game .hz { color:#FF6FA8; display:inline-block; }
+#game .gsvg { position:absolute; left:20px; top:110px; }
+#game .vars { position:absolute; left:0; right:0; top:1090px; text-align:center; }
+#game .vars span { display:inline-block; font-family:'DejaVu Sans Mono', monospace; font-weight:700; font-size:36px; color:#fff; background:#6C3CE1; padding:10px 20px; border-radius:24px; margin:0 6px; border:4px solid #2A1B5C; }
+#cta .flood { position:absolute; inset:0; background:#6C3CE1; }
+#cta > div:not(.flood) { position:absolute; left:0; right:0; text-align:center; }
+#cta .c1 { top:300px; font-weight:700; font-size:140px; color:#fff; }
+#cta .c2 { top:490px; font-weight:600; font-size:58px; color:#E7DCFF; line-height:1.2; }
+#cta .c2 b { color:#FFC83D; }
+#cta .c3 { top:680px; left:330px !important; right:330px !important; font-weight:700; font-size:64px; color:#2A1B5C; background:#FFC83D; padding:16px 0; border-radius:60px; border:7px solid #2A1B5C; }
+#cta .c4 { top:810px; font-weight:700; font-size:52px; color:#fff; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.37" data-width="1080" data-height="1920">
+
+<div id="chrome" class="clip " data-start="0.000" data-duration="24.950" data-track-index="1"><div class="wm"><span class="dot"></span>PurpleTutor</div><div class="age">Kids coding · 6-15</div></div>
+<div id="hook" class="clip scene" data-start="0.0" data-duration="4.430" data-track-index="2"><div class="k0">Your kid's first coding word</div><div class="k1"><span>variable</span></div><div class="q">?</div><svg class="full" viewBox="0 0 1080 1920"><g id="kid1"><g transform="translate(540,1120) scale(1.05)"><path d="M-90 -40 Q-90 -200 0 -200 Q90 -200 90 -40 Z" fill="#6C3CE1" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-270" r="78" fill="#F2B48C" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-80 -282 Q-84 -360 -10 -356 Q60 -366 80 -300 Q40 -330 -20 -318 Q-50 -312 -80 -282 Z" fill="#2A1B5C"/><circle cx="-26" cy="-270" r="8" fill="#2A1B5C"/><circle cx="26" cy="-270" r="8" fill="#2A1B5C"/><circle cx="-46" cy="-246" r="10" fill="#FF6FA8" opacity=".6"/><circle cx="46" cy="-246" r="10" fill="#FF6FA8" opacity=".6"/><path class="smile" d="M-22 -236 Q0 -218 22 -236" fill="none" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="-130" y="-120" width="260" height="150" rx="18" fill="#DCD3F7" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-45" r="20" fill="#6C3CE1"/><rect x="-160" y="26" width="320" height="22" rx="11" fill="#2A1B5C"/></g></g></svg></div>
+<div id="box" class="clip scene" data-start="4.43" data-duration="8.120" data-track-index="2"><div class="day d1">TODAY</div><div class="day d2">TOMORROW</div><svg class="full" viewBox="0 0 1080 1920"><g id="lb"><rect x="330" y="560" width="420" height="80" rx="40" fill="none" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="16"/><rect x="250" y="620" width="580" height="420" rx="70" fill="#6C3CE1" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="300" y="680" width="480" height="230" rx="40" fill="#fff" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><text id="sw" x="540" y="850" text-anchor="middle" font-size="150">🥪</text><text id="ap" x="540" y="850" text-anchor="middle" font-size="150">🍎</text><g id="stk"><rect x="380" y="935" width="320" height="84" rx="24" fill="#FFC83D" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><text x="540" y="993" text-anchor="middle" class="fr" font-size="52" fill="#2A1B5C">snack</text></g></g><g id="lab-n"><path d="M860 980 L740 980" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="860" y="950" width="160" height="62" rx="31" fill="#22B573" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><text x="940" y="993" text-anchor="middle" class="fr" font-size="36" fill="#fff">name</text></g><g id="lab-v"><path d="M860 790 L700 790" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="860" y="760" width="160" height="62" rx="31" fill="#FF6FA8" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><text x="940" y="803" text-anchor="middle" class="fr" font-size="36" fill="#fff">value</text></g></svg></div>
+<div id="code" class="clip scene" data-start="12.55" data-duration="5.600" data-track-index="2"><div class="ed"><div class="bar"><i></i><i></i><i></i><span>lunch.py</span></div><div class="ln"><span class="n">snack</span> <span class="op">=</span> <span class="v">"<span class="vt">apple</span>"</span><span class="cur"></span></div><div class="tags"><div class="t1">🔒 name stays</div><div class="t2">🔄 value can change</div></div></div><div class="mini">🍱 <b>snack</b> → 🍎</div></div>
+<div id="vary" class="clip scene" data-start="18.15" data-duration="3.160" data-track-index="2"><div class="w"><span class="a">vari</span><span class="b">able</span></div><div class="m"><span class="a2">vary</span> + <span class="b2">able</span></div><div class="res">= it can <b>vary!</b> 🔄</div></div>
+<div id="game" class="clip scene" data-start="21.31" data-duration="3.640" data-track-index="2"><div class="scr"><div class="hud"><div class="h1">SCORE <b class="sc">120</b></div><div class="h2">LIVES <b><span class="hz">♥</span><span class="hz">♥</span><span class="hz h3">♥</span></b></div><div class="h4">LEVEL <b class="lv">3</b></div></div><svg class="gsvg" viewBox="0 0 1000 640" width="900" height="576"><rect x="120" y="520" width="200" height="34" rx="17" fill="#22B573" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><rect x="420" y="420" width="200" height="34" rx="17" fill="#22B573" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><rect x="720" y="330" width="200" height="34" rx="17" fill="#22B573" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><g id="hero"><g transform="translate(220,520)"><rect x="-34" y="-80" width="68" height="80" rx="22" fill="#FFC83D" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><circle cx="-12" cy="-52" r="7" fill="#2A1B5C"/><circle cx="12" cy="-52" r="7" fill="#2A1B5C"/></g></g><g id="coin"><circle cx="820" cy="270" r="26" fill="#FFC83D" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g></svg></div><div class="vars"><span>score = 150</span><span>lives = 3</span><span>level = 3</span></div></div>
+<div id="cta" class="clip scene" data-start="24.95" data-duration="5.420" data-track-index="2"><div class="flood"></div><div class="c1">PurpleTutor</div><div class="c2">Live coding classes<br/>for ages <b>6–15</b></div><svg class="full" viewBox="0 0 1080 1920"><g id="kid2"><g transform="translate(540,1150) scale(0.7)"><path d="M-90 -40 Q-90 -200 0 -200 Q90 -200 90 -40 Z" fill="#6C3CE1" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-270" r="78" fill="#F2B48C" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-80 -282 Q-84 -360 -10 -356 Q60 -366 80 -300 Q40 -330 -20 -318 Q-50 -312 -80 -282 Z" fill="#2A1B5C"/><circle cx="-26" cy="-270" r="8" fill="#2A1B5C"/><circle cx="26" cy="-270" r="8" fill="#2A1B5C"/><circle cx="-46" cy="-246" r="10" fill="#FF6FA8" opacity=".6"/><circle cx="46" cy="-246" r="10" fill="#FF6FA8" opacity=".6"/><path class="smile" d="M-22 -236 Q0 -218 22 -236" fill="none" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><g class="arm"><path d="M70 -190 Q120 -250 110 -310" fill="none" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="26"/><path d="M70 -190 Q120 -250 110 -310" fill="none" stroke="#F2B48C" stroke-width="13" stroke-linecap="round"/></g><rect x="-130" y="-120" width="260" height="150" rx="18" fill="#DCD3F7" stroke="#2A1B5C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-45" r="20" fill="#6C3CE1"/><rect x="-160" y="26" width="320" height="22" rx="11" fill="#2A1B5C"/></g></g></svg><div class="c3">FOLLOW</div><div class="c4">@purpletutor</div></div>
+<div id="cap1-1" class="clip cap" data-start="0.000" data-duration="3.239" data-track-index="5"><p>Your kid's first coding word: <span class="hl">variable</span>.</p></div>
+<div id="cap1-2" class="clip cap" data-start="3.239" data-duration="1.191" data-track-index="5"><p>What is it?</p></div>
+<div id="cap2-1" class="clip cap" data-start="4.430" data-duration="3.100" data-track-index="5"><p>Think of a lunch box with a name sticker: <span class="hl">'snack'</span>.</p></div>
+<div id="cap3-1" class="clip cap" data-start="7.530" data-duration="1.880" data-track-index="5"><p>Today it holds a sandwich.</p></div>
+<div id="cap3-2" class="clip cap" data-start="9.410" data-duration="1.374" data-track-index="5"><p>Tomorrow, an apple.</p></div>
+<div id="cap3-3" class="clip cap" data-start="10.784" data-duration="1.766" data-track-index="5"><p>Same box, new value.</p></div>
+<div id="cap4-1" class="clip cap" data-start="12.550" data-duration="2.364" data-track-index="5"><p>In code, snack equals <span class="hl">'apple'</span>.</p></div>
+<div id="cap4-2" class="clip cap" data-start="14.914" data-duration="3.236" data-track-index="5"><p>The name stays, the value can change.</p></div>
+<div id="cap5-1" class="clip cap" data-start="18.150" data-duration="3.160" data-track-index="5"><p>That's why it's called a <span class="hl">variable</span> — it can vary!</p></div>
+<div id="cap6-1" class="clip cap" data-start="21.310" data-duration="3.640" data-track-index="5"><p>Games use variables for score, lives and level.</p></div>
+<div id="cap7-1" class="clip cap" data-start="24.950" data-duration="5.420" data-track-index="5"><p>Live coding classes for ages 6 to 15 — <span class="ok">follow PurpleTutor.</span></p></div>
+<audio id="vo1" class="clip" src="voice/vo01.wav" data-start="0.15" data-duration="3.960" data-track-index="6" data-volume="1"></audio>
+<audio id="vo2" class="clip" src="voice/vo02.wav" data-start="4.43" data-duration="2.780" data-track-index="6" data-volume="1"></audio>
+<audio id="vo3" class="clip" src="voice/vo03.wav" data-start="7.53" data-duration="4.700" data-track-index="6" data-volume="1"></audio>
+<audio id="vo4" class="clip" src="voice/vo04.wav" data-start="12.55" data-duration="5.280" data-track-index="6" data-volume="1"></audio>
+<audio id="vo5" class="clip" src="voice/vo05.wav" data-start="18.15" data-duration="2.840" data-track-index="6" data-volume="1"></audio>
+<audio id="vo6" class="clip" src="voice/vo06.wav" data-start="21.31" data-duration="3.320" data-track-index="6" data-volume="1"></audio>
+<audio id="vo7" class="clip" src="voice/vo07.wav" data-start="24.95" data-duration="4.120" data-track-index="6" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+document.querySelectorAll(".cap p").forEach(p => {
+  const st = +p.parentElement.dataset.start;
+  if (st > .05) tl.fromTo(p, {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.22, ease:"back.out(2)"}, st + .01);
+});
+
+tl.fromTo("#hook .k0", {opacity:0, y:20}, {opacity:1, y:0, duration:.35}, .05)
+  .fromTo("#hook .k1", {scale:.4, opacity:0, rotation:-6}, {scale:1, opacity:1, rotation:-3, duration:.45, ease:"back.out(2.6)"}, 1.932)
+  .fromTo("#kid1", {y:300}, {y:0, duration:.5, ease:"back.out(1.6)"}, .1)
+  .fromTo("#hook .q", {scale:0, rotation:-30}, {scale:1, rotation:10, duration:.4, ease:"back.out(3)"}, 3.001)
+  .to("#hook .q", {rotation:-10, duration:.2, yoyo:true, repeat:3}, 3.401)
+  .to("#kid1 .smile", {attr:{d:"M-26 -238 Q0 -206 26 -238"}, duration:.2}, 2.13);
+
+tl.fromTo("#lb", {y:-900}, {y:0, duration:.6, ease:"bounce.out"}, 4.43)
+  .fromTo("#stk", {scale:2.2, opacity:0, rotation:-25, transformOrigin:"50% 50%"}, {scale:1, opacity:1, rotation:-4, duration:.35, ease:"back.out(2.4)"}, 6.154)
+  .fromTo("#sw", {opacity:0, y:-60}, {opacity:0, y:-60, duration:.01}, 4.43)
+  .fromTo("#ap", {opacity:0, y:-60}, {opacity:0, y:-60, duration:.01}, 4.43)
+  .fromTo("#box .d1", {opacity:0, x:-40}, {opacity:1, x:0, duration:.3}, 8.094)
+  .to("#sw", {opacity:1, y:0, duration:.4, ease:"bounce.out"}, 8.094)
+  .to("#box .d1", {opacity:0, duration:.2}, 9.504)
+  .fromTo("#box .d2", {opacity:0, x:40}, {opacity:1, x:0, duration:.3}, 9.504)
+  .to("#sw", {y:-420, x:300, rotation:40, opacity:0, duration:.5, ease:"power2.in"}, 9.504)
+  .to("#ap", {opacity:1, y:0, duration:.45, ease:"bounce.out"}, 9.804)
+  .fromTo("#lab-n", {opacity:0, x:40}, {opacity:1, x:0, duration:.3, ease:"back.out(2)"}, 10.914)
+  .fromTo("#lab-v", {opacity:0, x:40}, {opacity:1, x:0, duration:.3, ease:"back.out(2)"}, 11.478)
+  .to("#lb", {rotation:3, transformOrigin:"50% 100%", duration:.15, yoyo:true, repeat:3}, 9.804);
+
+tl.fromTo("#code .ed", {y:80, opacity:0}, {y:0, opacity:1, duration:.4, ease:"back.out(1.6)"}, 12.55)
+  .fromTo("#code .n", {opacity:0}, {opacity:1, duration:.05}, 13.184)
+  .fromTo("#code .op", {opacity:0}, {opacity:1, duration:.05}, 13.606)
+  .fromTo("#code .v", {opacity:0}, {opacity:1, duration:.05}, 14.134)
+  .fromTo("#code .cur", {opacity:1}, {opacity:0, duration:.25, yoyo:true, repeat:9}, 12.55)
+  .fromTo("#code .t1", {scale:0}, {scale:1, duration:.35, ease:"back.out(2.6)"}, 15.296)
+  .to("#code .n", {backgroundColor:"#22B573", color:"#fff", duration:.2}, 15.296)
+  .fromTo("#code .t2", {scale:0}, {scale:1, duration:.35, ease:"back.out(2.6)"}, 16.352)
+  .to("#code .v", {backgroundColor:"#FF6FA8", color:"#fff", duration:.2}, 16.352)
+  .fromTo("#code .mini", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 14.134);
+tl.set("#code .vt", {textContent:"mango"}, 16.77);
+tl.set("#code .vt", {textContent:"dosa"}, 17.12);
+tl.set("#code .vt", {textContent:"apple"}, 17.47);
+
+tl.fromTo("#vary .w", {scale:.5, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, 18.15)
+  .to("#vary .a", {x:-30, duration:.3, ease:"power2.out"}, 19.286)
+  .to("#vary .b", {x:30, duration:.3, ease:"power2.out"}, 19.286)
+  .fromTo("#vary .m", {opacity:0, y:-20}, {opacity:1, y:0, duration:.3}, 19.428)
+  .fromTo("#vary .res", {scale:0, rotation:-8}, {scale:1, rotation:-2, duration:.4, ease:"back.out(2.6)"}, 20.138);
+
+tl.fromTo("#game .scr", {y:100, opacity:0}, {y:0, opacity:1, duration:.4, ease:"back.out(1.6)"}, 21.31)
+  .fromTo("#hero", {x:0, y:0}, {x:300, y:-100, duration:.5, ease:"power1.inOut"}, 21.709999999999997)
+  .to("#hero", {x:600, y:-190, duration:.5, ease:"power1.inOut"}, 22.31)
+  .to("#coin", {opacity:0, scale:2, transformOrigin:"50% 50%", duration:.3}, 22.759999999999998)
+  .fromTo("#game .vars span", {scale:0}, {scale:1, duration:.3, ease:"back.out(2.4)", stagger:.35}, 22.804)
+  .fromTo("#game .h1", {scale:1}, {scale:1.15, duration:.18, yoyo:true, repeat:1}, 22.804)
+  .fromTo("#game .h3", {opacity:1}, {opacity:.2, duration:.15, yoyo:true, repeat:3}, 23.368)
+  .fromTo("#game .h4", {scale:1}, {scale:1.15, duration:.18, yoyo:true, repeat:1}, 24.032);
+tl.set("#game .sc", {textContent:"150"}, 22.76);
+
+tl.fromTo("#cta .flood", {clipPath:"circle(0% at 50% 50%)"}, {clipPath:"circle(120% at 50% 50%)", duration:.6, ease:"power2.in"}, 24.95)
+  .fromTo("#cta .c1", {scale:.5, opacity:0}, {scale:1, opacity:1, duration:.45, ease:"back.out(2.4)"}, 25.25)
+  .fromTo("#cta .c2", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 25.45)
+  .fromTo("#kid2", {y:120, opacity:0}, {y:0, opacity:1, duration:.5, ease:"back.out(1.6)"}, 25.349999999999998)
+  .fromTo("#kid2 .arm", {rotation:0}, {rotation:-18, transformOrigin:"0% 100%", duration:.25, yoyo:true, repeat:9}, 25.75)
+  .fromTo("#cta .c3", {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, 27.422)
+  .to("#cta .c3", {scale:1.07, duration:.3, yoyo:true, repeat:4, ease:"sine.inOut"}, 27.872)
+  .fromTo("#cta .c4", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 27.622);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>
