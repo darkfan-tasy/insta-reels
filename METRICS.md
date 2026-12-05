@@ -52,3 +52,7 @@ Reel 03 notes: new tension hook; voice = ElevenLabs eleven_v3 'Bunty' (whole tak
 - Change list for the next reel: keep 35-45 s / 8 lines; the visual payoff must show in the first 1.5 s (R07 lost 88 % before 3 s);
   open on the question the viewer searches ("Website slow kyun?"-style); keep the daily 10:00 slot so the account warms back up;
   add a share CTA ("ye dost ko bhejo jo interview de raha hai") to test shares; read same-day numbers from the IG grid.
+
+### +24h read — Reel 08 (5 Dec 10:05 IST): BLOCKED
+- Metricool: "This brand doesn't have any social network connected" -> Instagram got disconnected from brand 7447061 (between 4 Dec 20:05 and 5 Dec 10:05).
+  Reels connector returns no rows; follower metric reads 0. Waiting for Anupam to reconnect at app.metricool.com/brands/connections?blogId=7447061.
