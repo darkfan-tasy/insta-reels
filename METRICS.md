@@ -56,3 +56,6 @@ Reel 03 notes: new tension hook; voice = ElevenLabs eleven_v3 'Bunty' (whole tak
 ### +24h read — Reel 08 (5 Dec 10:05 IST): BLOCKED
 - Metricool: "This brand doesn't have any social network connected" -> Instagram got disconnected from brand 7447061 (between 4 Dec 20:05 and 5 Dec 10:05).
   Reels connector returns no rows; follower metric reads 0. Waiting for Anupam to reconnect at app.metricool.com/brands/connections?blogId=7447061.
+
+### +7d read — Reel 07 (10 Dec 20:05 IST): BLOCKED
+- Metricool still has no social network connected for brand 7447061 (disconnected since ~5 Dec). No reel numbers available; no reels posted since R08 (4 Dec).
