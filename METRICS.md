@@ -59,3 +59,6 @@ Reel 03 notes: new tension hook; voice = ElevenLabs eleven_v3 'Bunty' (whole tak
 
 ### +7d read — Reel 07 (10 Dec 20:05 IST): BLOCKED
 - Metricool still has no social network connected for brand 7447061 (disconnected since ~5 Dec). No reel numbers available; no reels posted since R08 (4 Dec).
+
+### +7d read — Reel 08 (11 Dec 10:05 IST): BLOCKED
+- Metricool still has no social network connected (since ~5 Dec). No numbers; no reels posted since R08. Last scheduled check-in; none left.
