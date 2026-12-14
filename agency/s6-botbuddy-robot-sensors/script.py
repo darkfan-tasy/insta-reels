@@ -3,7 +3,7 @@
 caption = exactly what the voice says. Markup: *accent*, {green}. "v" = visual note (not spoken)."""
 BRAND = {"name": "Botbuddy Labs", "handle": "@botbuddy.labs"}
 VOICE = {"id": "N8CqI3qXFmT0tJHnzlrq",  # Arfa - Energetic and Lively (library, Indian English) — tried at voice step
-         "lang": "en", "tags": ["[curious]", "[excited]", "[clearly]", "[playful]", "[clearly]", "[clearly]", "[excited]", "[cheerful]"]}
+         "lang": "en", "tags": ["[curious]", "[excited]", "[clearly]", "[playful]", "[clearly]", "[clearly]", "[confident]", "[excited]", "[cheerful]"]}
 LINES = [
     {"caption": "Robots don't have eyes like us. So how does a robot see?",
      "v": "robot Bolt blinks with blank screen-eyes, '?' above"},

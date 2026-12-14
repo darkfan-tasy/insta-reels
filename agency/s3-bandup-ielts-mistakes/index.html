@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>BandUp IELTS — 3 Speaking mistakes (ExplainFrame Studio concept sample)</title>
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; inset:0; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.cap p { text-wrap:balance; }
+
+@font-face { font-family: UB; src: url(assets/fonts/unbounded-latin-900-normal.woff2); font-weight: 900; }
+@font-face { font-family: SG; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: SG; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2); font-weight: 500; }
+body { font-family: SG, 'Noto Color Emoji', sans-serif; color:#FFFFFF; font-weight:700; }
+#root { background:#0E0E10; }
+.scene > div { position:absolute; }
+.num { left:70px; top:300px; font-family:UB; font-weight:900; font-size:120px; color:#0E0E10; background:#FFD60A; padding:0 24px; line-height:1.25; }
+.hd { left:70px; top:470px; font-family:UB; font-weight:900; font-size:96px; line-height:1.02; color:#FFFFFF; }
+#chrome .wm { position:absolute; left:70px; top:170px; font-family:UB; font-weight:900; font-size:46px; color:#FFFFFF; }
+#chrome .wm span { color:#FFD60A; }
+#chrome .wm i { font-style:normal; font-family:SG; font-weight:700; font-size:26px; color:#0E0E10; background:#FFD60A; padding:2px 10px; margin-left:14px; vertical-align:8px; }
+#chrome .pg { position:absolute; left:0; right:0; top:0; height:10px; background:#FFD60A; transform-origin:0 50%; }
+.cap p { position:absolute; bottom:520px; left:70px; right:70px; margin:0 auto; width:fit-content; max-width:940px; text-align:center;
+         background:#FFFFFF; color:#0E0E10; font-size:58px; line-height:1.15; padding:14px 30px; }
+.hl { background:#FFD60A; } .ok { background:#FFD60A; }
+#hook .three { left:0; right:0; top:240px; text-align:center; font-family:UB; font-weight:900; font-size:520px; line-height:1; color:#FFD60A; }
+#hook .t1, #hook .t2 { left:0; right:0; text-align:center; font-family:UB; font-weight:900; font-size:92px; line-height:1; }
+#hook .t1 { top:790px; } #hook .t2 { top:900px; color:#FFD60A; }
+#hook .band { left:0; right:0; top:1040px; text-align:center; perspective:600px; }
+#hook .bl { font-family:UB; font-weight:900; font-size:70px; vertical-align:middle; margin-right:20px; }
+#hook .flap { position:relative; display:inline-block; width:150px; height:170px; background:#26262C; vertical-align:middle; border-radius:10px; }
+#hook .flap b { position:absolute; inset:0; font-family:UB; font-weight:900; font-size:130px; line-height:170px; text-align:center; }
+#m1 .qq { left:70px; right:70px; top:760px; font-size:64px; font-weight:500; color:#CFCFD6; }
+#m1 .yes { left:0; right:0; top:900px; text-align:center; font-size:44px; color:#FFFFFF; }
+#m1 .thats { left:0; right:0; top:1000px; text-align:center; font-family:UB; font-weight:900; font-size:120px; color:#FFD60A; }
+#fix1 .ext { left:70px; top:300px; font-family:UB; font-weight:900; font-size:110px; color:#FFD60A; }
+#fix1 .blk { left:70px; right:70px; font-size:56px; color:#0E0E10; background:#FFFFFF; padding:22px 28px; line-height:1.1; }
+#fix1 .blk i { display:block; font-style:normal; font-family:UB; font-weight:900; font-size:34px; color:#6E6E78; margin-bottom:6px; }
+#fix1 .b1 { top:470px; } #fix1 .b2 { top:660px; background:#FFD60A; } #fix1 .b3 { top:850px; }
+#fix1 .cnt { left:250px; right:250px; top:1070px; text-align:center; font-family:UB; font-weight:900; font-size:46px; color:#0E0E10; background:#2BD47D; padding:16px 0; }
+#m2 .tp { left:70px; right:70px; top:720px; height:400px; overflow:hidden; border:6px solid #333; background:#18181C; }
+#m2 .roll p { font-size:52px; font-weight:500; color:#8C8C96; padding:4px 30px; white-space:nowrap; }
+#m2 .eye { right:20px; top:20px; position:absolute !important; font-size:40px; background:#FFD60A; color:#0E0E10; padding:6px 16px; }
+#m2 .nq { left:90px; right:90px; top:1000px; text-align:center; font-family:UB; font-weight:900; font-size:66px; color:#FFFFFF; background:#FF3B3B; padding:26px 0; }
+#fix2 .np { left:0; right:0; top:360px; text-align:center; font-family:UB; font-weight:900; line-height:1.05; }
+#fix2 .np span { display:block; }
+#fix2 .a { font-size:140px; color:#FFD60A; } #fix2 .gt { font-size:110px; } #fix2 .b { font-size:110px; color:#FFFFFF; }
+#fix2 .pz { left:0; right:0; top:900px; text-align:center; font-size:64px; font-weight:500; }
+#fix2 .pz span { display:inline-block; }
+#fix2 .ok { left:200px; right:200px; top:1030px; text-align:center; font-size:50px; color:#0E0E10; background:#2BD47D; padding:14px 0; }
+#m3 .v { position:absolute; font-family:UB; font-weight:900; color:#FFD60A; }
+#m3 .v:nth-child(odd) { color:#FFFFFF; }
+#fix3 .up { left:70px; top:300px; font-family:UB; font-weight:900; font-size:110px; color:#FFD60A; }
+#fix3 .row { left:70px; right:70px; font-size:64px; }
+#fix3 .r0 { top:500px; } #fix3 .r1 { top:660px; } #fix3 .r2 { top:820px; }
+#fix3 .o { display:inline-block; width:330px; color:#9A9AA4; font-weight:500; }
+#fix3 .ar { color:#FFD60A; margin:0 24px; }
+#fix3 .n { display:inline-block; font-family:UB; font-weight:900; font-size:58px; color:#0E0E10; background:#FFD60A; padding:6px 18px; }
+#fix3 .lr { left:70px; right:70px; top:1020px; text-align:center; font-family:UB; font-weight:900; font-size:52px; color:#FFFFFF; border:6px solid #FFFFFF; padding:18px 0; }
+#cta .flood { position:absolute; inset:0; background:#FFD60A; }
+#cta > div:not(.flood) { left:0; right:0; text-align:center; color:#0E0E10; }
+#cta .bn { top:260px; height:300px; overflow:hidden; font-family:UB; font-weight:900; }
+#cta .bn .lb { position:absolute; left:0; right:0; top:0; font-size:60px; }
+#cta .bn .c { position:absolute; left:0; right:0; top:70px; font-size:220px; line-height:1; }
+#cta .c1 { top:600px; font-family:UB; font-weight:900; font-size:170px; }
+#cta .c1 span { color:#FFFFFF; background:#0E0E10; padding:0 20px; }
+#cta .c2 { top:820px; font-family:UB; font-weight:900; font-size:60px; letter-spacing:20px; }
+#cta .c3 { top:950px; left:300px !important; right:300px !important; font-family:UB; font-weight:900; font-size:66px; color:#FFD60A !important; background:#0E0E10; padding:22px 0; }
+#cta .c4 { top:1110px; font-size:54px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="37.94" data-width="1080" data-height="1920">
+
+<div id="chrome" class="clip " data-start="0.000" data-duration="32.500" data-track-index="1"><div class="wm">Band<span>Up</span><i>IELTS</i></div><div class="pg"></div></div>
+<div id="hook" class="clip scene" data-start="0.0" data-duration="4.230" data-track-index="2"><div class="three">3</div><div class="t1">IELTS SPEAKING</div><div class="t2">MISTAKES</div><div class="band"><span class="bl">BAND</span><span class="flap"><b class="n7">7</b><b class="n6">6</b></span></div></div>
+<div id="m1" class="clip scene" data-start="4.23" data-duration="4.420" data-track-index="2"><div class="num">#1</div><div class="hd">ONE-WORD<br/>ANSWERS</div><div class="qq">“Do you like music?”</div><div class="yes">Yes.</div><div class="thats">THAT'S IT?</div></div>
+<div id="fix1" class="clip scene" data-start="8.65" data-duration="5.460" data-track-index="2"><div class="ext">EXTEND IT</div><div class="blk b1"><i>WHAT</i>Yes, I love music —</div><div class="blk b2"><i>WHY</i>it helps me relax after work.</div><div class="blk b3"><i>EXAMPLE</i>Old Bollywood songs, every evening.</div><div class="cnt">2–3 SENTENCES ✓</div></div>
+<div id="m2" class="clip scene" data-start="14.11" data-duration="6.150" data-track-index="2"><div class="num">#2</div><div class="hd">MEMORISED<br/>ANSWERS</div><div class="tp"><div class="roll"><p>In my opinion, music is a</p><p>very important part of</p><p>everyone's life because it</p><p>brings joy and happiness</p><p>to all people of all ages</p><p>in today's modern world and</p><p>it is a universal language</p><p>that connects us all and…</p></div><div class="eye">👀 examiner</div></div><div class="nq">NEXT QUESTION →</div></div>
+<div id="fix2" class="clip scene" data-start="20.26" data-duration="4.770" data-track-index="2"><div class="np"><span class="a">NATURAL</span><span class="gt">&gt;</span><span class="b">PERFECT</span></div><div class="pz"><span>“Hmm, let me think</span><span class="d">.</span><span class="d">.</span><span class="d">.</span><span>”</span></div><div class="ok">a short pause = FINE ✓</div></div>
+<div id="m3" class="clip scene" data-start="25.03" data-duration="4.080" data-track-index="2"><div class="num">#3</div><div class="hd">VERY<br/>EVERYTHING</div><span class="v" style="left:60px;top:778px;transform:rotate(-8deg);font-size:120px">VERY</span><span class="v" style="left:560px;top:820px;transform:rotate(6deg);font-size:96px">VERY</span><span class="v" style="left:180px;top:932px;transform:rotate(4deg);font-size:140px">VERY</span><span class="v" style="left:640px;top:960px;transform:rotate(-6deg);font-size:110px">VERY</span><span class="v" style="left:40px;top:1072px;transform:rotate(-3deg);font-size:90px">VERY</span><span class="v" style="left:420px;top:1058px;transform:rotate(8deg);font-size:130px">VERY</span><span class="v" style="left:760px;top:1100px;transform:rotate(-10deg);font-size:80px">VERY</span><span class="v" style="left:240px;top:1156px;transform:rotate(2deg);font-size:100px">VERY</span><span class="v" style="left:600px;top:743px;transform:rotate(-2deg);font-size:80px">VERY</span><span class="v" style="left:820px;top:862px;transform:rotate(12deg);font-size:70px">VERY</span></div>
+<div id="fix3" class="clip scene" data-start="29.11" data-duration="3.390" data-track-index="2"><div class="up">UPGRADE IT</div><div class="row r0"><span class="o">very good</span><span class="ar">→</span><span class="n">excellent</span></div><div class="row r1"><span class="o">very bad</span><span class="ar">→</span><span class="n">terrible</span></div><div class="row r2"><span class="o">very big</span><span class="ar">→</span><span class="n">enormous</span></div><div class="lr">= LEXICAL RESOURCE</div></div>
+<div id="cta" class="clip scene" data-start="32.5" data-duration="5.440" data-track-index="2"><div class="flood"></div><div class="bn"><span class="lb">BAND</span><b class="c c6">6</b><b class="c c7">7</b><b class="c c75">7.5</b></div><div class="c1">Band<span>Up</span></div><div class="c2">IELTS</div><div class="c3">FOLLOW</div><div class="c4">@bandup.ielts</div></div>
+<div id="cap1-1" class="clip cap" data-start="0.000" data-duration="2.378" data-track-index="5"><p>Three IELTS Speaking mistakes that</p></div>
+<div id="cap1-2" class="clip cap" data-start="2.378" data-duration="1.852" data-track-index="5"><p>quietly cost you a band.</p></div>
+<div id="cap2-1" class="clip cap" data-start="4.230" data-duration="1.854" data-track-index="5"><p>Mistake one: one-word answers.</p></div>
+<div id="cap2-2" class="clip cap" data-start="6.084" data-duration="2.101" data-track-index="5"><p>'Do you like music?' 'Yes.' That's</p></div>
+<div id="cap2-3" class="clip cap" data-start="8.185" data-duration="0.465" data-track-index="5"><p>it?</p></div>
+<div id="cap3-1" class="clip cap" data-start="8.650" data-duration="1.877" data-track-index="5"><p>Extend it: say what, why,</p></div>
+<div id="cap3-2" class="clip cap" data-start="10.527" data-duration="1.577" data-track-index="5"><p>and give an example —</p></div>
+<div id="cap3-3" class="clip cap" data-start="12.103" data-duration="2.007" data-track-index="5"><p>two or three sentences.</p></div>
+<div id="cap4-1" class="clip cap" data-start="14.110" data-duration="2.045" data-track-index="5"><p>Mistake two: memorised answers.</p></div>
+<div id="cap4-2" class="clip cap" data-start="16.155" data-duration="1.583" data-track-index="5"><p>Examiners can spot them,</p></div>
+<div id="cap4-3" class="clip cap" data-start="17.738" data-duration="1.649" data-track-index="5"><p>and may move you to a new</p></div>
+<div id="cap4-4" class="clip cap" data-start="19.386" data-duration="0.874" data-track-index="5"><p>question.</p></div>
+<div id="cap5-1" class="clip cap" data-start="20.260" data-duration="1.701" data-track-index="5"><p>Speak naturally instead —</p></div>
+<div id="cap5-2" class="clip cap" data-start="21.961" data-duration="1.701" data-track-index="5"><p>a short pause to think is</p></div>
+<div id="cap5-3" class="clip cap" data-start="23.662" data-duration="1.368" data-track-index="5"><p>completely fine.</p></div>
+<div id="cap6-1" class="clip cap" data-start="25.030" data-duration="1.931" data-track-index="5"><p>Mistake three: very everything.</p></div>
+<div id="cap6-2" class="clip cap" data-start="26.961" data-duration="2.149" data-track-index="5"><p>Very good, very bad, very big.</p></div>
+<div id="cap7-1" class="clip cap" data-start="29.110" data-duration="1.531" data-track-index="5"><p>Upgrade it: <span class="hl">excellent</span>, <span class="hl">terrible</span>,</p></div>
+<div id="cap7-2" class="clip cap" data-start="30.641" data-duration="0.431" data-track-index="5"><p><span class="hl">enormous</span>.</p></div>
+<div id="cap7-3" class="clip cap" data-start="31.072" data-duration="1.428" data-track-index="5"><p>That's Lexical Resource.</p></div>
+<div id="cap8-1" class="clip cap" data-start="32.500" data-duration="2.070" data-track-index="5"><p>Fix these three and watch your</p></div>
+<div id="cap8-2" class="clip cap" data-start="34.570" data-duration="0.690" data-track-index="5"><p>band move.</p></div>
+<div id="cap8-3" class="clip cap" data-start="35.260" data-duration="2.680" data-track-index="5"><p><span class="ok">Follow BandUp IELTS.</span></p></div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+document.querySelectorAll(".cap p").forEach(p => {
+  const st = +p.parentElement.dataset.start;
+  if (st > .05) tl.fromTo(p, {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.22, ease:"back.out(2)"}, st + .01);
+});
+tl.fromTo("#chrome .pg", {scaleX:0}, {scaleX:1, duration:32.50, ease:"none"}, 0);
+
+tl.fromTo("#hook .three", {scale:4, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"power4.in"}, .05)
+  .fromTo("#hook .three", {x:0}, {x:14, duration:.05, yoyo:true, repeat:5}, .35)
+  .fromTo("#hook .t1", {x:-1100}, {x:0, duration:.35, ease:"power3.out"}, 0.72)
+  .fromTo("#hook .t2", {x:1100}, {x:0, duration:.35, ease:"power3.out"}, 1.29)
+  .fromTo("#hook .band", {y:200, opacity:0}, {y:0, opacity:1, duration:.35, ease:"back.out(2)"}, 2.24)
+  .fromTo("#hook .n7", {rotationX:0}, {rotationX:-90, duration:.18, ease:"power2.in"}, 3.266)
+  .fromTo("#hook .n6", {rotationX:90}, {rotationX:0, duration:.22, ease:"back.out(2)"}, 3.446)
+  .to("#hook .flap", {backgroundColor:"#FF3B3B", duration:.1}, 3.446);
+
+tl.fromTo("#m1 .num", {scale:3, opacity:0}, {scale:1, opacity:1, duration:.25, ease:"power4.in"}, 4.23)
+  .fromTo("#m1 .hd", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.35, ease:"power2.out"}, 4.430000000000001)
+  .fromTo("#m1 .qq", {opacity:0, y:30}, {opacity:1, y:0, duration:.3}, 5.886)
+  .fromTo("#m1 .yes", {opacity:0, scale:.3}, {opacity:1, scale:1, duration:.25, ease:"back.out(3)"}, 6.797)
+  .to(["#m1 .num", "#m1 .hd", "#m1 .qq"], {opacity:.12, duration:.3}, 7.128)
+  .fromTo("#m1 .thats", {opacity:0, y:60}, {opacity:1, y:0, duration:.3, ease:"back.out(2)"}, 7.625);
+
+tl.fromTo("#fix1 .ext", {scale:2, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"power3.in"}, 8.65)
+  .fromTo("#fix1 .b1", {x:-1000}, {x:0, duration:.35, ease:"power3.out"}, 9.686)
+  .fromTo("#fix1 .b2", {x:1000}, {x:0, duration:.35, ease:"power3.out"}, 10.618)
+  .fromTo("#fix1 .b3", {x:-1000}, {x:0, duration:.35, ease:"power3.out"}, 11.499)
+  .fromTo("#fix1 .cnt", {scale:0, rotation:-6}, {scale:1, rotation:-3, duration:.35, ease:"back.out(3)"}, 12.69);
+
+tl.fromTo("#m2 .num", {scale:3, opacity:0}, {scale:1, opacity:1, duration:.25, ease:"power4.in"}, 14.11)
+  .fromTo("#m2 .hd", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.35}, 14.309999999999999)
+  .fromTo("#m2 .tp", {opacity:0}, {opacity:1, duration:.3}, 15.577)
+  .fromTo("#m2 .roll", {y:260}, {y:-330, duration:4.11, ease:"none"}, 15.577)
+  .fromTo("#m2 .eye", {opacity:0, scale:.5}, {opacity:1, scale:1, duration:.3, ease:"back.out(2.4)"}, 16.752)
+  .fromTo("#m2 .nq", {x:1100, rotation:0}, {x:0, rotation:-4, duration:.3, ease:"power4.out"}, 18.336);
+
+tl.fromTo("#fix2 .a", {y:-300, opacity:0}, {y:0, opacity:1, duration:.3, ease:"power4.in"}, 20.26)
+  .fromTo("#fix2 .gt", {scale:0}, {scale:1, duration:.25, ease:"back.out(3)"}, 20.560000000000002)
+  .fromTo("#fix2 .b", {y:300, opacity:0}, {y:0, opacity:.35, duration:.3, ease:"power4.in"}, 20.71)
+  .fromTo("#fix2 .pz", {opacity:0}, {opacity:1, duration:.3}, 22.281)
+  .fromTo("#fix2 .d", {opacity:0}, {opacity:1, duration:.15, stagger:.3}, 22.505)
+  .fromTo("#fix2 .ok", {scale:0}, {scale:1, duration:.3, ease:"back.out(3)"}, 23.762);
+
+tl.fromTo("#m3 .num", {scale:3, opacity:0}, {scale:1, opacity:1, duration:.25, ease:"power4.in"}, 25.03)
+  .fromTo("#m3 .hd", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.35}, 25.23)
+  .fromTo("#m3 .v", {scale:0, opacity:0}, {scale:1, opacity:1, duration:.2, ease:"back.out(3)", stagger:0.228}, 26.17);
+
+tl.fromTo("#fix3 .up", {scale:2, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"power3.in"}, 29.11)
+  .fromTo("#fix3 .row", {opacity:0, x:-200}, {opacity:1, x:0, duration:.25, stagger:.12}, 29.31)
+  .fromTo("#fix3 .r0 .n", {opacity:0, scale:.4}, {opacity:1, scale:1, duration:.25, ease:"back.out(3)"}, 29.732)
+  .to("#fix3 .r0 .o", {opacity:.35, textDecoration:"line-through", duration:.15}, 29.732)
+  .fromTo("#fix3 .r1 .n", {opacity:0, scale:.4}, {opacity:1, scale:1, duration:.25, ease:"back.out(3)"}, 30.261)
+  .to("#fix3 .r1 .o", {opacity:.35, textDecoration:"line-through", duration:.15}, 30.261)
+  .fromTo("#fix3 .r2 .n", {opacity:0, scale:.4}, {opacity:1, scale:1, duration:.25, ease:"back.out(3)"}, 30.789)
+  .to("#fix3 .r2 .o", {opacity:.35, textDecoration:"line-through", duration:.15}, 30.789)
+  .fromTo("#fix3 .lr", {y:80, opacity:0}, {y:0, opacity:1, duration:.3, ease:"back.out(2)"}, 31.349);
+
+tl.fromTo("#cta .flood", {clipPath:"inset(100% 0 0 0)"}, {clipPath:"inset(0% 0 0 0)", duration:.35, ease:"power3.out"}, 32.5)
+  .fromTo("#cta .bn", {opacity:0}, {opacity:1, duration:.2}, 32.7)
+  .fromTo("#cta .c6", {y:0, opacity:1}, {y:-120, opacity:0, duration:.2}, 33.535)
+  .fromTo("#cta .c7", {y:120, opacity:0}, {y:0, opacity:1, duration:.2}, 33.535)
+  .to("#cta .c7", {y:-120, opacity:0, duration:.2}, 34.363)
+  .fromTo("#cta .c75", {y:120, opacity:0}, {y:0, opacity:1, duration:.25, ease:"back.out(2.5)"}, 34.363)
+  .fromTo("#cta .c1", {scale:3, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"power4.in"}, 34.777)
+  .fromTo("#cta .c2", {opacity:0}, {opacity:1, duration:.3}, 35.191)
+  .fromTo("#cta .c3", {scale:.3, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"back.out(2.5)"}, 35.481)
+  .to("#cta .c3", {scale:1.07, duration:.3, yoyo:true, repeat:5, ease:"sine.inOut"}, 35.831)
+  .fromTo("#cta .c4", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 35.812);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>
