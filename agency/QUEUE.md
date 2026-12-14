@@ -11,8 +11,8 @@ Personalised reels (P1, P2) are sent privately to that brand only — never post
 2. P1 IELTS Ninja — personalised — DONE (sent).
 3. P2 PurpleTutor — personalised — DONE (sent).
 4. Portfolio samples S2-S6 — scripts APPROVED by Anupam (14 Dec 2026, "OK all"); build.py written + frames checked for all five
-   (estimated timing, silent). NEXT: voice -> Whisper -> render -> cover -> send. Must run on the "reels" environment
-   (needs the ElevenLabs network secret; the Default environment has none).
+   (estimated timing, silent). DONE 14 Dec 2026: voiced, Whisper-checked, rendered, sent to Anupam (see HANDOFF).
+   Drive upload still pending (GDRIVE_OAUTH_JSON refresh token expired).
 
 ### S2-S6 next steps (in a session on the "reels" environment), per folder s2-… s6-…
     cd agency/sN-…; python3 ../make_voice.py            # whole take -> voice/vo01..NN.wav (voice id + tags in script.py)

@@ -225,3 +225,14 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - BLOCKED: this session ran on the Default environment (no ElevenLabs secret, no torch); it could not switch to "reels"
   (running sessions can't move there). Next session must start on "reels": steps in agency/QUEUE.md.
 - Still open: made-up @handles on CTAs (@rankora.classes, @bandup.ielts, @skillsetu, @bolenglish, @botbuddy.labs) might be real accounts — check before posting.
+
+## 14 Dec 2026 (later) — Agency S2-S6 voiced, rendered, sent to Anupam
+- Session on "reels" env: ElevenLabs + Whisper OK. make_voice.py whole takes; running 5 in parallel hit HTTP 429 (concurrency) -> run sequentially.
+- Whisper: all lines clean except S4 L9 ("SkillSetu" -> "skills hai tu") and S5 L3 ("have" -> "half"); re-rolled 3x each, picked b
+  (voice/PICKS.txt). Whisper still writes SkillSetu as "skill-se-tu" (made-up name) — accepted.
+- Renders (out/sN-<brand>.mp4, gitignored): S2 41.3 s, S3 44.4 s, S4 61.4 s, S5 44.7 s, S6 47.6 s; all -15.3..-15.6 LUFS, peak <= -1.5 dBFS.
+  Frames checked per line. S4 runs long (target 30-45 s) — trim script if Anupam wants it shorter.
+- Covers = hook frame at 1.8 s (out/sN-<brand>-cover.jpg). mp4s + covers sent to Anupam.
+- Drive upload FAILED: GDRIVE_OAUTH_JSON refresh token expired (invalid_grant) -> Anupam must re-run drive_auth.py --device and update the env.
+  Voice wavs force-added to git so the renders can be rebuilt.
+- Still open: made-up CTA @handles may be real accounts; Metricool reconnect.
