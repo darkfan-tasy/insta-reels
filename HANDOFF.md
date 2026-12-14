@@ -216,3 +216,12 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   with no manual edit -> Metricool videoThumbnailUrl WORKS as the IG cover (may show a frame briefly while IG processes).
 - Profile grid views (4 Dec 14:04): R08 111 (4 h), R07 54, R06 1,190, R05 1,061, R04 1,213, R03 505; account 194 views in last 30 days.
 - Reel 07 at ~19 h (Metricool): reach 31, views 37, avg watch 3.4 s, 3-s view rate 12.1 %, 0 saves/shares/comments/likes.
+
+## 14 Dec 2026 — Agency S2-S6: scripts approved, builds done, voice NOT yet made
+- Anupam approved all five S2-S6 scripts as written ("OK all").
+- build.py + index.html for s2-rankora-newton3 (doodle, Kalam), s3-bandup-ielts-mistakes (kinetic type, Unbounded/Space Grotesk),
+  s4-skillsetu-ai-ml-dl (flat circles + chai, Space Grotesk), s5-bolenglish-mistakes (chat bubbles, Nunito),
+  s6-botbuddy-robot-sensors (robot Bolt, Fredoka). Frames checked per line with estimated timing. S6 voice tags fixed to 9.
+- BLOCKED: this session ran on the Default environment (no ElevenLabs secret, no torch); it could not switch to "reels"
+  (running sessions can't move there). Next session must start on "reels": steps in agency/QUEUE.md.
+- Still open: made-up @handles on CTAs (@rankora.classes, @bandup.ielts, @skillsetu, @bolenglish, @botbuddy.labs) might be real accounts — check before posting.

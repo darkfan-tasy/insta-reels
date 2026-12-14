@@ -7,10 +7,19 @@ render, LOOK at frames from every scene, send the mp4 to Anupam, `git add -f` th
 Personalised reels (P1, P2) are sent privately to that brand only — never posted on the agency page.
 
 ## Order
-1. Finish sample01 (CodeNest, "What is an API?") — in progress.
-2. P1 IELTS Ninja — personalised.
-3. P2 PurpleTutor — personalised.
-4. Portfolio samples S2-S6 (made-up brands, for the @explainframestudio page).
+1. sample01 (CodeNest, "What is an API?") — DONE.
+2. P1 IELTS Ninja — personalised — DONE (sent).
+3. P2 PurpleTutor — personalised — DONE (sent).
+4. Portfolio samples S2-S6 — scripts APPROVED by Anupam (14 Dec 2026, "OK all"); build.py written + frames checked for all five
+   (estimated timing, silent). NEXT: voice -> Whisper -> render -> cover -> send. Must run on the "reels" environment
+   (needs the ElevenLabs network secret; the Default environment has none).
+
+### S2-S6 next steps (in a session on the "reels" environment), per folder s2-… s6-…
+    cd agency/sN-…; python3 ../make_voice.py            # whole take -> voice/vo01..NN.wav (voice id + tags in script.py)
+    python3 ../make_voice.py --check                    # Whisper each line; --reroll N for bad lines
+    python3 build.py                                     # re-time to the real voice
+    npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/sN-<brand>.mp4
+    look at a frame from every line, make a cover, git add -f voice/vo*.wav, send mp4 + cover to Anupam, Drive upload.
 
 ## P1 — IELTS Ninja (@ielts.ninja, 25k, Mumbai) — "Word of the Day", animated (~20 s, English, Indian-English voice)
 Their feed has static "Word of the Day" cards (orange/white/navy, word + definition). Turn one into a reel. Look: their orange
