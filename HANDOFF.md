@@ -247,3 +247,8 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   out/s3-bandora.mp4 44.9 s, -15.5 LUFS. The big CTA wordmark is tight (~45 px each side) but fits.
 - Both uploaded to Drive next to the old files (sample01-codenest-api/, s3-bandup-ielts-mistakes/; folder names kept).
   The old s3-bandup.mp4/cover are still in Drive — delete by hand (drive_put has no delete).
+
+## 16 Dec 2026 — P1 + P2 re-rendered and put in Drive (Reel to Hire/agency/prospects/)
+- The 14 Dec renders were never uploaded (renders are gitignored), so both were re-rendered from the committed voice + build.py
+  (rebuilt index.html identical to git). P1 21.9 s -15.7 LUFS; P2 30.4 s -15.7 LUFS. Covers: P1 at 3.6 s (crossed-out "sad"),
+  P2 at 3.0 s ("variable" badge). Folder: https://drive.google.com/drive/folders/1cbL6wH59cvq5X6i-OK7BY8OlktV8fwtI
