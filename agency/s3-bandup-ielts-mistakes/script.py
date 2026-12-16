@@ -1,7 +1,7 @@
-"""ExplainFrame Studio — portfolio sample S3 (CONCEPT SAMPLE, made-up brand "BandUp IELTS", test prep).
+"""ExplainFrame Studio — portfolio sample S3 (CONCEPT SAMPLE, made-up brand "Bandora IELTS" (renamed from BandUp IELTS, 16 Dec 2026), test prep).
 "3 IELTS Speaking mistakes that cost you a band". English. Style: bold kinetic typography (big words slam in, black/yellow).
 caption = exactly what the voice says. Markup: *accent*, {green}. "v" = visual note (not spoken)."""
-BRAND = {"name": "BandUp IELTS", "handle": "@bandup.ielts"}
+BRAND = {"name": "Bandora IELTS", "handle": "@bandora.ielts"}
 VOICE = {"id": "Zjz30d9v1e5xCxNVTni6",  # Karishma - Energetic and Engaging (library, Indian English) — tried at voice step
          "lang": "en", "tags": ["[confident]", "[playful]", "[clearly]", "[serious]", "[warmly]", "[playful]", "[confident]", "[excited]"]}
 LINES = [
@@ -19,6 +19,6 @@ LINES = [
      "v": "'VERY' repeats and multiplies until the screen is full"},
     {"caption": "Upgrade it: *excellent*, *terrible*, *enormous*. That's Lexical Resource.",
      "v": "each 'very X' flips to the upgrade word, yellow highlight"},
-    {"caption": "Fix these three and watch your band move. {Follow BandUp IELTS.}",
-     "v": "band counter ticks 6 -> 7 -> 7.5, BandUp wordmark, FOLLOW"},
+    {"caption": "Fix these three and watch your band move. {Follow Bandora IELTS.}",
+     "v": "band counter ticks 6 -> 7 -> 7.5, Bandora wordmark, FOLLOW"},
 ]

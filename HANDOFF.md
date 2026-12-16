@@ -237,3 +237,13 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   (same client_id, token kept only in the session scratchpad) -> Reel to Hire/agency/<sN folder>/ has mp4 + cover + voice/ for all five.
   The env secret still needs updating (drive_auth.py --device in intraday-system) or every session must repeat the device sign-in.
 - Still open: made-up CTA @handles may be real accounts; Metricool reconnect.
+
+## 16 Dec 2026 — Brand renames (two made-up names matched real edtech brands)
+- sample01: CodeNest Academy -> **Byteshala** (@byteshala). script.py BRAND + line 8 caption, build.py brand bar/title. Only vo08 re-voiced
+  (re-roll c, Whisper "follow karo baait shaala"). out/s1-byteshala.mp4 44.7 s, -14.9 LUFS, peak -1.4. Posting 17 Dec ~19:00 IST.
+  NOTE: sample01 has its own older make_voice.py — it has NO --check; any arg except --reroll/--split makes a NEW whole take and
+  overwrites voice/vo*.wav (happened once, restored from git). Use ../make_voice.py-style Whisper check separately.
+- S3: BandUp IELTS -> **Bandora IELTS** (@bandora.ielts). Wordmark Band<span>ora</span>. Only vo08 re-voiced (re-roll a, -1 dB to match).
+  out/s3-bandora.mp4 44.9 s, -15.5 LUFS. The big CTA wordmark is tight (~45 px each side) but fits.
+- Both uploaded to Drive next to the old files (sample01-codenest-api/, s3-bandup-ielts-mistakes/; folder names kept).
+  The old s3-bandup.mp4/cover are still in Drive — delete by hand (drive_put has no delete).

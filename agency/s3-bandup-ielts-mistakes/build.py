@@ -1,5 +1,5 @@
-"""S3 — BandUp IELTS "3 IELTS Speaking mistakes that cost you a band" (CONCEPT SAMPLE, made-up brand). python3 build.py -> index.html
-Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/s3-bandup.mp4
+"""S3 — Bandora IELTS "3 IELTS Speaking mistakes that cost you a band" (CONCEPT SAMPLE, made-up brand). python3 build.py -> index.html
+Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/s3-bandora.mp4
 Look: bold kinetic typography — black, signal yellow, white; Unbounded 900 + Space Grotesk (OFL)."""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -11,7 +11,7 @@ R = Reel(HERE, LINES, lead=.15, gap=.28, tail=1.3, maxc=34)
 S, E, at = R.S, R.E, R.at
 BK, Y, WH, RED, GR, MU = "#0E0E10", "#FFD60A", "#FFFFFF", "#FF3B3B", "#2BD47D", "#6E6E78"
 
-R.clip("chrome", 0, S[7], '<div class="wm">Band<span>Up</span><i>IELTS</i></div><div class="pg"></div>', track=1)
+R.clip("chrome", 0, S[7], '<div class="wm">Band<span>ora</span><i>IELTS</i></div><div class="pg"></div>', track=1)
 R.js(f'tl.fromTo("#chrome .pg", {{scaleX:0}}, {{scaleX:1, duration:{S[7]:.2f}, ease:"none"}}, 0);\n')
 
 # L1 hook
@@ -105,7 +105,7 @@ tl.fromTo("#fix3 .up", {{scale:2, opacity:0}}, {{scale:1, opacity:1, duration:.3
 
 # L8 CTA band climbs
 R.scene("cta", 7, 7, '<div class="flood"></div><div class="bn"><span class="lb">BAND</span><b class="c c6">6</b><b class="c c7">7</b><b class="c c75">7.5</b></div>'
-        f'<div class="c1">Band<span>Up</span></div><div class="c2">IELTS</div><div class="c3">FOLLOW</div><div class="c4">{BRAND["handle"]}</div>')
+        f'<div class="c1">Band<span>ora</span></div><div class="c2">IELTS</div><div class="c3">FOLLOW</div><div class="c4">{BRAND["handle"]}</div>')
 R.js(f"""
 tl.fromTo("#cta .flood", {{clipPath:"inset(100% 0 0 0)"}}, {{clipPath:"inset(0% 0 0 0)", duration:.35, ease:"power3.out"}}, {S[7]})
   .fromTo("#cta .bn", {{opacity:0}}, {{opacity:1, duration:.2}}, {S[7] + .2})
@@ -181,4 +181,4 @@ body {{ font-family: SG, 'Noto Color Emoji', sans-serif; color:{WH}; font-weight
 #cta .c3 {{ top:950px; left:300px !important; right:300px !important; font-family:UB; font-weight:900; font-size:66px; color:{Y} !important; background:{BK}; padding:22px 0; }}
 #cta .c4 {{ top:1110px; font-size:54px; }}
 """
-R.write(CSS, "BandUp IELTS — 3 Speaking mistakes (ExplainFrame Studio concept sample)")
+R.write(CSS, "Bandora IELTS — 3 Speaking mistakes (ExplainFrame Studio concept sample)")

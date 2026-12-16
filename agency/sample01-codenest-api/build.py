@@ -1,4 +1,4 @@
-"""ExplainFrame Studio sample 01 — CodeNest Academy, "What is an API?".
+"""ExplainFrame Studio sample 01 — Byteshala, "What is an API?".
 Standalone HyperFrames composition with the client's own brand (no Reel to Hire kit / Ping).
 
   python3 build.py            -> index.html (uses voice/voNN.wav if present, else estimated timing, silent)
@@ -374,13 +374,13 @@ if have_voice:
 page = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
-<title>CodeNest Academy — What is an API? (ExplainFrame Studio sample)</title>
+<title>Byteshala — What is an API? (ExplainFrame Studio sample)</title>
 <script src="assets/gsap.min.js"></script><style>{CSS}</style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="bg" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="0"><div class="dots"></div><div id="progress"></div></div>
 <div id="chrome" class="clip" data-start="{E[0]}" data-duration="{S[7]-E[0]:.3f}" data-track-index="3">
-  <div id="brandbar">{logo(70)}<span>CodeNest</span></div><div id="tag">sample · ExplainFrame Studio</div></div>
+  <div id="brandbar">{logo(70)}<span>Byteshala</span></div><div id="tag">sample · ExplainFrame Studio</div></div>
 {chr(10).join(scenes)}
 {chr(10).join(titles)}
 {chr(10).join(caps)}
