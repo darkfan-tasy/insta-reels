@@ -12,7 +12,7 @@ Personalised reels (P1, P2) are sent privately to that brand only — never post
 3. P2 PurpleTutor — personalised — DONE (sent).
 4. Portfolio samples S2-S6 — scripts APPROVED by Anupam (14 Dec 2026, "OK all"); build.py written + frames checked for all five
    (estimated timing, silent). DONE 14 Dec 2026: voiced, Whisper-checked, rendered, sent to Anupam (see HANDOFF).
-   Drive upload still pending (GDRIVE_OAUTH_JSON refresh token expired).
+   Drive upload DONE 16 Dec (Reel to Hire/agency/<folder>/).
 
 ### S2-S6 next steps (in a session on the "reels" environment), per folder s2-… s6-…
     cd agency/sN-…; python3 ../make_voice.py            # whole take -> voice/vo01..NN.wav (voice id + tags in script.py)

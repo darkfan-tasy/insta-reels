@@ -233,6 +233,7 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - Renders (out/sN-<brand>.mp4, gitignored): S2 41.3 s, S3 44.4 s, S4 61.4 s, S5 44.7 s, S6 47.6 s; all -15.3..-15.6 LUFS, peak <= -1.5 dBFS.
   Frames checked per line. S4 runs long (target 30-45 s) — trim script if Anupam wants it shorter.
 - Covers = hook frame at 1.8 s (out/sN-<brand>-cover.jpg). mp4s + covers sent to Anupam.
-- Drive upload FAILED: GDRIVE_OAUTH_JSON refresh token expired (invalid_grant) -> Anupam must re-run drive_auth.py --device and update the env.
-  Voice wavs force-added to git so the renders can be rebuilt.
+- Drive: env GDRIVE_OAUTH_JSON refresh token is EXPIRED (invalid_grant). 16 Dec: uploaded anyway via a one-off Google device sign-in
+  (same client_id, token kept only in the session scratchpad) -> Reel to Hire/agency/<sN folder>/ has mp4 + cover + voice/ for all five.
+  The env secret still needs updating (drive_auth.py --device in intraday-system) or every session must repeat the device sign-in.
 - Still open: made-up CTA @handles may be real accounts; Metricool reconnect.
