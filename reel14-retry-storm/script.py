@@ -1,0 +1,38 @@
+"""BATCH 1 (27 Dec): Retry storm | '1 galti' format.
+mix / mix_c are NOT written yet: the cloud batch writes them from the caption (Hindi in Devanagari, English tech words in Roman), word for word.
+Reel 14 script — single source of truth for captions (Roman Hinglish) and voice text.
+Pattern proven on Reel 01 (Load Balancer): 12 lines, one everyday analogy carried the whole way, ~60-70 s.
+
+One entry per voice file voNN.wav. Line 1 = hook, last line = CTA (standard scenes from the kit).
+Fields:
+  caption  Roman Hinglish shown on screen. MUST say exactly what the voice says.
+           Markup: *cyan* (keywords)  {green} (success / the answer)  [[arrow]] [[check]]
+  title    scene title chip (lines 2..N-1)
+  mix      voice text for Parler "Aman": Hindi in Devanagari, English tech words in Roman  -> take A
+  mix_c    OPTIONAL safer take: the same line with risky English words in careful Devanagari -> take C
+           (Parler mispronounces some English tech words; add mix_c on every line with a tech term)
+Line rules: 1-2 short sentences, <= ~110 caption chars, one idea per line.
+"""
+SCRIPT = [
+    # 1 VISUAL: frame 0: server box shaking under a wave of arrows, turns red DOWN
+    {'caption': 'Server slow hua, aur sab clients ne turant *retry* kiya. Server {gir gaya}! Sabse common galti.'},
+    # 2 VISUAL: fail -> 2 arrows -> 4 arrows, load bar doubling
+    {'title': 'Retry storm', 'caption': 'Ise kehte hain *retry storm*: har fail pe aur requests, {load double}.'},
+    # 3 VISUAL: timeline dots at 1s, 2s, 4s
+    {'title': 'Fix 1: Backoff', 'caption': 'Fix 1: *exponential backoff*. Pehli retry 1 second baad, phir 2, phir 4: {wait badhta jaye}.'},
+    # 4 VISUAL: many clients' retry dots spread out instead of one spike
+    {'title': 'Fix 2: Jitter', 'caption': 'Fix 2: *jitter*: thoda random wait, taaki sab clients {ek saath na aayein}.'},
+    # 5 VISUAL: counter 1..4 then STOP + error toast
+    {'title': 'Fix 3: Limit', 'caption': 'Fix 3: *retry limit*: 3-4 baar ke baad ruk jao, aur {error dikhao}.'},
+    # 6 VISUAL: same payment request sent twice with idempotency key -> charged once
+    {'title': 'Idempotent', 'caption': 'Payment jaise kaam mein retry tabhi safe, jab request *idempotent* ho: {do baar chale, asar ek baar}.'},
+    # 7 VISUAL: recap card with 4 ticks
+    {'title': 'Interview mein bolo', 'caption': 'Interview mein bolo: retry with exponential backoff, jitter, limit, aur {idempotency key}.'},
+    # 8 VISUAL: kit CTA
+    {'caption': '*Bhejo* us dost ko jo backend likhta hai. Follow karo, kal: *Vertical vs Horizontal scaling*.'},
+]
+
+if __name__ == "__main__":   # python3 script.py mix|mix_c|caption  -> one line per voice file ("" if absent)
+    import sys
+    key = sys.argv[1] if len(sys.argv) > 1 else "mix"
+    print("\n".join(s.get(key, "") .replace("\n", " ") for s in SCRIPT))
