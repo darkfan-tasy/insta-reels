@@ -1,4 +1,21 @@
-# @reeltohire — operating model (agreed 3 Dec 2026)
+# @reeltohire — operating model (agreed 3 Dec 2026; WEEKLY BATCH model from 27 Dec 2026)
+
+## Weekly batch pipeline (since 27 Dec 2026 — this overrides the gates and cadence below)
+Claude is the sole channel manager (research, ideas, scripts, production, posting, metrics). Anupam approves ONCE a week.
+| Day (IST) | Step | Who |
+|---|---|---|
+| Thu ~11:00 | Research (comments, insights, trending interview questions) → next week's 7 topics + scripts (reelNN folders), push | Claude (phone) |
+| Thu | ONE cloud batch run (claude_cloud, Studio): voice, Whisper, build, render, gate, cover, caption + caption-ascii.txt, Drive, results-reels | Cloud |
+| Sat ~11:00 | Weekly report (last week's numbers vs checkpoint) + the batch for review: each reel's mp4/cover/caption in the app + Drive | Claude → Anupam |
+| Sat/Sun | Anupam approves the batch in ONE message (may drop or fix single reels) → rows in QUEUE.md set to `approved` | Anupam |
+| Mon–Sun 10:00 | Daily job posts the QUEUE row dated today with status `approved` via template/ig_post.py (phone, Instagram app) | Claude (phone) |
+| daily ~10:37 | Insight reads: reels posted yesterday (+24 h) and 7 days ago (+7 d) → METRICS.md | Claude (phone) |
+
+Rules: only `approved` rows are ever posted; a reel not approved is skipped (the day stays empty, never a substitute).
+Anupam can veto any queued reel any time by saying so (Claude sets it to `held`). Comments/DMs/outreach still need his yes.
+Checkpoints (followers): 3 Jan 150 · 10 Jan 300 · 17 Jan 550 · 24 Jan 800 · 31 Jan 1,000. Behind after 10 Jan → propose 2 reels/day + collabs.
+Numbers come from Instagram web insights (phone Chrome), not Metricool (brand 7447061 is @explainframestudio now).
+
 
 Roles
 - Claude = channel manager: strategy, topic calendar, scripts, voice, visuals, render + checks, captions/covers, scheduling in
