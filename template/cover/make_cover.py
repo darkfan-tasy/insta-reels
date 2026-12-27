@@ -39,7 +39,8 @@ d.rounded_rectangle([px0*S,py*S,(px0+pw)*S,(py+70)*S],radius=35*S,outline=CYAN,w
 d.text(((px0+32)*S,(py+14)*S),pt,font=pf,fill=CYAN)
 # titles
 if T2:
-    f1=fitfont(T1,960,200); f2=fitfont(T2,960,200)
+    TMAX=int(os.environ.get("COVER_TITLE_MAX", 200))   # cap for short two-line titles (e.g. 150 keeps "SQL VS / NOSQL" in the grid crop)
+    f1=fitfont(T1,960,TMAX); f2=fitfont(T2,960,TMAX)
     s1=min(f1.size,f2.size); f1=f2=F("unb900.ttf",s1//S)
     ctext(460,T1,f1,WHITE); ctext(460+s1/S*1.08,T2,f2,CYAN)
     title_bottom=460+s1/S*2.2
