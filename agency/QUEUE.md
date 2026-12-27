@@ -9,6 +9,21 @@ own CSS/SVG, estimated timing until voice exists). Voice = ElevenLabs eleven_v3 
 render, LOOK at frames from every scene, send the mp4 to Anupam, `git add -f` the voice wavs, commit + push, note in HANDOFF.md.
 Personalised reels (P1, P2) are sent privately to that brand only — never posted on the agency page.
 
+## Posting queue (@explainframestudio, 19:00 IST) — read by the daily posting job; see CHANNEL.md
+Status: `approved` (post on its date) · `held` · `posted` (add link) · `draft` (ready, not approved) · `rework` (being fixed).
+Files: mp4 + cover in agency/results/ (pulled from Drive), caption = <folder>/caption-ascii.txt.
+
+| Date (IST 19:00) | Reel | Status | mp4 | cover | caption | Link |
+|---|---|---|---|---|---|---|
+| Mon 28 Dec | S2 Rankora, Newton's 3rd law | draft | results/s2-rankora.mp4 | results/s2-rankora-cover.jpg | s2-rankora-newton3/caption-ascii.txt | |
+| Tue 29 Dec | S3 Bandora IELTS, 3 Speaking mistakes | draft | results/s3-bandora.mp4 | results/s3-bandora-cover.jpg | s3-bandup-ielts-mistakes/caption-ascii.txt | |
+| Wed 30 Dec | S6 Botbuddy Labs, robot sensors | draft | results/s6-botbuddy.mp4 | results/s6-botbuddy-cover.jpg | s6-botbuddy-robot-sensors/caption-ascii.txt | |
+| Thu 31 Dec | S4 Skillzaro (was SkillSetu), AI vs ML vs DL | rework | results/s4-skillzaro.mp4 | results/s4-skillzaro-cover.jpg | s4-skillsetu-ai-ml-dl/caption-ascii.txt | |
+| Fri 1 Jan | S5 Bolverse (was BolEnglish), English mistakes | rework | results/s5-bolverse.mp4 | results/s5-bolverse-cover.jpg | s5-bolenglish-mistakes/caption-ascii.txt | |
+
+S4/S5 rework (27 Dec): @skillsetu and @bolenglish are real Instagram accounts. Renamed in script.py/build.py; the cloud re-voices the
+last (CTA) line, rebuilds, re-renders and makes new covers.
+
 ## Order
 1. sample01 (Byteshala, first called CodeNest, "What is an API?") — DONE, POSTED 18 Dec 2026.
 2. P1 IELTS Ninja — personalised — DONE (sent).

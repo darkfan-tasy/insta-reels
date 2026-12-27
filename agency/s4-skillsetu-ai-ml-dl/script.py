@@ -1,7 +1,7 @@
-"""ExplainFrame Studio — portfolio sample S4 (CONCEPT SAMPLE, made-up brand "SkillSetu", upskilling).
+"""ExplainFrame Studio — portfolio sample S4 (CONCEPT SAMPLE, made-up brand "Skillzaro", upskilling).
 "AI vs ML vs Deep Learning" — nested circles + chai analogy. Hinglish. Style: clean flat (white, one accent colour, thin lines).
 caption = exactly what the voice says. Markup: *accent*, {green}. "v" = visual note (not spoken)."""
-BRAND = {"name": "SkillSetu", "handle": "@skillsetu"}
+BRAND = {"name": "Skillzaro", "handle": "@skillzaro"}
 VOICE = {"id": "2BsEFcU7jUhLaUwV4h7l",  # Manav - Friendly, Calm and Natural (library, Indian) — tried at voice step
          "lang": "hi", "tags": ["[curious]", "[calm]", "", "[confident]", "", "[excited]", "", "[confident]", "[warmly]"]}
 LINES = [
@@ -21,6 +21,6 @@ LINES = [
      "v": "photo of chai enters the network, layers light up, output 'STRONG ✓'"},
     {"caption": "Toh — har Deep Learning, ML hai. Har ML, AI hai. Par ulta nahi.",
      "v": "circles recap with arrows DL ⊂ ML ⊂ AI; reverse arrow crossed out"},
-    {"caption": "Aise hi tech skills, simple bhasha mein — {follow karo SkillSetu.}",
-     "v": "CTA: SkillSetu wordmark, 'AI • Data • Cloud' chips, FOLLOW"},
+    {"caption": "Aise hi tech skills, simple bhasha mein — {follow karo Skillzaro.}",
+     "v": "CTA: Skillzaro wordmark, 'AI • Data • Cloud' chips, FOLLOW"},
 ]

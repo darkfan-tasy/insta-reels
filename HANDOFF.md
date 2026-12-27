@@ -305,3 +305,12 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - Drive login renewed 27 Dec (device flow via intraday/drive_auth.py, drive.file): saved in reels/.env on the phone, Anupam added it
   to the Studio env (GDRIVE_OAUTH_JSON). reel09 mp4 + cover + caption uploaded to Reel to Hire/reel09-db-replication from the phone.
   intraday/.env still holds the old expired copy (not touched).
+
+## 27 Dec 2026 — ExplainFrame: Claude is channel manager; S2-S6 posting queue; S4/S5 renamed
+- Anupam made Claude the channel manager of @explainframestudio too. Operating model: agency/CHANNEL.md (goal = first paid pilot by 31 Jan;
+  weekly batch approval of posts + DMs; daily 19:00 IST post of `approved` QUEUE rows).
+- Handle check: @rankora.classes, @bandora.ielts, @botbuddy.labs free; @skillsetu (HR consultancy) and @bolenglish are REAL accounts →
+  S4 renamed Skillzaro (@skillzaro), S5 renamed Bolverse (@bolverse.english) in script.py/build.py (folder names kept). Both say the brand
+  in the CTA line → cloud re-voices that line + re-renders (rows in agency/QUEUE.md = `rework`).
+- S2/S3/S6 mp4 + covers pulled from Drive to agency/results/ on the phone (not in git). caption-ascii.txt written for S2-S6.
+- template/ig_post.py: new --account (default reeltohire). Not tested on @explainframestudio yet; the IG app must have that account added.
