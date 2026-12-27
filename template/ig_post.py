@@ -17,13 +17,25 @@ def sh(*a, **k): return subprocess.run(ADB + ["shell", *a], capture_output=True,
 def nodes():
     sh("uiautomator", "dump", "/sdcard/ui.xml"); x = sh("cat", "/sdcard/ui.xml"); out = []
     for n in re.findall(r'<node [^>]*>', x):
-        t = re.search(r' text="([^"]*)"', n).group(1); d = re.search(r'content-desc="([^"]*)"', n).group(1)
-        x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
+        mt, md = re.search(r' text="([^"]*)"', n), re.search(r'content-desc="([^"]*)"', n)
+        mb = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+        if not mb: continue
+        t, d = mt.group(1) if mt else "", md.group(1) if md else ""
+        x1, y1, x2, y2 = map(int, mb.groups())
         out.append((t, d, (x1 + x2) // 2, (y1 + y2) // 2))
     return out
 def find(label, contains=False, ns=None):
     for t, d, x, y in ns or nodes():
         if (x, y) != (0, 0) and (label in (t, d) or (contains and (label in t or label in d))): return x, y
+def tap_where(what, pred, wait=3):
+    """Tap the first node whose (text, desc, y) passes pred: for labels Instagram changes ("Profile, updates",
+    "Create a post, story, reel or live video")."""
+    mine()
+    p = next(((x, y) for t, d, x, y in nodes() if (x, y) != (0, 0) and pred(t or "", d or "", y)), None)
+    if not p: sys.exit(f"STOP: {what} not on screen (Instagram layout changed?)")
+    sh("input", "tap", str(p[0]), str(p[1])); time.sleep(wait)
+def tap_profile(): tap_where("the Profile tab", lambda t, d, y: y > 1800 and (d.startswith("Profile") and "picture" not in d), wait=4)
+def tap_create(): tap_where("the Create (+) button", lambda t, d, y: y < 400 and d.startswith("Create"), wait=4)
 def mine():
     """While we work, Instagram must stay in front; if anyone else takes the screen we stop at once and leave it alone."""
     fg = (focus() or ("?", ""))[0]
@@ -44,7 +56,8 @@ LOCK = "/data/data/com.termux/files/home/.instagram-app.lock"
 IDLE_MIN, WAIT_MAX = 3, 40
 # Only start while one of these is in front, steadily for IDLE_MIN minutes. Chrome in front = Jarvis's browser may be working
 # (27 Dec: a Swiggy web task ran with no touches at all), so Chrome or any other app means "busy". Injected adb taps do NOT
-# reset the touch timer, so the foreground app is the main signal.
+# reset the touch timer, so the foreground app is the main signal. Another app that was LEFT open (no touch for
+# ABANDON_MIN, screen frozen) does not block: see take_phone.
 FREE_APPS = {"com.jarvis.app", PKG, "com.google.android.apps.nexuslauncher", "com.android.launcher3", "com.sec.android.app.launcher",
              "com.miui.home", "com.oneplus.launcher", "com.nothing.launcher", "NotificationShade"}
 def idle_ms():
@@ -53,6 +66,17 @@ def idle_ms():
 def focus():
     m = re.search(r"mCurrentFocus=Window\{\S+ \S+ ([\w.]+)/([\w.$]+)\}", sh("dumpsys", "window"))
     return (m.group(1), m.group(2)) if m else None
+ABANDON_MIN = 10
+def screen_hash():
+    """Hash of the screen without the status bar (clock) and the navigation bar; None if it can't be read."""
+    import hashlib
+    raw = subprocess.run(ADB + ["exec-out", "screencap"], capture_output=True).stdout
+    if len(raw) < 16: return None
+    w, h = int.from_bytes(raw[0:4], "little"), int.from_bytes(raw[4:8], "little")
+    off = len(raw) - w * h * 4
+    if w <= 0 or h <= 0 or off < 12: return None
+    row = w * 4
+    return hashlib.sha1(raw[off + row * (h // 10): off + row * (h - h // 12)]).hexdigest()
 def take_phone():
     import fcntl
     f = open(LOCK, "w"); t0 = time.time()
@@ -61,13 +85,19 @@ def take_phone():
         except BlockingIOError:
             if time.time() - t0 > WAIT_MAX * 60: sys.exit("STOP: another Instagram job held the lock for too long")
             print("waiting: another Instagram job is running"); time.sleep(30)
-    calm_since = None
+    calm_since, last_hash = None, {}
     while True:
         busy = []
         if idle_ms() < IDLE_MIN * 60000: busy.append(f"phone touched {idle_ms() // 1000} s ago")
         if sh("pidof", "uiautomator").strip(): busy.append("another uiautomator is running (Jarvis?)")
         fg = (focus() or ("?", ""))[0]
-        if fg not in FREE_APPS: busy.append(f"{fg} is in front (Jarvis's browser or the user)")
+        if fg not in FREE_APPS:
+            # Another app in front. Busy while it is alive; "left open" when nobody touched the phone for ABANDON_MIN
+            # and its screen (minus the status bar clock) has not changed since the last check: Jarvis's browser
+            # brings the Jarvis app back itself when its steps end, so a frozen Chrome is not a running web task.
+            h = screen_hash(); frozen = h is not None and h == last_hash.get(fg); last_hash[fg] = h
+            if not (frozen and idle_ms() >= ABANDON_MIN * 60000):
+                busy.append(f"{fg} is in front and in use (Jarvis's browser or the user)")
         calm_since = None if busy else (calm_since or time.time())
         if not busy and time.time() - calm_since >= IDLE_MIN * 60: break
         if not busy: busy.append("checking the phone stays free")
@@ -81,7 +111,7 @@ def give_back(prev):
         sh("am", "start", "-n", f"{prev[0]}/{prev[1]}")
 def active_account():
     """Open the Profile tab and read the handle in its top bar (plain text, y < 300). Returns (handle, (x, y))."""
-    tap("Profile", wait=4)
+    tap_profile()
     for t, d, x, y in nodes():
         if 0 < y < 300 and re.fullmatch(r"[a-z0-9._]{3,30}", t or ""): return t, (x, y)
     return None, None
@@ -133,7 +163,7 @@ try:
     sh("mkdir", "-p", "/sdcard/Movies/ReelToHire", "/sdcard/Pictures/ReelToHire")
     push_newest(a.mp4, f"/sdcard/Movies/ReelToHire/{stem}.mp4")
     push_newest(a.cover, f"/sdcard/Pictures/ReelToHire/{stem}-cover.png")
-    tap("Create", wait=4); tap("REEL", wait=4)
+    tap_create(); tap("REEL", wait=4)
     v = next(((x, y) for t, d, x, y in nodes() if "Video thumbnail" in d), None)
     if not v: sys.exit("STOP: no video in the reel picker")
     mine(); sh("input", "tap", str(v[0]), str(v[1])); time.sleep(6)

@@ -349,3 +349,4 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - template/cover/make_cover.py: new env COVER_TITLE_MAX (default 200 = old behaviour); short two-line titles need ~150 to keep the pill in the 3:4 crop.
 - QUEUE.md paths say results/reelNN.mp4; on results-reels the files sit in results/<reel folder>/reelNN.mp4 (same layout as reel09).
 - Open: Anupam approves the batch (QUEUE rows -> approved). Drive login. Listen to: 12 line 3 "ACID", 13 line 1 (higher pitch hook).
+- 27 Dec (night): ig_post.py switches accounts itself (tested both ways), waits for a free phone (lock, no touch 3 min, Jarvis/launcher in front, or another app LEFT open: no touch 10 min + frozen screen), stops if another app takes the screen, matches changed IG labels ('Profile, updates', 'Create a post, story, reel or live video'). The first test opened Instagram over a Jarvis browser Swiggy page (before the guard knew Chrome).
