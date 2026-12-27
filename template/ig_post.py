@@ -7,7 +7,7 @@
 Route (tested 27 Dec 2026 up to the screen before Share): video + cover are copied to the phone's gallery as the newest items,
 Instagram: Create (+) -> REEL tab -> newest video -> "Not now" (Edits promo) -> Next -> Edit cover -> Add from camera roll ->
 newest image -> Finished (tick) -> Write a caption (typed with `adb input text`: ASCII ONLY, newlines via ENTER) -> Next.
-Checks the logged-in account is @reeltohire before sharing.
+Checks the logged-in account (--account, default reeltohire) before sharing.
 """
 import argparse, re, shlex, subprocess, sys, time, pathlib
 ADB = ["/data/data/com.termux/files/usr/bin/adb", "-s", "127.0.0.1:5555"]
@@ -43,7 +43,9 @@ def type_text(text):
             if c: sh("input", "text", shlex.quote(c))
 
 ap = argparse.ArgumentParser(); ap.add_argument("mp4"); ap.add_argument("cover"); ap.add_argument("caption")
-ap.add_argument("--share", action="store_true"); a = ap.parse_args()
+ap.add_argument("--share", action="store_true")
+ap.add_argument("--account", default="reeltohire", help="IG handle that must be logged in (e.g. explainframestudio)")
+a = ap.parse_args()
 cap = pathlib.Path(a.caption).read_text().strip()
 type_check = [c for c in cap if ord(c) > 126]
 if type_check: sys.exit(f"STOP: caption has non-ASCII characters {sorted(set(type_check))}")
@@ -53,7 +55,7 @@ sh("mkdir", "-p", "/sdcard/Movies/ReelToHire", "/sdcard/Pictures/ReelToHire")
 push_newest(a.mp4, f"/sdcard/Movies/ReelToHire/{stem}.mp4")
 push_newest(a.cover, f"/sdcard/Pictures/ReelToHire/{stem}-cover.png")
 sh("am", "force-stop", PKG); sh("monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(7)
-if not find("reeltohire's story", contains=True): sys.exit("STOP: home feed does not show @reeltohire's own story ring: wrong account?")
+if not find(f"{a.account}'s story", contains=True): sys.exit(f"STOP: home feed does not show @{a.account}'s own story ring: wrong account? (switch accounts in the app)")
 tap("Create", wait=4); tap("REEL", wait=4)
 v = next(((x, y) for t, d, x, y in nodes() if "Video thumbnail" in d), None)
 if not v: sys.exit("STOP: no video in the reel picker")

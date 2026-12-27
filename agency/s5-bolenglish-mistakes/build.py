@@ -1,6 +1,6 @@
-"""S5 — BolEnglish "'I am having a car' — 3 common English mistakes" (CONCEPT SAMPLE, made-up brand). python3 build.py -> index.html
-Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/s5-bolenglish.mp4
-Look: chat bubbles — a student <-> teacher chat in BolEnglish's own design (coral + deep blue on warm paper, not WhatsApp's look);
+"""S5 — Bolverse "'I am having a car' — 3 common English mistakes" (CONCEPT SAMPLE, made-up brand). python3 build.py -> index.html
+Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/s5-bolverse.mp4
+Look: chat bubbles — a student <-> teacher chat in Bolverse's own design (coral + deep blue on warm paper, not WhatsApp's look);
 Nunito (OFL, @fontsource/nunito)."""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -21,7 +21,7 @@ def te(cls, txt):
     return f'<div class="b te {cls}"><span class="tx">{txt}</span></div>'
 
 
-R.clip("chrome", 0, S[6], '<div class="hdr"><div class="av">B</div><div class="nm">BolEnglish Teacher<i>online · Roz 1 galti</i></div></div>', track=1)
+R.clip("chrome", 0, S[6], '<div class="hdr"><div class="av">B</div><div class="nm">Bolverse Teacher<i>online · Roz 1 galti</i></div></div>', track=1)
 
 def pop(sel, t, right=True):
     return (f'  .fromTo("{sel}", {{opacity:0, scale:.5, transformOrigin:"{"100%" if right else "0%"} 100%"}}, '
@@ -122,4 +122,4 @@ body {{ font-family: NU, 'Noto Color Emoji', sans-serif; color:{NV}; font-weight
 #cta .c3 {{ top:850px; left:320px !important; right:320px !important; font-size:66px; font-weight:900; background:{NV}; padding:18px 0; border-radius:50px; }}
 #cta .c4 {{ top:1010px; font-size:54px; }}
 """
-R.write(CSS, "BolEnglish — 3 common English mistakes (ExplainFrame Studio concept sample)")
+R.write(CSS, "Bolverse — 3 common English mistakes (ExplainFrame Studio concept sample)")

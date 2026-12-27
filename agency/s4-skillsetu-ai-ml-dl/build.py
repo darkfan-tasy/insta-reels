@@ -1,5 +1,5 @@
-"""S4 — SkillSetu "AI vs ML vs Deep Learning" (CONCEPT SAMPLE, made-up brand). python3 build.py -> index.html
-Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/s4-skillsetu.mp4
+"""S4 — Skillzaro "AI vs ML vs Deep Learning" (CONCEPT SAMPLE, made-up brand). python3 build.py -> index.html
+Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/s4-skillzaro.mp4
 Look: clean flat — off-white, ink, ONE accent (teal), thin lines; Space Grotesk (OFL)."""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -12,7 +12,7 @@ S, E, at = R.S, R.E, R.at
 BG, INK, AC, AC2, GR, LG = "#FAFAF7", "#141821", "#0FA58C", "#D7F2EC", "#8A8F99", "#E6E7EA"
 TH = f'stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'
 
-R.clip("chrome", 0, S[8], '<div class="wm"><span class="sq"></span>SkillSetu</div><div class="tag">AI · Data · Cloud</div>', track=1)
+R.clip("chrome", 0, S[8], '<div class="wm"><span class="sq"></span>Skillzaro</div><div class="tag">AI · Data · Cloud</div>', track=1)
 
 # L1 three words collide, separate
 R.scene("hook", 0, 0, '<div class="w w1">AI</div><div class="w w2">ML</div><div class="w w3">Deep Learning</div>'
@@ -108,7 +108,7 @@ tl.set(["#cAI circle", "#cML circle", "#cDL circle"], {{fill:"{BG}"}}, 0)
 """)
 
 # L9 CTA
-R.scene("cta", 8, 8, '<div class="flood"></div><div class="c0"><span class="sq"></span></div><div class="c1">SkillSetu</div>'
+R.scene("cta", 8, 8, '<div class="flood"></div><div class="c0"><span class="sq"></span></div><div class="c1">Skillzaro</div>'
         '<div class="c2">Tech skills, simple bhasha mein</div><div class="chips"><span>AI</span><span>Data</span><span>Cloud</span></div>'
         f'<div class="c3">FOLLOW</div><div class="c4">{BRAND["handle"]}</div>')
 R.js(f"""
@@ -178,4 +178,4 @@ text {{ font-family: SG; font-weight:700; }}
 #cta .c3 {{ top:980px; left:330px !important; right:330px !important; font-size:62px; background:{AC}; padding:16px 0; border-radius:18px; }}
 #cta .c4 {{ top:1120px; font-size:50px; font-weight:500; }}
 """
-R.write(CSS, "SkillSetu — AI vs ML vs Deep Learning (ExplainFrame Studio concept sample)")
+R.write(CSS, "Skillzaro — AI vs ML vs Deep Learning (ExplainFrame Studio concept sample)")
