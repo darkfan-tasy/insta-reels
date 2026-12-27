@@ -1,1 +1,1 @@
-vo09 = re-roll b (whole take read SkillSetu as 'skills hai tu')
+vo09 = re-roll c, phonetic "Skill-zaaro" (27 Dec rename; whole take had read SkillSetu as "skills hai tu"), levelled to -18.5 LUFS

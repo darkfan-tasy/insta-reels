@@ -15,14 +15,15 @@ Files: mp4 + cover in agency/results/ (pulled from Drive), caption = <folder>/ca
 
 | Date (IST 19:00) | Reel | Status | mp4 | cover | caption | Link |
 |---|---|---|---|---|---|---|
-| Mon 28 Dec | S2 Rankora, Newton's 3rd law | draft | results/s2-rankora.mp4 | results/s2-rankora-cover.jpg | s2-rankora-newton3/caption-ascii.txt | |
-| Tue 29 Dec | S3 Bandora IELTS, 3 Speaking mistakes | draft | results/s3-bandora.mp4 | results/s3-bandora-cover.jpg | s3-bandup-ielts-mistakes/caption-ascii.txt | |
-| Wed 30 Dec | S6 Botbuddy Labs, robot sensors | draft | results/s6-botbuddy.mp4 | results/s6-botbuddy-cover.jpg | s6-botbuddy-robot-sensors/caption-ascii.txt | |
-| Thu 31 Dec | S4 Skillzaro (was SkillSetu), AI vs ML vs DL | rework | results/s4-skillzaro.mp4 | results/s4-skillzaro-cover.jpg | s4-skillsetu-ai-ml-dl/caption-ascii.txt | |
-| Fri 1 Jan | S5 Bolverse (was BolEnglish), English mistakes | rework | results/s5-bolverse.mp4 | results/s5-bolverse-cover.jpg | s5-bolenglish-mistakes/caption-ascii.txt | |
+| Mon 28 Dec | S2 Rankora, Newton's 3rd law | approved | results/s2-rankora.mp4 | results/s2-rankora-cover.jpg | s2-rankora-newton3/caption-ascii.txt | |
+| Tue 29 Dec | S3 Bandora IELTS, 3 Speaking mistakes | approved | results/s3-bandora.mp4 | results/s3-bandora-cover.jpg | s3-bandup-ielts-mistakes/caption-ascii.txt | |
+| Wed 30 Dec | S6 Botbuddy Labs, robot sensors | approved | results/s6-botbuddy.mp4 | results/s6-botbuddy-cover.jpg | s6-botbuddy-robot-sensors/caption-ascii.txt | |
+| Thu 31 Dec | S4 Skillzaro (was SkillSetu), AI vs ML vs DL | approved | results/s4-skillzaro.mp4 | results/s4-skillzaro-cover.jpg | s4-skillsetu-ai-ml-dl/caption-ascii.txt | |
+| Fri 1 Jan | S5 Bolverse (was BolEnglish), English mistakes | approved | results/s5-bolverse.mp4 | results/s5-bolverse-cover.jpg | s5-bolenglish-mistakes/caption-ascii.txt | |
 
 S4/S5 rework (27 Dec): @skillsetu and @bolenglish are real Instagram accounts. Renamed in script.py/build.py; the cloud re-voices the
 last (CTA) line, rebuilds, re-renders and makes new covers.
+DONE 27 Dec (cloud): CTA re-voiced, re-rendered, new covers -> rows back to `draft`; files on results-explainframe + Drive.
 
 ## Order
 1. sample01 (Byteshala, first called CodeNest, "What is an API?") — DONE, POSTED 18 Dec 2026.

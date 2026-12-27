@@ -71,7 +71,7 @@ tl.fromTo("#l6 .rc", {{opacity:0, y:80}}, {{opacity:1, y:0, duration:.4, ease:"b
 """)
 
 # L7 CTA
-R.scene("cta", 6, 6, '<div class="flood"></div><div class="c0">💬</div><div class="c1">Bol<span>English</span></div>'
+R.scene("cta", 6, 6, '<div class="flood"></div><div class="c0">💬</div><div class="c1">Bol<span>verse</span></div>'
         '<div class="c2">Roz 1 galti, roz better</div>' f'<div class="c3">FOLLOW</div><div class="c4">{BRAND["handle"]}</div>')
 R.js(f"""
 tl.fromTo("#cta .flood", {{clipPath:"circle(0% at 50% 30%)"}}, {{clipPath:"circle(130% at 50% 30%)", duration:.55, ease:"power2.in"}}, {S[6]})
