@@ -1,0 +1,16 @@
+Vertical vs Horizontal scaling kya hai? Hinglish mein, 43 seconds | System Design Interview
+
+Ek cook ko bada chulha, ya zyada cooks? Isi analogy se poora concept:
+- Vertical scaling = wahi machine, zyada CPU aur RAM
+- Simple, code same; par limit hai, mehenga hai, machine gayi toh sab gaya
+- Horizontal scaling = zyada machines, aage load balancer
+- Ek gira toh baaki chalte; app stateless ho: session bahar (jaise Redis)
+- Database ke liye: replication aur sharding
++ interview mein bolne wala 1-line answer
+
+Save karo, aur interview wale dost ko bhejo.
+Follow @reeltohire, roz ek system design concept.
+
+Tumhari app ka traffic 10 guna ho jaye, toh pehla step kya hoga?
+
+#systemdesign #scalability #loadbalancer #codinginterview #techhindi
