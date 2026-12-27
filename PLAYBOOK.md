@@ -233,3 +233,9 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
   `HF_HUB_DISABLE_XET=1` (hook now sets it; a manual retry took 18 s). If `/tmp/whisper-prefetch.done` never appears, check the .incomplete blob size.
 - R09: Roman tech words for the voice without touching the approved script.py: `voice/voice_text.json` ({"1": "spoken text"}) overrides
   mix_c in elevenlabs_full.py. Roman "failover" came out "fel-ogar" twice; Devanagari "फ़ेल-ओवर" (hyphen) was clean.
+- 27 Dec (phone posting test, adb into the Instagram app on the Jarvis phone, logged in as @reeltohire, media access "Allow all"):
+  copy the mp4 to /sdcard/Movies/ReelToHire/ + MEDIA_SCANNER_SCAN_FILE so it is the newest item → Instagram: Create (+) → REEL tab →
+  tap the newest video → dismiss "Get Edits" (Not now) → Next → caption screen (Edit cover / Write a caption / Share "Next").
+  The SEND share-intent to ReelShareHandlerActivity only opens the home feed. Read the screen with `uiautomator dump`.
+  Caption (ASCII only, typed via `input text`) and cover (Edit cover → Add from camera roll → newest → Finished tick) both tested OK.
+  All of it is in template/ig_post.py (stops before Share unless --share; the Next→Share last step is not tested yet). Captions for phone posting must be ASCII: no emoji/Devanagari.
