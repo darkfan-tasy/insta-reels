@@ -1,0 +1,15 @@
+[curious] ट्रैफ़िक दस गुना हो गया। बड़ा सर्वर लो, या ज़्यादा सर्वर्स? इंटरव्यू का क्लासिक सवाल।
+
+[confident] Vertical scaling: वही मशीन, ज़्यादा CPU और RAM। जैसे एक कुक को बड़ा चूल्हा।
+
+[concerned] सिंपल है, कोड same। पर लिमिट है, महँगा है, और मशीन गई तो सब गया।
+
+[excited] Horizontal scaling: ज़्यादा मशीन्स, आगे load balancer। जैसे ज़्यादा कुक्स।
+
+[confident] एक गिरा तो बाक़ी चलते। पर ऐप stateless होनी चाहिए: session बाहर रखो, जैसे Redis।
+
+[serious] डेटाबेस को horizontal करना मुश्किल: वहाँ replication और sharding काम आते हैं।
+
+[confident] इंटरव्यू में बोलो: पहले vertical, सिंपल। बड़ी scale पे horizontal और load balancer।
+
+[warmly] सेव करो, और भेजो इंटरव्यू वाले दोस्त को। फ़ॉलो करो, रोज़ एक system design concept।

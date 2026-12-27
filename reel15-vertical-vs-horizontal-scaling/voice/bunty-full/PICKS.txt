@@ -1,0 +1,6 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json + snapped split (split_whole_take.py).
+Whisper OK on lines 1-5, 7, 8 (line 3 "code" -> "कोट" in Hindi mode, English mode "code same": OK).
+Re-rolls (voice/elevenlabs/override_r{a,b}.json, takes in voice/reroll/):
+  6 = rc  [confident] "वहाँ, replication" (comma) (take 1 "वहार application"; rb "महा replication"; ra clean but 118 Hz = PITCH
+          in the render; rd 122 Hz but flat)   Whisper: clean, 124 Hz
+Line 6 beats: build.py F_FIX.
