@@ -229,3 +229,7 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
   (host allowed on "reels") and sha256 them against out/reelNN.mp4 + cover. Reel 08: all three identical (3 Dec).
 - R08: Metricool videoThumbnailUrl DOES become the IG reel cover (confirmed on the profile grid, 4 Dec). It can lag a few hours after
   publishing, so check the grid once ~4 h later; only if it's still missing, set it in the IG app (Edit -> Edit cover -> camera roll).
+- R09: the Whisper prefetch hung for good on HF's xet transfer (model.safetensors stuck at 0 bytes, no error). Cause: xet download path; fix:
+  `HF_HUB_DISABLE_XET=1` (hook now sets it; a manual retry took 18 s). If `/tmp/whisper-prefetch.done` never appears, check the .incomplete blob size.
+- R09: Roman tech words for the voice without touching the approved script.py: `voice/voice_text.json` ({"1": "spoken text"}) overrides
+  mix_c in elevenlabs_full.py. Roman "failover" came out "fel-ogar" twice; Devanagari "फ़ेल-ओवर" (hyphen) was clean.

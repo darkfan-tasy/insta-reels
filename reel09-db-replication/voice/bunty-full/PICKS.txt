@@ -1,0 +1,7 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json (script.py mix_c with Roman
+DB / replication / replica(s) / sync / failover / API Gateway; script.py itself unchanged) + snapped split (split_whole_take.py).
+Whisper OK on lines 1-5, 7 (only plural-s slips typical of Whisper: notes/monitors/writes).
+Re-rolls (voice/elevenlabs/override_r{a,b,c}.json, takes in voice/reroll/):
+  6 = rb  "मतलब फ़ेल-ओवर" (take 1 + ra/rc said "fel-ogar"; ra also dropped "Teacher absent")  Whisper: "... मतलब, फेल ओवर"
+  8 = rb  "ये रील उस दोस्त को भेजो, ..." (take 1 sounded "Reloads dos"; rc "दोस")             Whisper: clean, "API Gateway"
+Line 6 beats: build.py F_FIX from asr_words.py word stamps.

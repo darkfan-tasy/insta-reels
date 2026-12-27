@@ -1,4 +1,4 @@
-DB Replication kya hai? Hinglish mein, 45 seconds | System Design Interview 🎯
+DB Replication kya hai? Hinglish mein, 50 seconds | System Design Interview 🎯
 
 Teacher aur monitors wali class, isi analogy se poora concept:
 ✅ Replication = data ki copies, alag servers pe

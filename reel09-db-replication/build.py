@@ -39,7 +39,8 @@ BEATS = {
         "failover": ["फ़ेलओवर", "failover"]},
     6: {"writes": ["राइट्स", "writes"], "lag": ["लैग", "lag"], "failover": ["फ़ेलओवर", "failover"]},
 }
-F_FIX = {}   # {line_index: {beat: fraction}} for re-rolled lines (no ElevenLabs timestamps)
+F_FIX = {5: {"absent": .06, "monitor": .25, "ban": .36, "primary": .62, "failover": .78}}   # {line_index: {beat: fraction}} for re-rolled lines (no ElevenLabs timestamps)
+# line 6 = re-roll rb (Whisper word stamps 27 Dec: absent .38 s, monitor 1.78, ban 2.58, primary 4.44, fel-over 5.62 of ~7.2 s)
 
 
 def _line_texts():

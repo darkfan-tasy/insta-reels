@@ -283,3 +283,16 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   `python3 template/cover/make_cover.py template/cover reel09-db-replication/out/reel09-cover.png "DB REPLICATION" "" 09` with COVER_SUB.
 - Words to check by ear: database, crash, DB Replication, replication, copies, servers, primary, writes, replicas, reads, replication lag,
   sync replication, wait, slow, absent, failover, API Gateway.
+
+## 27 Dec 2026 — Reel 09 (DB Replication) finished: voice, render, cover (not posted)
+- ElevenLabs paid -> whole take (eleven_v3, Bunty) from voice/voice_text.json = script.py mix_c with Roman DB / replication / replica(s) /
+  sync / failover / API Gateway (script.py unchanged; template/elevenlabs_full.py now reads that override). Snapped split.
+- Whisper: lines 1-5, 7 OK. Re-rolled 6 (Roman "failover" -> "fel-ogar"; pick rb with "फ़ेल-ओवर") and 8 ("Reloads dos" -> pick rb "रील उस दोस्त").
+  Picks + reasons in voice/bunty-full/PICKS.txt; line 6 beats via build.py F_FIX (Whisper word stamps). 545 credits used incl. re-rolls (88,152 left).
+- out/reel09.mp4: 49.8 s, 1080x1920@30, -16.1 LUFS, peak -2.5 dBFS, 0 clipped, 0 clicks; verify_render OK. review_voice flags line 4
+  PITCH (136 Hz vs 121 median: the [concerned] tag) — accepted, sounds like the tag. Frames checked: no overlap with captions/IG zones.
+- Cover "DB REPLICATION" EP 09, "50 seconds • Hinglish mein"; caption says 50 seconds.
+- Drive NOT done: GDRIVE_OAUTH_JSON is not set on this (Studio) environment. Open: add it to Studio, then
+  `python3 template/drive_put.py put reel09-db-replication/out/reel09.mp4 reel09-db-replication/out/reel09-cover.png reel09-db-replication/out/reel09-caption.txt --dest reel09-db-replication`
+  and `... put reel09-db-replication/voice/bunty-full --dest reel09-db-replication/voice`.
+- Files sent to the phone via branch jarvis/c1798389015166338 (and results-reels). Nothing posted or scheduled.

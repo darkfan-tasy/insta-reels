@@ -6,7 +6,7 @@
 [ -f /tmp/whisper-prefetch.done ] && exit 0
 mkdir /tmp/whisper-prefetch.lock 2>/dev/null || exit 0        # already running in this container
 python3 -c "import huggingface_hub" 2>/dev/null || { rmdir /tmp/whisper-prefetch.lock; exit 0; }
-nohup python3 - >/tmp/whisper-prefetch.log 2>&1 <<'PY' &
+HF_HUB_DISABLE_XET=1 nohup python3 - >/tmp/whisper-prefetch.log 2>&1 <<'PY' &
 import time, pathlib
 from huggingface_hub import snapshot_download
 t = time.time()

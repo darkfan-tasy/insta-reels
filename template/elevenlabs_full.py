@@ -25,11 +25,13 @@ TAGS = {1: "[excited]", 2: "[calm]", 3: "", 4: "[confident]", 5: "", 6: "[dramat
 tf = REEL / "voice/tags.json"                    # per-reel delivery tags override {"1": "[excited]", ...}
 if tf.exists():
     TAGS = {int(k): v for k, v in json.loads(tf.read_text()).items()}
+vt = REEL / "voice/voice_text.json"              # per-reel spoken-text override {"1": "...", ...} (script.py stays as approved)
+VT = json.loads(vt.read_text()) if vt.exists() else {}
 text, spans = "", []
 for i, s in enumerate(SCRIPT, 1):
     pre = (TAGS.get(i) + " ") if TAGS.get(i) else ""
     if text: text += "\n\n"
-    text += pre; a = len(text); text += (s.get("mix_c") or s["mix"]); spans.append([a, len(text)])
+    text += pre; a = len(text); text += (VT.get(str(i)) or s.get("mix_c") or s["mix"]); spans.append([a, len(text)])
 out = REEL / "voice/bunty-full"; out.mkdir(parents=True, exist_ok=True)
 (out / f"input{SUF}.txt").write_text(text)
 body = {"text": text, "model_id": "eleven_v3", "language_code": "hi", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}
