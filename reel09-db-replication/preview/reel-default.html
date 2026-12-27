@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DB Replication in 45 seconds — @reeltohire</title>
+    <script src="../assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(../assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(../assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(../assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(../assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:104px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:500px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+.r9cyl { position:absolute; }
+.r9cyl i { position:absolute; left:0; right:0; top:14%; bottom:0; background:#13213D; border:6px solid #38BDF8; border-top:none;
+  border-radius:0 0 50% 50% / 0 0 22% 22%; }
+.r9cyl b { position:absolute; left:0; right:0; top:0; height:28%; background:#27406B; border:6px solid #38BDF8; border-radius:50%; }
+.r9cyl em { position:absolute; left:-40px; right:-40px; top:50%; text-align:center; font-style:normal; font-weight:800; color:#EEF2F7; }
+
+.hu { position:absolute; width:26px; height:26px; border-radius:50%; background:#C3CEDD; }
+.har { position:absolute; width:46px; height:14px; border-radius:7px; background:#38BDF8; transform-origin:23px 7px; }
+.har::after { content:""; position:absolute; right:-12px; top:-7px; border-left:16px solid #38BDF8; border-top:14px solid transparent; border-bottom:14px solid transparent; }
+.har.r9red { background:#F43F5E; } .har.r9red::after { border-left-color:#F43F5E; }
+#hload { position:absolute; left:490px; top:940px; width:220px; height:22px; border-radius:11px; background:#27406B; overflow:hidden; }
+#hloadB { position:absolute; left:0; top:0; bottom:0; width:70%; background:#38BDF8; }
+#hdown { position:absolute; left:370px; width:460px; top:740px; text-align:center; font-family:"Unbounded",sans-serif; font-weight:900;
+  font-size:64px; color:#fff; background:#F43F5E; border-radius:20px; padding:10px 0; transform:rotate(-7deg); opacity:0; z-index:4;
+  box-shadow:0 18px 50px rgba(244,63,94,.45); }
+#hc1, #hc2 { opacity:0; }
+#hc1 i, #hc1 b, #hc2 i, #hc2 b { border-color:#22C55E; }
+
+
+.r9cyl { position:absolute; }
+.r9cyl i { position:absolute; left:0; right:0; top:14%; bottom:0; background:#13213D; border:6px solid #38BDF8; border-top:none;
+  border-radius:0 0 50% 50% / 0 0 22% 22%; }
+.r9cyl b { position:absolute; left:0; right:0; top:0; height:28%; background:#27406B; border:6px solid #38BDF8; border-radius:50%; }
+.r9cyl em { position:absolute; left:-40px; right:-40px; top:50%; text-align:center; font-style:normal; font-weight:800; color:#EEF2F7; }
+
+#r9box { position:absolute; left:0; top:450px; width:1080px; height:650px; }
+#r9room { position:absolute; inset:0; }
+#r9board { position:absolute; left:70px; top:70px; width:430px; height:220px; border-radius:18px; background:#16302A; border:8px solid #7A5B3A; opacity:0; }
+#r9board u { position:absolute; left:34px; height:10px; border-radius:5px; background:#EEF2F7; opacity:.85; }
+#r9board u:nth-child(1) { top:36px; width:250px; } #r9board u:nth-child(2) { top:70px; width:320px; } #r9board u:nth-child(3) { top:104px; width:200px; }
+#r9bv { position:absolute; left:34px; bottom:20px; font-family:"Unbounded",sans-serif; font-size:40px; font-weight:800; color:#EEF2F7; }
+.r9p { position:absolute; opacity:0; }
+.r9p s { position:absolute; top:0; border-radius:50%; background:#C3CEDD; }
+.r9p q { position:absolute; left:0; right:0; border-radius:40px 40px 14px 14px; background:#8FA3C7; }
+#r9t s { background:#EEF2F7; } #r9t q { background:#38BDF8; }
+.r9lb { position:absolute; width:260px; text-align:center; font-size:34px; font-weight:800; color:#EEF2F7; opacity:0;
+  display:flex; align-items:center; justify-content:center; gap:10px; }
+.r9sv { display:inline-block; width:0; height:34px; border-radius:6px; overflow:hidden;
+  background:repeating-linear-gradient(180deg, #38BDF8 0 8px, #0A1222 8px 12px); }
+#r9tL { font-size:38px; }
+.r9pg { position:absolute; width:54px; height:68px; border-radius:6px; background:#EEF2F7; opacity:0; z-index:3; box-shadow:0 6px 16px rgba(0,0,0,.4); }
+.r9pg u { position:absolute; left:9px; right:9px; height:5px; border-radius:3px; background:#8FA3C7; }
+.r9pg u:nth-child(1) { top:10px; } .r9pg u:nth-child(2) { top:20px; }
+.r9pg span { position:absolute; left:0; right:0; bottom:6px; text-align:center; font-size:20px; font-weight:800; color:#0A1222; }
+.r9pg.v2 { background:#22C55E; }
+.r9bd { position:absolute; width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:0; z-index:4;
+  background:#0A1222; border:4px solid #38BDF8; color:#38BDF8; }
+.r9bd svg { width:38px; height:38px; }
+.r9eye { width:56px; height:56px; border-color:#22C55E; color:#22C55E; }
+.r9eye svg { width:32px; height:32px; }
+.r9chip { position:absolute; width:130px; text-align:center; font-size:24px; font-weight:800; letter-spacing:.04em; padding:4px 0; border-radius:999px;
+  background:#38BDF8; color:#0A1222; opacity:0; z-index:4; }
+#r9rd { width:120px; background:#22C55E; }
+.r9st { position:absolute; width:32px; height:32px; border-radius:50%; background:#C3CEDD; opacity:0; }
+.r9q { position:absolute; width:38px; height:38px; border-radius:50%; background:#EEF2F7; color:#0A1222; font-size:28px; font-weight:800;
+  text-align:center; line-height:38px; opacity:0; z-index:5; }
+#r9old { position:absolute; left:650px; top:500px; width:240px; text-align:center; font-family:"Unbounded",sans-serif; font-size:34px; font-weight:900;
+  color:#fff; background:#F43F5E; border-radius:14px; padding:6px 0; transform:rotate(-6deg); opacity:0; z-index:6; }
+#r9abs { position:absolute; left:520px; top:140px; width:260px; text-align:center; font-family:"Unbounded",sans-serif; font-size:38px; font-weight:900;
+  color:#fff; background:#F43F5E; border-radius:14px; padding:6px 0; transform:rotate(-8deg); opacity:0; z-index:6; }
+#r9crn, #r9crn0 { position:absolute; width:90px; height:60px; opacity:0; z-index:6; }
+#r9crn { left:435px; top:288px; }
+#r9crn0 { left:45px; top:-50px; }
+#r9crn svg, #r9crn0 svg { width:100%; height:100%; display:block; }
+.r9fx { position:absolute; top:80px; width:420px; height:470px; border-radius:30px; background:#13213D; border:5px solid #27406B; opacity:0; z-index:7; }
+#r9f1 { left:70px; } #r9f2 { left:530px; }
+.r9fx h4 { position:absolute; left:0; right:0; top:28px; text-align:center; font-size:38px; font-weight:800; color:#38BDF8; }
+.r9fx p { position:absolute; left:10px; right:10px; text-align:center; font-family:"Unbounded",sans-serif; font-size:34px; font-weight:800; line-height:1.15; }
+#r9f1 p { top:300px; } #r9wt { top:300px; } #r9sl { top:370px; color:#F43F5E; opacity:0; }
+.r9mini { position:absolute; left:40px; right:40px; top:130px; height:130px; }
+.r9mini .r9st { left:0; top:50px; opacity:1; width:40px; height:40px; }
+.r9ar { position:absolute; left:56px; top:66px; width:0; height:8px; border-radius:4px; background:#22C55E; }
+.r9mt { position:absolute; right:0; top:30px; width:170px; height:80px; border-radius:18px; background:#38BDF8; color:#0A1222;
+  font-size:30px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.r9ok { position:absolute; left:165px; top:385px; width:80px; height:80px; border-radius:50%; background:#22C55E; color:#0A1222;
+  font-size:50px; display:flex; align-items:center; justify-content:center; opacity:0; }
+#r9clk { position:absolute; left:135px; top:110px; width:150px; height:150px; border-radius:50%; border:10px solid #38BDF8; background:#0A1222; }
+#r9hand { position:absolute; left:59px; top:15px; width:12px; height:60px; border-radius:6px; background:#EEF2F7; transform-origin:6px 60px; }
+.r9tg { position:absolute; left:90px; width:820px; top:2px; text-align:center; font-size:34px; font-weight:800; color:#0A1222;
+  background:#22C55E; border-radius:14px; padding:8px 0; opacity:0; z-index:8; }
+.r9tg.red { background:#F43F5E; color:#fff; }
+
+#recap .rc9 { position:absolute; left:80px; right:130px; height:140px; display:flex; align-items:center; gap:26px; padding:0 30px;
+  font-size:40px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .rc9 .ico { color:#38BDF8; }
+#recap .ck9 { flex:none; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:800; }
+#recap .ck9 .ico { color:inherit; }
+#rc90 { top:520px; } #rc91 { top:700px; } #rc92 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.52" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="50.52" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="6.000" data-track-index="1">
+<div class="hu" style="left:97px;top:627px"></div><div class="hu" style="left:77px;top:747px"></div><div class="hu" style="left:317px;top:587px"></div><div class="hu" style="left:507px;top:587px"></div><div class="hu" style="left:687px;top:587px"></div><div class="hu" style="left:867px;top:597px"></div><div class="hu" style="left:907px;top:707px"></div><div class="hu" style="left:917px;top:827px"></div><div class="hu" style="left:907px;top:947px"></div><div class="hu" style="left:787px;top:1047px"></div><div class="hu" style="left:547px;top:1062px"></div><div class="hu" style="left:367px;top:1027px"></div><div class="hu" style="left:287px;top:917px"></div><div class="hu" style="left:227px;top:677px"></div><div class="hu" style="left:847px;top:987px"></div><div class="hu" style="left:407px;top:597px"></div><div class="r9cyl" id="hdb" style="left:450px;top:660px;width:300px;height:260px"><i></i><b></b><em style="font-size:36px">DATABASE</em></div>
+<div id="hload"><i id="hloadB"></i></div>
+<div class="har" id="har0" style="left:87px;top:633px;transform:rotate(17.0deg)"></div><div class="har" id="har1" style="left:67px;top:753px;transform:rotate(3.4deg)"></div><div class="har" id="har2" style="left:307px;top:593px;transform:rotate(35.1deg)"></div><div class="har" id="har3" style="left:497px;top:593px;transform:rotate(67.2deg)"></div><div class="har" id="har4" style="left:677px;top:593px;transform:rotate(117.8deg)"></div><div class="har" id="har5" style="left:857px;top:603px;transform:rotate(147.3deg)"></div><div class="har" id="har6" style="left:897px;top:713px;transform:rotate(167.7deg)"></div><div class="har" id="har7" style="left:907px;top:833px;transform:rotate(-171.4deg)"></div><div class="har" id="har8" style="left:897px;top:953px;transform:rotate(-152.0deg)"></div><div class="har" id="har9" style="left:777px;top:1053px;transform:rotate(-126.5deg)"></div><div class="har" id="har10" style="left:537px;top:1068px;transform:rotate(-82.0deg)"></div><div class="har" id="har11" style="left:357px;top:1033px;transform:rotate(-48.7deg)"></div><div class="har" id="har12" style="left:277px;top:923px;transform:rotate(-25.0deg)"></div><div class="har" id="har13" style="left:217px;top:683px;transform:rotate(15.5deg)"></div><div class="har" id="har14" style="left:837px;top:993px;transform:rotate(-141.1deg)"></div><div class="har" id="har15" style="left:397px;top:603px;transform:rotate(45.0deg)"></div>
+<div id="hdown">APP DOWN</div>
+<div class="r9cyl" id="hc1" style="left:230px;top:720px;width:150px;height:140px"><i></i><b></b><em style="font-size:26px">COPY</em></div><div class="r9cyl" id="hc2" style="left:820px;top:720px;width:150px;height:140px"><i></i><b></b><em style="font-size:26px">COPY</em></div>
+        <div class="k2 disp">DB<br/><span class="hl">CRASH?</span></div>
+        <div class="k3">DB REPLICATION KYA HAI?</div>
+      </div>
+      <div id="r9class" class="clip scene" data-start="6.0" data-duration="31.320" data-track-index="2">
+<div id="r9box"><div id="r9room">
+<div id="r9board"><u></u><u></u><u></u><span id="r9bv">NOTES v1</span></div>
+<div class="r9p" id="r9t" style="left:560px;top:80px;width:180px;height:170px"><s style="width:64px;height:64px;left:58px"></s><q style="top:70px;height:100px"></q><div id="r9crn0"><svg viewBox="0 0 24 16"><path d="M2 15h20L20 3l-5 6-3-8-3 8-5-6z" fill="#F5B942" stroke="#0A1222" stroke-width="1.2"/></svg></div></div><div class="r9lb" id="r9tL" style="left:520px;top:258px"><span id="r9tl">TEACHER</span></div>
+<div class="r9bd r9pen" id="r9pen" style="left:746px;top:90px"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
+<div class="r9chip" id="r9wr" style="left:720px;top:172px">WRITES</div>
+<div class="r9p" id="r9m0" style="left:115px;top:340px;width:150px;height:148px"><s style="width:56px;height:56px;left:47px"></s><q style="top:62px;height:86px"></q></div><div class="r9lb" id="r9m0L" style="left:60px;top:496px"><s class="r9sv"></s><span>MONITOR</span></div><div class="r9p" id="r9m1" style="left:405px;top:340px;width:150px;height:148px"><s style="width:56px;height:56px;left:47px"></s><q style="top:62px;height:86px"></q></div><div class="r9lb" id="r9m1L" style="left:350px;top:496px"><s class="r9sv"></s><span>MONITOR</span></div><div class="r9p" id="r9m2" style="left:695px;top:340px;width:150px;height:148px"><s style="width:56px;height:56px;left:47px"></s><q style="top:62px;height:86px"></q></div><div class="r9lb" id="r9m2L" style="left:640px;top:496px"><s class="r9sv"></s><span>MONITOR</span></div><div class="r9pg " id="r9c0" style="left:163px;top:420px"><u></u><u></u><span>v1</span></div><div class="r9pg " id="r9c1" style="left:453px;top:420px"><u></u><u></u><span>v1</span></div><div class="r9pg " id="r9c2" style="left:743px;top:420px"><u></u><u></u><span>v1</span></div><div class="r9pg v2" id="r9n0" style="left:420px;top:200px"><u></u><u></u><span>v2</span></div><div class="r9pg v2" id="r9n1" style="left:420px;top:200px"><u></u><u></u><span>v2</span></div><div class="r9pg v2" id="r9n2" style="left:420px;top:200px"><u></u><u></u><span>v2</span></div><div class="r9bd r9eye" id="r9e0" style="left:224px;top:328px"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></div><div class="r9bd r9eye" id="r9e1" style="left:514px;top:328px"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></div><div class="r9bd r9eye" id="r9e2" style="left:804px;top:328px"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></div>
+<div class="r9chip" id="r9rd" style="left:710px;top:570px">READS</div>
+<div class="r9st" id="r9s0" style="left:134px;top:578px"></div><div class="r9st" id="r9s1" style="left:234px;top:578px"></div><div class="r9st" id="r9s2" style="left:334px;top:578px"></div><div class="r9st" id="r9s3" style="left:414px;top:578px"></div><div class="r9st" id="r9s4" style="left:514px;top:578px"></div><div class="r9st" id="r9s5" style="left:614px;top:578px"></div><div class="r9st" id="r9s6" style="left:704px;top:578px"></div><div class="r9st" id="r9s7" style="left:804px;top:578px"></div><div class="r9q" id="r9q0" style="left:132px;top:560px">?</div><div class="r9q" id="r9q1" style="left:412px;top:560px">?</div><div class="r9q" id="r9q2" style="left:702px;top:560px">?</div><div class="r9q" id="r9q3" style="left:232px;top:560px">?</div><div class="r9q" id="r9q4" style="left:512px;top:560px">?</div><div class="r9q" id="r9q5" style="left:802px;top:560px">?</div>
+<div id="r9old">OLD v1</div><div id="r9abs">ABSENT</div><div id="r9crn"><svg viewBox="0 0 24 16"><path d="M2 15h20L20 3l-5 6-3-8-3 8-5-6z" fill="#F5B942" stroke="#0A1222" stroke-width="1.2"/></svg></div>
+</div>
+<div class="r9fx" id="r9f1"><h4>Abhi likha?</h4><div class="r9mini"><div class="r9st r9on"></div><div class="r9ar"></div>
+  <div class="r9mt">PRIMARY</div></div><p>PRIMARY SE PADHO</p><div class="r9ok"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="r9fx" id="r9f2"><h4>Sync replication</h4><div id="r9clk"><i id="r9hand"></i></div><p id="r9wt">COPY TAK WAIT</p>
+  <p class="r9slow" id="r9sl">WRITES SLOW</p></div>
+<div class="r9tg" id="r9tCopy">DATA KI 3 COPIES</div><div class="r9tg" id="r9tRW">PRIMARY = WRITES · REPLICAS = READS</div>
+<div class="r9tg red" id="r9tLag">REPLICATION LAG</div><div class="r9tg" id="r9tFO">FAILOVER: REPLICA BANA PRIMARY</div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="37.32" data-duration="6.120" data-track-index="2">
+<div class="rc9" id="rc90"><span class="ck9"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Writes <svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> primary, reads <svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> replicas</span></div>
+<div class="rc9" id="rc91"><span class="ck9"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Replication lag ka dhyaan</span></div>
+<div class="rc9" id="rc92"><span class="ck9"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Crash pe failover</span></div>
+      </div>
+      <div id="cta" class="clip scene" data-start="43.44" data-duration="7.080" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>DOST KO BHEJO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Next: <span class="hl">API Gateway</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="6.0" data-duration="6.850" data-track-index="3"><h2>Replication</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="12.85" data-duration="5.750" data-track-index="3"><h2>Primary + Replicas</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="18.6" data-duration="6.480" data-track-index="3"><h2>Problem: Lag</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="25.08" data-duration="6.850" data-track-index="3"><h2>Fix</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="31.93" data-duration="5.390" data-track-index="3"><h2>Failover</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="37.32" data-duration="6.120" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="2.134" data-track-index="4"><p>Ek hi <span class="hl">database</span>, lakhon users.</p></div>
+      <div class="clip cap" id="cap1_1" data-start="2.134" data-duration="2.220" data-track-index="4"><p>Woh crash hua, toh <span class="hl g">poori app band</span>!</p></div>
+      <div class="clip cap" id="cap1_2" data-start="4.354" data-duration="1.646" data-track-index="4"><p>Fix: <span class="hl">DB Replication</span>.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="6.000" data-duration="2.062" data-track-index="4"><p>Replication matlab data ki <span class="hl">copies</span>,</p></div>
+      <div class="clip cap" id="cap2_1" data-start="8.062" data-duration="0.970" data-track-index="4"><p>alag servers pe.</p></div>
+      <div class="clip cap" id="cap2_2" data-start="9.032" data-duration="1.646" data-track-index="4"><p>Jaise teacher ke notes ki</p></div>
+      <div class="clip cap" id="cap2_3" data-start="10.678" data-duration="2.172" data-track-index="4"><p>photocopy <span class="hl g">teen monitors ke paas</span>.</p></div>
+      <div class="clip cap" id="cap3_0" data-start="12.850" data-duration="2.214" data-track-index="4"><p>Notes sirf teacher likhta hai: <span class="hl">primary</span>,</p></div>
+      <div class="clip cap" id="cap3_1" data-start="15.064" data-duration="2.384" data-track-index="4"><p>saare <span class="hl">writes</span>. Sawaal monitors se: <span class="hl">replicas</span>,</p></div>
+      <div class="clip cap" id="cap3_2" data-start="17.448" data-duration="1.152" data-track-index="4"><p><span class="hl g">reads baant do</span>.</p></div>
+      <div class="clip cap" id="cap4_0" data-start="18.600" data-duration="1.421" data-track-index="4"><p>Teacher ne notes badle,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="20.021" data-duration="1.854" data-track-index="4"><p>par photocopy der se pahunchi?</p></div>
+      <div class="clip cap" id="cap4_2" data-start="21.875" data-duration="3.205" data-track-index="4"><p>Ye hai <span class="hl">replication lag</span>: replica se <span class="hl g">purana data</span>.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="25.080" data-duration="1.296" data-track-index="4"><p>Fix: jo abhi likha,</p></div>
+      <div class="clip cap" id="cap5_1" data-start="26.376" data-duration="1.433" data-track-index="4"><p>woh <span class="hl">primary</span> se padho.</p></div>
+      <div class="clip cap" id="cap5_2" data-start="27.809" data-duration="2.729" data-track-index="4"><p>Ya <span class="hl">sync replication</span>: copy hone tak wait,</p></div>
+      <div class="clip cap" id="cap5_3" data-start="30.538" data-duration="1.392" data-track-index="4"><p><span class="hl g">par writes slow</span>.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="31.930" data-duration="0.898" data-track-index="4"><p>Teacher absent?</p></div>
+      <div class="clip cap" id="cap6_1" data-start="32.828" data-duration="1.976" data-track-index="4"><p>Ek monitor teacher ban jaata hai.</p></div>
+      <div class="clip cap" id="cap6_2" data-start="34.804" data-duration="2.516" data-track-index="4"><p>Replica ko primary banana = <span class="hl">failover</span>.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="37.320" data-duration="2.441" data-track-index="4"><p>Interview mein bolo: writes <span class="hl">primary</span> pe,</p></div>
+      <div class="clip cap" id="cap7_1" data-start="39.761" data-duration="1.126" data-track-index="4"><p>reads <span class="hl">replicas</span> pe.</p></div>
+      <div class="clip cap" id="cap7_2" data-start="40.887" data-duration="2.553" data-track-index="4"><p>Lag ka dhyaan, aur crash pe <span class="hl g">failover</span>.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="43.440" data-duration="1.705" data-track-index="4"><p>Ye reel us dost ko <span class="hl">bhejo</span></p></div>
+      <div class="clip cap" id="cap8_1" data-start="45.145" data-duration="2.060" data-track-index="4"><p>jiska interview aa raha hai.</p></div>
+      <div class="clip cap" id="cap8_2" data-start="47.205" data-duration="1.137" data-track-index="4"><p>Aur <span class="hl g">follow</span> karo,</p></div>
+      <div class="clip cap" id="cap8_3" data-start="48.341" data-duration="2.179" data-track-index="4"><p>agla: <span class="hl">API Gateway</span>.</p></div>
+      <audio id="sfx" class="clip" src="../audio/sfx-bunty-full.wav" data-start="0" data-duration="50.52" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 6.0, 12.85, 18.6, 25.08, 31.93, 37.32, 43.44], E = [6.0, 12.85, 18.6, 25.08, 31.93, 37.32, 43.44, 50.52], V = [0.25, 6.0, 12.85, 18.6, 25.08, 31.93, 37.32, 43.44], TOTAL = 50.52;
+      const D = [5.45, 6.55, 5.45, 6.18, 6.55, 5.09, 5.82, 6.18];          // voice length per line
+      const PZ = [[], [], [], [], [], [], [], []];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 50, "y": 930, "scale": 0.4};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+function r9tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r9pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r9shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+
+P.face(0, "x", E[0] - .6);
+// requests fly into the DB the whole hook; at frame 0 they are already mid-flight
+const r9src = [[490, 150], [510, 30], [270, 190], [80, 190], [-100, 190], [-280, 180], [-320, 70], [-330, -50], [-320, -170], [-200, -270], [40, -285], [220, -250], [300, -140], [360, 100], [-260, -210], [180, 180]], r9per = .62;
+r9src.forEach((d, j) => {
+  const sel = "#har" + j, len = Math.hypot(d[0], d[1]) - 150, ux = d[0] / Math.hypot(d[0], d[1]), uy = d[1] / Math.hypot(d[0], d[1]);
+  for (let c = 0; c * r9per < 4.141 + r9per; c++) {
+    let st = c * r9per - (j / r9src.length) * r9per, f0 = 0;
+    if (st < 0) { f0 = -st / r9per; st = 0; }
+    tl.fromTo(sel, { x: ux * len * f0, y: uy * len * f0, opacity: 1 },
+              { x: ux * len, y: uy * len, duration: r9per * (1 - f0), ease: "none", immediateRender: c === 0 }, st);
+  }
+});
+tl.to("#hloadB", { width: "100%", background: TOK.red, duration: .5 }, .1);
+tl.set(".har", { className: "har r9red" }, 1.000 - .3);
+tl.to("#hdb i, #hdb b", { borderColor: TOK.red, duration: .2 }, 1.000 - .2);
+r9shake("#hdb", 1.000 - .2);
+tl.to("#hdown", { opacity: 1, duration: .1 }, 1.000).fromTo("#hdown", { scale: 2 }, { scale: 1, duration: .35, ease: "back.out(2.5)" }, 1.000);
+r9shake("#hdown", 2.392); r9shake("#hdb", 2.392);
+P.shake(2.392);
+// "Fix: DB Replication" -> requests stop, copies of the DB appear (green)
+tl.to(".har, .hu, #hload", { opacity: 0, duration: .25 }, 4.141).to("#hdown", { opacity: 0, duration: .2 }, 4.141);
+tl.to("#hdb i, #hdb b", { borderColor: TOK.cyan, duration: .2 }, 4.141);
+r9pop("#hc1", 4.986); r9pop("#hc2", 4.986 + .15);
+
+
+// ── scene r9class ──
+const r92 = {"copies": 7.572, "servers": 8.358, "teacher": 9.472, "photo": 10.585, "teen": 11.24}, r93 = {"likhta": 13.88, "primary": 14.458, "writes": 15.319, "sawaal": 15.777, "replicas": 16.807, "reads": 17.499, "baant": 17.842}, r94 = {"badle": 19.521, "photo": 20.114, "der": 20.769, "lag": 22.87, "purana": 23.989}, r95 = {"abhi": 25.84, "primary": 26.737, "sync": 28.185, "wait": 30.248, "slow": 31.283}, r96 = {"absent": 32.246, "monitor": 32.999, "ban": 33.752, "primary": 35.259, "failover": 36.516};
+
+function r9tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r9pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r9shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+
+const r9MX = [190, 480, 770], r9MY = 340;
+// 2 · replication = copies on separate servers; teacher's notes photocopied to three monitors
+tl.to("#r9board", { opacity: 1, duration: .3 }, S[1] + .05);
+r9pop("#r9t", S[1] + .15); tl.to("#r9tL", { opacity: 1, duration: .2 }, S[1] + .25);
+[0, 1, 2].forEach(j => { r9pop("#r9m" + j, S[1] + .25 + j * .1); tl.to("#r9m" + j + "L", { opacity: 1, duration: .2 }, S[1] + .35 + j * .1); });
+[0, 1, 2].forEach(j => {
+  tl.set("#r9c" + j, { x: 160 - r9MX[j] + 27, y: 150 - r9MY - 80 }, 0)
+    .to("#r9c" + j, { opacity: 1, duration: .1 }, r92.copies + j * .12)
+    .to("#r9c" + j, { x: 0, y: 0, duration: .5, ease: "power2.out" }, r92.copies + j * .12);
+});
+r9tag("#r9tCopy", r92.copies + .1, r92.teacher - r92.copies - .1);
+tl.to(".r9sv", { width: 26, duration: .25, stagger: .08 }, r92.servers);
+tl.fromTo("#r9t", { y: -14 }, { y: 0, duration: .35, ease: "bounce.out" }, r92.teacher);
+tl.fromTo("#r9board", { scale: 1.05 }, { scale: 1, duration: .35 }, r92.photo);
+[0, 1, 2].forEach(j => tl.fromTo("#r9m" + j, { y: -12 }, { y: 0, duration: .3, ease: "bounce.out" }, r92.teen + j * .12)
+                       .to("#r9m" + j + " q", { background: TOK.cyan, duration: .2 }, r92.teen + j * .12)
+                       .to("#r9m" + j + " q", { background: TOK.muted, duration: .3 }, r92.teen + j * .12 + .6));
+P.flick(r92.teen);
+// 3 · only the teacher writes = PRIMARY (all writes); questions go to the monitors = REPLICAS (reads spread out)
+r9pop("#r9pen", r93.likhta);
+tl.fromTo("#r9board u", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: .5, stagger: .12 }, r93.likhta);
+tl.to("#r9tL", { opacity: 0, duration: .1 }, r93.primary).set("#r9tl", { textContent: "PRIMARY" }, r93.primary + .1)
+  .to("#r9tL", { opacity: 1, color: TOK.cyan, duration: .2 }, r93.primary + .1);
+r9pop("#r9wr", r93.writes);
+tl.to(".r9st", { opacity: 1, duration: .1, stagger: .04 }, r93.sawaal - .3);
+[0, 1, 2, 3, 4, 5].forEach(j => {
+  const m = j % 3, t0 = r93.sawaal + j * .09;
+  tl.to("#r9q" + j, { opacity: 1, duration: .1 }, t0)
+    .to("#r9q" + j, { x: r9MX[m] - [150, 250, 350, 430, 530, 630, 720, 820][j * 3 % 8], y: -150, duration: .45, ease: "power2.out" }, t0)
+    .to("#r9q" + j, { opacity: 0, duration: .15 }, t0 + .45);
+});
+[0, 1, 2].forEach(j => {
+  tl.to("#r9m" + j + "L span", { opacity: 0, duration: .1 }, r93.replicas + j * .08)
+    .set("#r9m" + j + "L span", { textContent: "REPLICA" }, r93.replicas + j * .08 + .1)
+    .to("#r9m" + j + "L", { color: TOK.green, duration: .2 }, r93.replicas + j * .08 + .1)
+    .to("#r9m" + j + "L span", { opacity: 1, duration: .2 }, r93.replicas + j * .08 + .1);
+  r9pop("#r9e" + j, r93.reads + j * .1);
+});
+r9pop("#r9rd", r93.reads + .2);
+r9tag("#r9tRW", r93.baant, E[2] - r93.baant + .05);
+P.glow(r93.baant, TOK.green, .8);
+tl.to("#r9rd, #r9wr", { opacity: 0, duration: .2 }, S[3]);
+// 4 · teacher changes the notes; copies 1-2 arrive fast, copy 3 is late -> a student gets the OLD page
+tl.set("#r9bv", { textContent: "NOTES v2" }, r94.badle).to("#r9bv", { color: TOK.green, duration: .2 }, r94.badle);
+tl.fromTo("#r9board", { scale: 1.06 }, { scale: 1, duration: .35 }, r94.badle);
+[0, 1].forEach(j => {
+  tl.to("#r9n" + j, { opacity: 1, duration: .1 }, r94.photo + j * .15)
+    .to("#r9n" + j, { x: r9MX[j] - 27 - 420, y: r9MY + 80 - 200, duration: .5, ease: "power2.out" }, r94.photo + j * .15)
+    .set("#r9c" + j, { opacity: 0 }, r94.photo + j * .15 + .5);
+});
+tl.to("#r9n2", { opacity: 1, duration: .1 }, r94.der)
+  .to("#r9n2", { x: (r9MX[2] - 27 - 420) * .45, y: (r9MY + 80 - 200) * .45, duration: E[3] - r94.der, ease: "none" }, r94.der);
+r9tag("#r9tLag", r94.lag, E[3] - r94.lag + .05);
+r9pop("#r9s7", r94.purana - .35);
+tl.to("#r9c2", { y: 150, x: 30, duration: .4, ease: "power2.inOut" }, r94.purana - .3);
+tl.to("#r9old", { opacity: 1, duration: .1 }, r94.purana).fromTo("#r9old", { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, r94.purana);
+tl.to("#r9c2", { background: TOK.red, duration: .2 }, r94.purana);
+P.face(r94.lag, "x", E[3] - r94.lag);
+// 5 · two fixes: read-your-writes from the primary | sync replication = wait for the copy, writes slow
+tl.to("#r9room", { opacity: .12, duration: .3 }, S[4]).to("#r9old", { opacity: 0, duration: .2 }, S[4]);
+tl.to("#r9n2", { x: r9MX[2] - 27 - 420, y: r9MY + 80 - 200, duration: .2 }, S[4]).set("#r9c2", { opacity: 0 }, S[4] + .2);
+r9pop("#r9f1", r95.abhi - .25);
+tl.to("#r9f1 .r9ar", { width: 170, duration: .4, ease: "power2.out" }, r95.primary - .2)
+  .to("#r9f1", { borderColor: TOK.green, duration: .2 }, r95.primary);
+r9pop("#r9f1 .r9ok", r95.primary + .3);
+r9pop("#r9f2", r95.sync - .2);
+tl.to("#r9hand", { rotation: 720, duration: E[4] - r95.wait, ease: "none" }, r95.wait);
+tl.to("#r9clk", { borderColor: TOK.red, duration: .2 }, r95.slow).to("#r9sl", { opacity: 1, duration: .2 }, r95.slow);
+r9shake("#r9sl", r95.slow);
+P.glow(r95.primary + .3, TOK.green, .8);
+// 6 · teacher absent -> one monitor becomes the teacher = failover
+tl.to("#r9f1, #r9f2", { opacity: 0, duration: .25 }, S[5]).to("#r9room", { opacity: 1, duration: .3 }, S[5]);
+tl.to(".r9st, #r9e0, #r9e1, #r9e2", { opacity: 0, duration: .2 }, S[5]);
+tl.to("#r9t, #r9pen", { opacity: .2, duration: .3 }, r96.absent).to("#r9tL", { opacity: 0, duration: .2 }, r96.absent);
+tl.to("#r9abs", { opacity: 1, duration: .1 }, r96.absent).fromTo("#r9abs", { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, r96.absent);
+P.face(r96.absent, "x", .9);
+tl.to("#r9t, #r9pen, #r9abs", { opacity: 0, duration: .25 }, r96.ban - .1);
+tl.to("#r9m1", { x: 170, y: -250, duration: .6, ease: "power2.inOut" }, r96.ban - .1)
+  .to("#r9n1", { x: 203, y: -30, duration: .6, ease: "power2.inOut" }, r96.ban - .1)
+  .to("#r9m1L", { x: 170, y: -250, duration: .6, ease: "power2.inOut" }, r96.ban - .1)
+  .to("#r9m1 q", { background: TOK.cyan, duration: .3 }, r96.ban + .3);
+tl.set("#r9crn", { x: 170, y: -250 }, 0);
+r9pop("#r9crn", r96.ban + .45);
+tl.to("#r9m1L span", { opacity: 0, duration: .1 }, r96.primary).set("#r9m1L span", { textContent: "PRIMARY" }, r96.primary + .1)
+  .to("#r9m1L", { color: TOK.cyan, duration: .2 }, r96.primary + .1).to("#r9m1L span", { opacity: 1, duration: .2 }, r96.primary + .1);
+tl.set("#r9pen", { left: 726 }, r96.primary - .1);
+r9pop("#r9pen", r96.primary);
+r9tag("#r9tFO", r96.failover, E[5] - r96.failover + .05);
+P.glow(r96.failover, TOK.green, .8);
+
+// ── scene recap ──
+
+tl.from("#recap .rc9", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[6] + .05);
+tl.set("#recap .ck9", { background: TOK.line, color: TOK.line }, 0);
+[38.445640000000004, 40.983160000000005, 42.5953].forEach((t, k) => {
+  tl.to("#rc9" + k + " .ck9", { background: TOK.green, color: TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc9" + k + " .ck9", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc9" + k, { borderColor: TOK.green, scale: 1.03, duration: .2 }, t).to("#rc9" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(38.446, "ok", 4.894); P.glow(42.595, TOK.green, .8);
+// CTA is a share ask: swap the kit's bookmark icon for a paper plane
+document.querySelector("#cta .c0 svg path").setAttribute("d", "M2 13L22 3l-6 22-5-9z M11 16L22 3");
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 43.54, FOLLOW_T = 47.2716;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
