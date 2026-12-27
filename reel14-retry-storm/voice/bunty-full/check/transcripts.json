@@ -1,0 +1,10 @@
+{
+ "vo01.wav": "सर्वर स्लो हुआ और सब क्लाइंट्स ने तुरंत रेट्राई किया। सर्वर गिर गया। सब सब कॉमन गलती।",
+ "vo02.wav": "इसे कहते हैं retrystorm, हर fail पे और request load double.",
+ "vo03.wav": "Fix 1, Exponential Back Off. पहली retry एक सेकंड बाद, फिर 2, फिर 4, weight बढ़ता जाए.",
+ "vo04.wav": "Fix 2. Jitter. थोड़ा random weight ताकि सब clients एक साथ ना आए.",
+ "vo05.wav": "Fix 3 Retry Limit 3-4 बार के बाद रुख जाओ और Error दिखाओ",
+ "vo06.wav": "पेमेंट जैसे काम में रीट्राय तभी सेफ जब रिक्वेस्ट आइडेम पुटेंट हो। दो बार चले असर एक बार।",
+ "vo07.wav": "इंटर्व्यू में बोलो, retry with exponential backoff, jitter, limit और idempotency key.",
+ "vo08.wav": "भेजो उस दोस को जो बैक एंड लिखता है, फॉलो करो कल, वर्टिकल वर्सिस होरिजॉन्टल स्केलिंग,"
+}

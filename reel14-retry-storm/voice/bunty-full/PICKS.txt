@@ -1,0 +1,6 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json + snapped split (split_whole_take.py).
+Whisper OK on lines 1-3, 5-8 ("वेट" -> "weight" is Whisper; line 6 "idempotent" -> "आइडेम पुटेंट" = eye-dem-potent, OK).
+Re-rolls (voice/elevenlabs/override_r{a,b}.json, takes in voice/reroll/):
+  4 = rb  [serious] tag (take 1 [confident] = 154 Hz vs 128 median -> PITCH; ra [calm] 140 Hz)   Whisper: clean, 123 Hz
+  2 = rc  [dramatic] tag (take 1 [serious]: pitch range 59 Hz = FLAT flag; rd [urgent] 55 Hz)    Whisper: clean, range 92 Hz
+Lines 2 + 4 beats: build.py F_FIX.

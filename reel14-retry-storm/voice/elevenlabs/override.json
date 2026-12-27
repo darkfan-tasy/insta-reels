@@ -1,0 +1,1 @@
+{"2": "[dramatic] इसे कहते हैं retry storm: हर fail पे और requests, load डबल।", "4": "[serious] फ़िक्स टू: jitter: थोड़ा random वेट, ताकि सब clients एक साथ ना आएँ।"}

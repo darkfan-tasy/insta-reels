@@ -1,0 +1,10 @@
+{
+ "1": "सर्वर स्लो हुआ, और सब clients ने तुरंत retry किया। सर्वर गिर गया! सबसे कॉमन गलती।",
+ "2": "इसे कहते हैं retry storm: हर fail पे और requests, load डबल।",
+ "3": "फ़िक्स वन: exponential backoff। पहली retry एक सेकंड बाद, फिर दो, फिर चार: वेट बढ़ता जाए।",
+ "4": "फ़िक्स टू: jitter: थोड़ा random वेट, ताकि सब clients एक साथ ना आएँ।",
+ "5": "फ़िक्स थ्री: retry limit: तीन चार बार के बाद रुक जाओ, और error दिखाओ।",
+ "6": "Payment जैसे काम में retry तभी safe, जब request idempotent हो: दो बार चले, असर एक बार।",
+ "7": "इंटरव्यू में बोलो: retry with exponential backoff, jitter, limit, और idempotency key।",
+ "8": "भेजो उस दोस्त को, जो backend लिखता है। फ़ॉलो करो, कल: vertical वर्सेस horizontal scaling।"
+}
