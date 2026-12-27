@@ -258,3 +258,11 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   sample01 (Byteshala) was posted (18 Dec 19:00, https://www.instagram.com/reel/DhF3dakJhWa/). Next for the agency: plan and post the other five.
 - Metricool brand 7447061 now belongs to @explainframestudio (see CLAUDE.md). @reeltohire is not connected anywhere: its numbers stop at early December.
 - Cloud environments: Studio (reels + agency), Trading (intraday), Builder (the rest). Setup scripts: jarvis repo, tools/cloud.
+
+## 27 Dec 2026 — Reel 09 (DB Replication) script drafted on the phone, waiting for Anupam's OK
+- Muse dropped; numbers now from Instagram web insights in the phone's Chrome (PLAYBOOK step 11). IG 27 Dec: 51 followers, 8 reels;
+  views LB 1,092 · Caching 1,325 · CAP 505 · Sharding 1,213 · Hashing 1,062 · Rate Limiting 1,190 · MQ 58 · CDN 189 (avg watch ~3 s, 0 follows).
+- reel09-db-replication/script.py: 8 lines, ~130 words (~48 s), classroom analogy (teacher = primary/writes, monitors with photocopies =
+  replicas/reads, late photocopy = replication lag, read-your-writes from primary or sync replication, monitor promoted = failover).
+  Share CTA ("dost ko bhejo") + next: API Gateway. voice/tags.json written. build.py scene not written yet (cloud, after voice).
+- Muse (muse.ai) separately holds its own "DB Replication" reel awaiting approval — don't post both.
