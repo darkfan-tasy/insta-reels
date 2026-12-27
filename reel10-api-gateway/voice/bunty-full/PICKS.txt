@@ -1,0 +1,5 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json + snapped split (split_whole_take.py).
+Whisper OK on lines 1, 2, 4-8 (line 5 "429" spoken "four twenty nine", Whisper writes "4.29").
+Re-rolls (voice/elevenlabs/override_r{a,b}.json, takes in voice/reroll/):
+  3 = rb  "रिसेप्शन पे आई-डी चेक" (take 1: "रिसेप्शन प्राइडी चेक"; ra: "Deception पे ID")   Whisper: clean
+Line 3 beats: build.py F_FIX from asr_words.py word stamps.

@@ -1,0 +1,10 @@
+{
+ "vo01.wav": "एप में 50 microservices, हर एक अलग से login चेक करें, chaos, fix, API gateway.",
+ "vo02.wav": "API Gateway मतलब सारी request का एक ही entry gate, जैसे office का reception,",
+ "vo03.wav": "रिसेप्शन प्राइडी चेक, ऑथेंटिकेशन, गेटवे हर रिक्वेस्ट का टोकन चेक करता है।",
+ "vo04.wav": "फिर सही department भेजना, routing, slash orders गया order service, slash pay गया payment.",
+ "vo05.wav": "कोई बार-बार आ रहा, रेट लिमिटिंग भी यहीं, लिमिट क्रॉस तो 4.29,",
+ "vo06.wav": "पर सब एक gate से, तो gate down मतलब sub down. इसलिए gateway की multiple copies load balancer के पीछे.",
+ "vo07.wav": "इंटर्वियू में बोलो, API Gateway मतलब सिंगल एंट्री, ओथ, राउटिंग, रेट लिमिट एक जगा.",
+ "vo08.wav": "ये रील उस दोस्त को भेजो जो माइक्रो सर्विसेस पढ़ रहा है। फॉलो करो, कल डेटा बेस इंडेक्सिंग।"
+}

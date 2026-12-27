@@ -1,0 +1,15 @@
+[urgent] ऐप में पचास microservices। हर एक अलग से लॉगिन चेक करे? केऑस! फ़िक्स: API Gateway।
+
+[curious] API Gateway मतलब सारी requests का एक ही एंट्री गेट। जैसे ऑफ़िस का रिसेप्शन।
+
+[confident] रिसेप्शन पे आईडी चेक: authentication। गेटवे हर request का टोकन चेक करता है।
+
+[confident] फिर सही डिपार्टमेंट भेजना: routing। स्लैश orders गया order service, स्लैश pay गया payment।
+
+[serious] कोई बार बार आ रहा? Rate limiting भी यहीं: लिमिट क्रॉस, तो फ़ोर ट्वेंटी नाइन।
+
+[concerned] पर सब एक गेट से, तो गेट डाउन मतलब सब डाउन। इसलिए गेटवे की मल्टिपल कॉपीज़, load balancer के पीछे।
+
+[confident] इंटरव्यू में बोलो: API Gateway मतलब सिंगल एंट्री, ऑथ, routing, rate limit, एक जगह।
+
+[warmly] ये रील उस दोस्त को भेजो, जो microservices पढ़ रहा है। फ़ॉलो करो, कल: Database Indexing।

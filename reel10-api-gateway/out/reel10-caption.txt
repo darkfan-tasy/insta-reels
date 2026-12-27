@@ -1,0 +1,16 @@
+API Gateway kya hai? Hinglish mein, 47 seconds | System Design Interview 🎯
+
+Office ki reception, isi analogy se poora concept:
+✅ API Gateway = saari requests ka ek hi entry gate
+✅ Authentication: har request ka token check
+✅ Routing: /orders -> order service, /pay -> payment service
+✅ Rate limiting: limit cross toh 429
+✅ Gate down = sab down, isliye gateway ki multiple copies load balancer ke peeche
++ interview mein bolne wala 1-line answer
+
+📤 Ye reel us dost ko bhejo jo microservices padh raha hai.
+Follow @reeltohire, roz ek system design concept. Next: Database Indexing.
+
+Tumhare project mein gateway kaunsa hai: Nginx, Kong ya cloud wala? 👇
+
+#systemdesign #apigateway #microservices #codinginterview #techhindi
