@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>SQL vs NoSQL in 45 seconds — @reeltohire</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:104px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:500px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+.r12grid { position:absolute; border-radius:18px; background:#13213D; border:5px solid #38BDF8; overflow:hidden; }
+.r12grid div { display:flex; border-bottom:3px solid #27406B; }
+.r12grid div span { flex:1; height:44px; border-right:3px solid #27406B; font-size:24px; font-weight:700; color:#EEF2F7;
+  display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+.r12grid div:first-child span { background:#27406B; color:#38BDF8; font-weight:800; }
+.r12doc { position:absolute; border-radius:16px; background:#13213D; border:4px solid #EEF2F7; padding:10px 16px; box-sizing:border-box;
+  font-family:"DejaVu Sans Mono",monospace; font-size:24px; line-height:1.45; color:#EEF2F7; white-space:pre; }
+.r12doc b { color:#38BDF8; font-weight:700; }
+
+#h12vs { position:absolute; left:470px; top:730px; width:140px; height:140px; border-radius:50%; background:#EEF2F7; color:#0A1222;
+  font-family:"Unbounded",sans-serif; font-size:52px; font-weight:900; display:flex; align-items:center; justify-content:center; z-index:4; }
+#h12mig { position:absolute; left:170px; top:960px; width:700px; height:70px; z-index:3; }
+#h12mig i { position:absolute; left:0; right:30px; top:26px; height:18px; border-radius:9px; background:#38BDF8; }
+#h12mig i::after { content:""; position:absolute; right:-34px; top:-17px; border-left:36px solid #38BDF8; border-top:26px solid transparent; border-bottom:26px solid transparent; }
+#h12mig span { position:absolute; left:0; right:0; top:-34px; text-align:center; font-size:28px; font-weight:800; letter-spacing:.12em; color:#8FA3C7; }
+#h12crk { position:absolute; left:500px; top:965px; width:16px; height:60px; background:#0A1222; transform:skewX(-25deg); opacity:0; z-index:4; }
+#h12dard { position:absolute; left:610px; top:880px; width:300px; font-size:60px; padding:8px 0; transform:rotate(-8deg); z-index:6; font-family:"Unbounded",sans-serif; font-weight:900; color:#fff; background:#F43F5E; border-radius:16px; text-align:center; opacity:0; box-shadow:0 14px 40px rgba(244,63,94,.4); }
+
+
+#r12box { position:absolute; left:0; top:450px; width:1080px; height:650px; }
+#r12s2, #r12s3, #r12s4, #r12s5, #r12s6 { position:absolute; inset:0; opacity:0; }
+#r12pb, #r12us { opacity:0; }
+#r12jn { fill:none; stroke:#22C55E; stroke-width:8; stroke-linecap:round; stroke-dasharray:80; stroke-dashoffset:80; }
+#r12pbL { position:absolute; left:70px; top:390px; width:560px; text-align:center; font-family:"Unbounded",sans-serif; font-size:44px; font-weight:900;
+  color:#0A1222; background:#EEF2F7; border-radius:16px; padding:10px 0; opacity:0; }
+#r12jL { position:absolute; left:690px; top:300px; width:250px; text-align:center; font-size:34px; font-weight:800; color:#0A1222;
+  background:#22C55E; border-radius:999px; padding:6px 0; opacity:0; }
+.r12ac { position:absolute; top:170px; width:340px; height:200px; border-radius:26px; background:#13213D; border:5px solid #38BDF8; }
+#r12A { left:70px; } #r12B { left:600px; }
+.r12ac small { position:absolute; left:0; right:0; top:26px; text-align:center; font-size:28px; font-weight:800; letter-spacing:.1em; color:#8FA3C7; }
+.r12ac b { position:absolute; left:0; right:0; top:84px; text-align:center; font-family:"Unbounded",sans-serif; font-size:54px; font-weight:900; color:#EEF2F7; }
+#r12coin { position:absolute; left:160px; top:400px; width:160px; height:70px; border-radius:35px; background:#F5B942; color:#0A1222;
+  font-size:32px; font-weight:900; display:flex; align-items:center; justify-content:center; opacity:0; z-index:4; }
+#r12ok { position:absolute; left:470px; top:220px; width:100px; height:100px; border-radius:50%; background:#22C55E; color:#0A1222; font-size:60px;
+  display:flex; align-items:center; justify-content:center; opacity:0; }
+#r12no { position:absolute; left:340px; top:490px; width:380px; font-size:46px; padding:8px 0; transform:rotate(-5deg); font-family:"Unbounded",sans-serif; font-weight:900; color:#fff; background:#F43F5E; border-radius:16px; text-align:center; opacity:0; box-shadow:0 14px 40px rgba(244,63,94,.4); }
+#r12kv { position:absolute; left:540px; top:400px; width:400px; height:100px; border-radius:20px; background:#13213D; border:4px solid #38BDF8;
+  display:flex; align-items:center; justify-content:center; gap:14px; font-family:"DejaVu Sans Mono",monospace; font-size:30px; color:#EEF2F7; opacity:0; }
+#r12kv b { font-weight:700; } #r12kv .ico { width:34px; height:34px; color:#38BDF8; }
+#r12d1, #r12d2, #r12d3 { opacity:0; }
+#r12dy { position:absolute; left:90px; top:560px; width:850px; text-align:center; font-family:"Unbounded",sans-serif; font-size:40px; font-weight:900;
+  color:#0A1222; background:#EEF2F7; border-radius:16px; padding:8px 0; opacity:0; }
+.r12sv { position:absolute; top:340px; width:180px; height:250px; border-radius:20px; background:#13213D; border:5px solid #38BDF8; opacity:0; }
+.r12sv i { display:block; margin:22px 20px 0; height:34px; border-radius:8px; background:#27406B; }
+.r12sv span { position:absolute; left:0; right:0; bottom:18px; text-align:center; font-size:24px; font-weight:800; color:#EEF2F7; }
+.r12tr { position:absolute; top:90px; width:24px; height:24px; border-radius:50%; background:#38BDF8; opacity:0; }
+.r12bk { position:absolute; top:90px; width:420px; height:520px; border-radius:30px; background:#13213D; border:6px solid #38BDF8; }
+#r12bS { left:70px; } #r12bN { left:540px; border-color:#EEF2F7; }
+.r12bk h5 { position:absolute; left:0; right:0; top:26px; text-align:center; font-family:"Unbounded",sans-serif; font-size:50px; font-weight:900; color:#38BDF8; }
+#r12bN h5 { color:#EEF2F7; }
+.r12bk p { position:absolute; left:0; right:0; top:100px; text-align:center; font-size:30px; font-weight:700; color:#8FA3C7; }
+.r12ch { position:absolute; width:340px; text-align:center; font-size:38px; font-weight:800; padding:14px 0; border-radius:18px; background:#38BDF8;
+  color:#0A1222; opacity:0; }
+.r12ch.n { background:#EEF2F7; }
+.r12tg { position:absolute; left:90px; width:820px; top:0px; text-align:center; font-size:36px; font-weight:800; color:#0A1222;
+  background:#22C55E; border-radius:14px; padding:8px 0; opacity:0; z-index:8; }
+
+#recap .rc12 { position:absolute; left:80px; right:130px; height:140px; display:flex; align-items:center; gap:26px; padding:0 30px;
+  font-size:40px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .ck12 { flex:none; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:800; }
+#recap .ck12 .ico { color:inherit; }
+#rc120 { top:520px; } #rc121 { top:700px; } #rc122 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.62" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="45.62" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="4.716" data-track-index="1">
+<div class="r12grid" id="h12t" style="left:80px;top:650px;width:360px;"><div><span>id</span><span>name</span><span>city</span></div><div><span>1</span><span>Asha</span><span>Pune</span></div><div><span>2</span><span>Ravi</span><span>Delhi</span></div><div><span>3</span><span>Neha</span><span>Goa</span></div></div><div class="r12doc" id="h12d1" style="left:640px;top:630px;width:300px;">{"<b>id</b>": 7,
+ "<b>tags</b>": [..]}</div><div class="r12doc" id="h12d2" style="left:660px;top:760px;width:280px;">{"<b>name</b>": "Ravi"}</div><div class="r12doc" id="h12d3" style="left:620px;top:860px;width:320px;">{"<b>likes</b>": 42,
+ "<b>photo</b>": ".."}</div><div id="h12vs">VS</div><div id="h12mig"><i></i><span>MIGRATION</span></div><div id="h12crk"></div><div id="h12dard">DARD!</div>
+        <div class="k2 disp">SQL vs<br/><span class="hl">NoSQL</span></div>
+        <div class="k3">40 SEC MEIN CLEAR</div>
+      </div>
+      <div id="r12main" class="clip scene" data-start="4.716" data-duration="29.278" data-track-index="2">
+<div id="r12box">
+<div id="r12s2">
+  <div class="r12grid" id="r12pb" style="left:70px;top:90px;width:560px;"><div><span>DATE</span><span>DETAIL</span><span>AMOUNT</span></div><div><span>01 Dec</span><span>Salary</span><span>+50,000</span></div><div><span>03 Dec</span><span>Rent</span><span>-15,000</span></div><div><span>07 Dec</span><span>UPI</span><span>-450</span></div><div><span>09 Dec</span><span>ATM</span><span>-2,000</span></div></div>
+  <div class="r12grid" id="r12us" style="left:690px;top:120px;width:250px;"><div><span>id</span><span>name</span></div><div><span>1</span><span>Asha</span></div><div><span>2</span><span>Ravi</span></div></div>
+  <svg width="1080" height="650" viewBox="0 0 1080 650" style="position:absolute;left:0;top:0"><path id="r12jn" d="M630,200 C660,200 660,190 690,190"/></svg>
+  <div id="r12pbL">PASSBOOK</div><div id="r12jL">JOIN</div>
+</div>
+<div id="r12s3">
+  <div class="r12ac" id="r12A"><small>ACCOUNT A</small><b id="r12Ab">Rs 1,000</b></div>
+  <div class="r12ac" id="r12B"><small>ACCOUNT B</small><b id="r12Bb">Rs 0</b></div>
+  <div id="r12coin">Rs 500</div><div id="r12ok"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="r12no">ROLLBACK</div>
+</div>
+<div id="r12s4">
+  <div class="r12doc" id="r12d1" style="left:90px;top:110px;width:330px;">{"<b>name</b>": "Asha",
+ "<b>city</b>": "Pune"}</div>
+  <div class="r12doc" id="r12d2" style="left:470px;top:90px;width:420px;">{"<b>name</b>": "Ravi",
+ "<b>tags</b>": ["dev", "gym"],
+ "<b>pets</b>": 2}</div>
+  <div class="r12doc" id="r12d3" style="left:140px;top:330px;width:360px;">{"<b>id</b>": 7,
+ "<b>photo</b>": "a.jpg",
+ "<b>likes</b>": 42}</div>
+  <div id="r12kv"><b>user:7</b><span><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>"online"</b></div>
+  <div id="r12dy">DIARY: HAR PAGE ALAG</div>
+</div>
+<div id="r12s5"><div class="r12sv" id="r12sv0" style="left:110px"><i></i><i></i><i></i><span>SERVER 1</span></div><div class="r12sv" id="r12sv1" style="left:325px"><i></i><i></i><i></i><span>SERVER 2</span></div><div class="r12sv" id="r12sv2" style="left:540px"><i></i><i></i><i></i><span>SERVER 3</span></div><div class="r12sv" id="r12sv3" style="left:755px"><i></i><i></i><i></i><span>SERVER 4</span></div>
+  <div class="r12tr" id="r12tr0" style="left:140px"></div><div class="r12tr" id="r12tr1" style="left:240px"></div><div class="r12tr" id="r12tr2" style="left:340px"></div><div class="r12tr" id="r12tr3" style="left:440px"></div><div class="r12tr" id="r12tr4" style="left:540px"></div><div class="r12tr" id="r12tr5" style="left:640px"></div><div class="r12tr" id="r12tr6" style="left:740px"></div><div class="r12tr" id="r12tr7" style="left:840px"></div><div class="r12tr" id="r12tr8" style="left:140px"></div><div class="r12tr" id="r12tr9" style="left:240px"></div><div class="r12tr" id="r12tr10" style="left:340px"></div><div class="r12tr" id="r12tr11" style="left:440px"></div><div class="r12tr" id="r12tr12" style="left:540px"></div><div class="r12tr" id="r12tr13" style="left:640px"></div><div class="r12tr" id="r12tr14" style="left:740px"></div><div class="r12tr" id="r12tr15" style="left:840px"></div>
+</div>
+<div id="r12s6">
+  <div class="r12bk" id="r12bS"><h5>SQL</h5><p>strict data</p></div><div class="r12bk" id="r12bN"><h5>NoSQL</h5><p>flexible, huge</p></div>
+  <div class="r12ch" id="r12cPay" style="left:110px;top:300px">Payments</div><div class="r12ch" id="r12cOrd" style="left:110px;top:400px">Orders</div>
+  <div class="r12ch n" id="r12cFeed" style="left:600px;top:280px">Feed</div><div class="r12ch n" id="r12cLogs" style="left:600px;top:370px">Logs</div>
+  <div class="r12ch n" id="r12cCat" style="left:600px;top:460px">Catalog</div>
+</div>
+<div class="r12tg" id="r12tSql">TABLES · FIXED COLUMNS · JOINS</div><div class="r12tg" id="r12tAcid">ACID: POORA YA KUCH NAHI</div>
+<div class="r12tg" id="r12tNo">DOCUMENTS · KEY-VALUE</div><div class="r12tg" id="r12tScale">SCALE OUT: BAHUT SAARE SERVERS</div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="33.994" data-duration="5.557" data-track-index="2">
+<div class="rc12" id="rc120"><span class="ck12"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Choice = data + <span class="hl">access pattern</span></span></div>
+<div class="rc12" id="rc121"><span class="ck12"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Trend se nahi</span></div>
+<div class="rc12" id="rc122"><span class="ck12"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Aksar <span class="hl">SQL + NoSQL</span> saath</span></div>
+      </div>
+      <div id="cta" class="clip scene" data-start="39.551" data-duration="6.069" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>DOST KO BHEJO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Kal: <span class="hl">WebSockets vs Polling</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="4.716" data-duration="6.410" data-track-index="3"><h2>SQL</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="11.126" data-duration="4.793" data-track-index="3"><h2>ACID</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="15.919" data-duration="5.377" data-track-index="3"><h2>NoSQL</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="21.296" data-duration="4.884" data-track-index="3"><h2>Scale out</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="26.18" data-duration="7.814" data-track-index="3"><h2>Kab kya</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="33.994" data-duration="5.557" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="1.295" data-track-index="4"><p><span class="hl">SQL</span> ya <span class="hl">NoSQL</span>?</p></div>
+      <div class="clip cap" id="cap1_1" data-start="1.295" data-duration="2.079" data-track-index="4"><p>Galat choose kiya toh <span class="hl g">migration ka dard</span>.</p></div>
+      <div class="clip cap" id="cap1_2" data-start="3.373" data-duration="1.343" data-track-index="4"><p>40 second mein clear.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="4.716" data-duration="1.250" data-track-index="4"><p>SQL matlab <span class="hl">tables</span>,</p></div>
+      <div class="clip cap" id="cap2_1" data-start="5.966" data-duration="1.666" data-track-index="4"><p>fixed columns, aur <span class="hl">joins</span>.</p></div>
+      <div class="clip cap" id="cap2_2" data-start="7.632" data-duration="3.494" data-track-index="4"><p>Jaise bank ki <span class="hl g">passbook</span>: har entry same format.</p></div>
+      <div class="clip cap" id="cap3_0" data-start="11.126" data-duration="1.256" data-track-index="4"><p>Aur <span class="hl">ACID transactions</span>: paisa ek account se gaya,</p></div>
+      <div class="clip cap" id="cap3_1" data-start="12.382" data-duration="3.537" data-track-index="4"><p>toh dusre mein aayega, <span class="hl g">ya kuch nahi</span>.</p></div>
+      <div class="clip cap" id="cap4_0" data-start="15.919" data-duration="2.572" data-track-index="4"><p>NoSQL matlab flexible data: <span class="hl">documents</span>,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="18.491" data-duration="2.805" data-track-index="4"><p>key-value. Jaise <span class="hl g">diary</span>: har page alag.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="21.296" data-duration="0.855" data-track-index="4"><p>Aur ye <span class="hl">scale out</span> ke liye bana</p></div>
+      <div class="clip cap" id="cap5_1" data-start="22.151" data-duration="1.003" data-track-index="4"><p>hai: data bahut saare servers pe,</p></div>
+      <div class="clip cap" id="cap5_2" data-start="23.154" data-duration="3.026" data-track-index="4"><p><span class="hl g">huge traffic</span>.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="26.180" data-duration="2.317" data-track-index="4"><p>Payments, orders jaisa strict data = <span class="hl">SQL</span>.</p></div>
+      <div class="clip cap" id="cap6_1" data-start="28.497" data-duration="4.102" data-track-index="4"><p>Feed, logs, catalog jaisa flexible,</p></div>
+      <div class="clip cap" id="cap6_2" data-start="32.598" data-duration="1.396" data-track-index="4"><p>huge data = <span class="hl g">NoSQL</span>.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="33.994" data-duration="1.770" data-track-index="4"><p>Interview mein bolo: choice data</p></div>
+      <div class="clip cap" id="cap7_1" data-start="35.764" data-duration="1.770" data-track-index="4"><p>aur access pattern se hoti hai,</p></div>
+      <div class="clip cap" id="cap7_2" data-start="37.535" data-duration="2.016" data-track-index="4"><p><span class="hl g">trend se nahi</span>. Aksar dono saath.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="39.551" data-duration="2.648" data-track-index="4"><p><span class="hl">Bhejo</span> us dost ko jo ye confuse karta hai.</p></div>
+      <div class="clip cap" id="cap8_1" data-start="42.199" data-duration="3.421" data-track-index="4"><p>Follow karo, kal: <span class="hl">WebSockets vs Polling</span>.</p></div>
+      <audio id="vo1" class="clip" src="voice/bunty-full/_tight/vo01.wav" data-start="0.25" data-duration="4.166" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="voice/bunty-full/_tight/vo02.wav" data-start="4.716" data-duration="6.110" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="voice/bunty-full/_tight/vo03.wav" data-start="11.126" data-duration="4.493" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="voice/bunty-full/_tight/vo04.wav" data-start="15.919" data-duration="5.077" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="voice/bunty-full/_tight/vo05.wav" data-start="21.296" data-duration="4.584" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="voice/bunty-full/_tight/vo06.wav" data-start="26.18" data-duration="7.514" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="voice/bunty-full/_tight/vo07.wav" data-start="33.994" data-duration="5.256" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="voice/bunty-full/_tight/vo08.wav" data-start="39.551" data-duration="5.168" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="audio/sfx-bunty-full.wav" data-start="0" data-duration="45.62" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 4.716, 11.126, 15.919, 21.296, 26.18, 33.994, 39.551], E = [4.716, 11.126, 15.919, 21.296, 26.18, 33.994, 39.551, 45.62], V = [0.25, 4.716, 11.126, 15.919, 21.296, 26.18, 33.994, 39.551], TOTAL = 45.62;
+      const D = [4.166, 6.11, 4.493, 5.077, 4.584, 7.514, 5.256, 5.168];          // voice length per line
+      const PZ = [[1.295, 3.373], [5.02, 6.389, 8.005, 9.227, 9.484], [12.382, 14.889], [17.884, 19.414, 20.215], [23.154], [26.443, 28.497, 29.3, 29.391, 32.598], [34.242, 35.169, 37.382, 38.213, 39.157], [39.835, 42.16, 43.077]];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 60, "y": 1010, "scale": 0.28};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+function r12tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r12pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r12shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+function r12stamp(sel, t) { tl.to(sel, { opacity: 1, duration: .1 }, t).fromTo(sel, { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, t); }
+
+P.face(0, "q", E[0] - .6);
+tl.fromTo("#h12vs", { scale: .6, rotation: -20 }, { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)" }, 0);
+tl.fromTo("#h12mig i", { scaleX: .2, transformOrigin: "0 50%" }, { scaleX: 1, duration: .6, ease: "power2.out" }, .05);
+tl.to("#h12mig i", { background: TOK.red, duration: .2 }, 1.100 - .2);
+tl.set("#h12mig i", { className: "" }, 0);
+tl.to("#h12crk", { opacity: 1, duration: .05 }, 1.100);
+r12shake("#h12mig", 1.100);
+r12stamp("#h12dard", 1.100 + .15);
+tl.fromTo("#h12t", { rotation: 0 }, { rotation: -3, duration: .2, yoyo: true, repeat: 3 }, 1.100);
+r12shake("#h12dard", 2.920); P.shake(2.920);
+tl.to("#h12dard", { opacity: 0, duration: .2 }, 3.529 - .1);
+tl.fromTo("#h12vs", { scale: 1.15 }, { scale: 1, duration: .35, ease: "back.out(2)" }, 3.529);
+
+
+// ── scene r12main ──
+const r122 = {"tables": 5.217, "fixed": 5.962, "joins": 6.971, "passbook": 8.59, "entry": 9.641}, r123 = {"acid": 11.207, "paisa": 12.389, "dusre": 13.984, "kuch": 15.179}, r124 = {"flexible": 16.706, "docs": 17.594, "kv": 18.508, "diary": 19.717, "alag": 20.823}, r125 = {"scale": 21.621, "servers": 24.244, "traffic": 25.412}, r126 = {"payments": 26.18, "orders": 26.556, "sql": 27.923, "feed": 29.321, "logs": 29.817, "catalog": 30.29, "nosql": 32.507};
+
+function r12tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r12pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r12shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+function r12stamp(sel, t) { tl.to(sel, { opacity: 1, duration: .1 }, t).fromTo(sel, { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, t); }
+
+// 2 · SQL = tables, fixed columns, joins; like a bank passbook (every entry the same format)
+tl.to("#r12s2", { opacity: 1, duration: .2 }, S[1]);
+r12pop("#r12pb", r122.tables - .1);
+tl.from("#r12pb div", { opacity: 0, x: -30, duration: .25, stagger: .08 }, r122.tables);
+tl.fromTo("#r12pb div:first-child span", { background: TOK.line }, { background: TOK.cyan, color: TOK.navy900, duration: .2, yoyo: true, repeat: 1 }, r122.fixed);
+r12pop("#r12us", r122.joins - .15); tl.to("#r12jn", { strokeDashoffset: 0, duration: .3 }, r122.joins); r12pop("#r12jL", r122.joins + .1);
+r12tag("#r12tSql", r122.tables, r122.passbook - r122.tables - .1);
+r12pop("#r12pbL", r122.passbook);
+tl.fromTo("#r12pb div:not(:first-child)", { background: "rgba(0,0,0,0)" }, { background: "rgba(56,189,248,.22)", duration: .15, stagger: .12 }, r122.entry);
+tl.to("#r12s2", { opacity: 0, duration: .25 }, S[2]);
+// 3 · ACID: money leaves A -> arrives in B, or nothing happens (rollback)
+tl.to("#r12s3", { opacity: 1, duration: .2 }, S[2] + .05);
+tl.from(".r12ac", { scale: .5, opacity: 0, duration: .35, stagger: .12, ease: "back.out(2.5)" }, S[2] + .05);
+r12tag("#r12tAcid", r123.acid, E[2] - r123.acid - .1);
+tl.to("#r12coin", { opacity: 1, duration: .1 }, r123.paisa).set("#r12Ab", { textContent: "Rs 500" }, r123.paisa)
+  .to("#r12coin", { x: 530, duration: r123.dusre - r123.paisa + .2, ease: "power2.inOut" }, r123.paisa)
+  .set("#r12Bb", { textContent: "Rs 500" }, r123.dusre + .2).to("#r12coin", { opacity: 0, duration: .15 }, r123.dusre + .2);
+r12pop("#r12ok", r123.dusre + .2); tl.to("#r12B", { borderColor: TOK.green, duration: .2 }, r123.dusre + .2);
+// failure case: the transfer breaks midway -> both balances roll back
+tl.to("#r12ok", { opacity: 0, duration: .15 }, r123.kuch - .35).set("#r12Ab", { textContent: "Rs 1,000" }, r123.kuch - .35).set("#r12Bb", { textContent: "Rs 0" }, r123.kuch - .35)
+  .to("#r12B", { borderColor: TOK.cyan, duration: .1 }, r123.kuch - .35)
+  .set("#r12coin", { x: 0 }, r123.kuch - .35).to("#r12coin", { opacity: 1, duration: .1 }, r123.kuch - .3)
+  .to("#r12coin", { x: 250, duration: .3, ease: "power1.in" }, r123.kuch - .3).to("#r12coin", { background: TOK.red, rotation: 25, y: 30, duration: .2 }, r123.kuch);
+r12stamp("#r12no", r123.kuch); r12shake(".r12ac", r123.kuch);
+tl.to("#r12coin", { x: 0, y: 0, rotation: 0, opacity: 0, duration: .4 }, r123.kuch + .35);
+P.face(r123.kuch, "x", .8);
+tl.to("#r12s3", { opacity: 0, duration: .25 }, S[3]);
+// 4 · NoSQL = flexible documents / key-value; like a diary, every page different
+tl.to("#r12s4", { opacity: 1, duration: .2 }, S[3]);
+tl.to("#r12d1", { opacity: 1, duration: .2 }, r124.flexible).fromTo("#r12d1", { y: 30 }, { y: 0, duration: .3 }, r124.flexible);
+tl.to("#r12d2", { opacity: 1, duration: .2 }, r124.docs).fromTo("#r12d2", { y: 30 }, { y: 0, duration: .3 }, r124.docs);
+tl.to("#r12d3", { opacity: 1, duration: .2 }, r124.docs + .25).fromTo("#r12d3", { y: 30 }, { y: 0, duration: .3 }, r124.docs + .25);
+r12pop("#r12kv", r124.kv);
+r12tag("#r12tNo", r124.docs, E[3] - r124.docs - .1);
+r12pop("#r12dy", r124.diary);
+tl.fromTo(".r12doc", { rotation: 0 }, { rotation: (i) => [-3, 2, -2][i % 3], duration: .3 }, r124.alag);
+tl.to("#r12s4", { opacity: 0, duration: .25 }, S[4]);
+// 5 · built to scale out: data over many servers, huge traffic spread
+tl.to("#r12s5", { opacity: 1, duration: .2 }, S[4]);
+r12tag("#r12tScale", r125.scale, E[4] - r125.scale - .1);
+tl.to(".r12sv", { opacity: 1, duration: .2, stagger: .1 }, r125.scale + .1).from(".r12sv", { y: 40, duration: .3, stagger: .1 }, r125.scale + .1);
+tl.from(".r12sv i", { scaleX: 0, transformOrigin: "0 50%", duration: .2, stagger: .04 }, r125.servers);
+for (let c = 0; c < 3; c++) [...Array(16).keys()].forEach(j => {
+  const t0 = r125.traffic - .3 + c * .5 + (j % 8) * .04, tx = 110 + (j % 4) * 215 + 78 - (140 + (j % 8) * 100);
+  tl.fromTo("#r12tr" + j, { opacity: 1, x: 0, y: 0 }, { x: tx, y: 250, duration: .45, ease: "power2.in" }, t0).to("#r12tr" + j, { opacity: 0, duration: .05 }, t0 + .45);
+});
+tl.to(".r12sv", { borderColor: TOK.green, duration: .2 }, r125.traffic + .3);
+P.glow(r125.traffic + .3, TOK.green, .8);
+tl.to("#r12s5", { opacity: 0, duration: .25 }, S[5]);
+// 6 · strict (payments, orders) = SQL; flexible + huge (feed, logs, catalog) = NoSQL
+tl.to("#r12s6", { opacity: 1, duration: .2 }, S[5]);
+tl.from(".r12bk", { scale: .6, opacity: 0, duration: .35, stagger: .12, ease: "back.out(2)" }, S[5] + .05);
+[["#r12cPay", "payments"], ["#r12cOrd", "orders"], ["#r12cFeed", "feed"], ["#r12cLogs", "logs"], ["#r12cCat", "catalog"]].forEach(([s, w]) => {
+  tl.to(s, { opacity: 1, duration: .1 }, r126[w]).fromTo(s, { y: -80 }, { y: 0, duration: .4, ease: "bounce.out" }, r126[w]);
+});
+tl.to("#r12bS", { borderColor: TOK.green, duration: .2 }, r126.sql).fromTo("#r12bS", { scale: 1.05 }, { scale: 1, duration: .3 }, r126.sql);
+tl.to("#r12bN", { borderColor: TOK.green, duration: .2 }, r126.nosql).fromTo("#r12bN", { scale: 1.05 }, { scale: 1, duration: .3 }, r126.nosql);
+
+// ── scene recap ──
+
+tl.from("#recap .rc12", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[6] + .05);
+tl.set("#recap .ck12", { background: TOK.line, color: TOK.line }, 0);
+[35.909744, 37.313096, 38.684912000000004].forEach((t, k) => {
+  tl.to("#rc12" + k + " .ck12", { background: TOK.green, color: TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc12" + k + " .ck12", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc12" + k, { borderColor: TOK.green, scale: 1.03, duration: .2 }, t).to("#rc12" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(35.910, "ok", 3.541); P.glow(38.685, TOK.green, .8);
+document.querySelector("#cta .c0 svg path").setAttribute("d", "M2 13L22 3l-6 22-5-9z M11 16L22 3");
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 39.651, FOLLOW_T = 42.145336;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

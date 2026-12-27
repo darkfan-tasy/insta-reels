@@ -1,0 +1,10 @@
+{
+ "vo01.wav": "गलत चूस किया तो माइग्रेशन का दर्द. 40 सेकंड में क्लियर.",
+ "vo02.wav": "SQL मतलब tables, fixed columns और joins. जैसे bank की passbook, हर entry same format.",
+ "vo03.wav": "और asset transactions, पैसा एक account से गया तो दूसरे में आएगा या कुछ नहीं.",
+ "vo04.wav": "NoSQL मतलब flexible data, documents, key value, जैसे diary, हर page अलग.",
+ "vo05.wav": "और ये स्केल आउट के लिए बना है डेटा बहुत सारे सर्वर्स पे हुज ट्राफिक।",
+ "vo06.wav": "Payments, orders जैसा strict data, मतलब SQL. Feed, logs, catalog जैसा flexible, huge data, मतलब NoSQL.",
+ "vo07.wav": "इंटर्वियू में बोलो, चॉइस डेटा और एक्सेस पैटर्न से होती है, ट्रेंड से नहीं, अक्सर दोनों साथ.",
+ "vo08.wav": "भेजो उस दोस्त को जो ये कनफ्यूज करता है फॉलो करो कल वेब सॉकेट्स वर्सिस पोलिंग"
+}

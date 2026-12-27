@@ -1,0 +1,15 @@
+[urgent] SQL या NoSQL? ग़लत चूज़ किया, तो migration का दर्द। चालीस सेकंड में क्लियर।
+
+[confident] SQL मतलब टेबल्स, fixed columns, और joins। जैसे बैंक की पासबुक: हर एंट्री same फ़ॉर्मेट।
+
+[serious] और एसिड ट्रांज़ैक्शन्स: पैसा एक अकाउंट से गया, तो दूसरे में आएगा, या कुछ नहीं।
+
+[curious] NoSQL मतलब flexible डेटा: documents, key-value। जैसे डायरी: हर पेज अलग।
+
+[excited] और ये scale out के लिए बना है: डेटा बहुत सारे सर्वर्स पे, huge ट्रैफ़िक।
+
+[confident] Payments, orders जैसा strict डेटा, मतलब SQL। Feed, logs, catalog जैसा flexible, huge डेटा, मतलब NoSQL।
+
+[confident] इंटरव्यू में बोलो: choice डेटा और access pattern से होती है, ट्रेंड से नहीं। अक्सर दोनों साथ।
+
+[warmly] भेजो उस दोस्त को, जो ये कन्फ़्यूज़ करता है। फ़ॉलो करो, कल: WebSockets वर्सेस Polling।

@@ -1,0 +1,6 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json + snapped split (split_whole_take.py).
+All 8 lines from take 1 (no re-roll picked).
+Whisper: lines 2, 4-8 clean. Line 1: Hindi mode drops "SQL या NoSQL?", English mode hears "SQL or NoSQL?" -> OK.
+Line 3 "ACID": Whisper writes "asset" in take 1 and in both re-rolls (ra Roman "ACID", rb "ऐसिड"). Control take
+"नींबू में एसिड होता है" also came back "asset" -> Whisper mishears Bunty's Indian "acid"; kept take 1 (pitch 120 Hz,
+closest to the median; ra 122, rb 140). Flag for Anupam's ear.
