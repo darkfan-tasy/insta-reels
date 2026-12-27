@@ -23,7 +23,7 @@ ElevenLabs: `ELEVENLABS_API_KEY=injected-by-proxy` is a placeholder — the envi
 | 8 | **Send to Anupam** | Send `out/reel08.mp4` (+ cover png + caption txt) to him as files in the chat — he saves them on the phone and posts. To judge the voice alone: `ffmpeg -i out/reel08.mp4 -vn -b:a 128k out/reel08-voice.mp3` and send that |
 | 9 | **Save to Drive** (permanent storage) | `python3 template/drive_put.py put reel08-cdn/out/reel08.mp4 reel08-cdn/out/reel08-cover.png reel08-cdn/out/reel08-caption.txt --dest reel08-cdn` and `python3 template/drive_put.py put reel08-cdn/voice/bunty-full --dest reel08-cdn/voice` → My Drive/Reel to Hire/reel08-cdn/ (any size, resumable, md5-skips repeats). Restore later: `drive_put.py pull` / `ls` |
 | 10 | Commit + close out | `git add -f reel08-cdn/voice/bunty-full/vo??.wav` (picked lines, so a later session can rebuild without Drive), commit script/build/index/json, update HANDOFF.md, push |
-| 11 | Measure | Metricool connector (claude.ai connector "Metricool Social Media Management") at +24 h / +7 d → METRICS.md (step 10 below) |
+| 11 | Measure | ON THE PHONE (since 27 Dec): Instagram web in the phone's Chrome (jarvis-browser, logged in as @reeltohire): profile /reeltohire/reels/ → reel → "View Insights" (/insights/media/<id>/) gives views, viewers, avg watch, likes, comments, saves, shares, follows, follower/non-follower split → METRICS.md at +24 h / +7 d. Metricool brand 7447061 is NOT @reeltohire any more |
 
 Drive login: env var `GDRIVE_OAUTH_JSON` on the "reels" environment (same value as intraday-system; scope drive.file, so the
 script only sees the "Reel to Hire" folder it created). `python3 template/drive_put.py check` → "Drive OK". If it says the
