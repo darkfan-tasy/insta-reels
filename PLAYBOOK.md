@@ -229,3 +229,8 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
   (host allowed on "reels") and sha256 them against out/reelNN.mp4 + cover. Reel 08: all three identical (3 Dec).
 - R08: Metricool videoThumbnailUrl DOES become the IG reel cover (confirmed on the profile grid, 4 Dec). It can lag a few hours after
   publishing, so check the grid once ~4 h later; only if it's still missing, set it in the IG app (Edit -> Edit cover -> camera roll).
+- 27 Dec (phone posting test, adb into the Instagram app on the Jarvis phone, logged in as @reeltohire, media access "Allow all"):
+  copy the mp4 to /sdcard/Movies/ReelToHire/ + MEDIA_SCANNER_SCAN_FILE so it is the newest item → Instagram: Create (+) → REEL tab →
+  tap the newest video → dismiss "Get Edits" (Not now) → Next → caption screen (Edit cover / Write a caption / Share "Next").
+  The SEND share-intent to ReelShareHandlerActivity only opens the home feed. Read the screen with `uiautomator dump`.
+  Still open: typing the caption (emoji + Hinglish; adb `input text` can't), setting the cover; test went to the share screen and was discarded.
