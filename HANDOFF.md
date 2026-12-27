@@ -314,3 +314,14 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   in the CTA line → cloud re-voices that line + re-renders (rows in agency/QUEUE.md = `rework`).
 - S2/S3/S6 mp4 + covers pulled from Drive to agency/results/ on the phone (not in git). caption-ascii.txt written for S2-S6.
 - template/ig_post.py: new --account (default reeltohire). Not tested on @explainframestudio yet; the IG app must have that account added.
+
+## 27 Dec 2026 (late) — ExplainFrame S4 Skillzaro + S5 Bolverse re-made (cloud, Studio)
+- Only the CTA line re-voiced (same voice id + [warmly] tag): 3 re-rolls each (2 plain + 1 phonetic). Whisper on invented names is fuzzy;
+  picks = re-roll c with phonetic text: S4 vo09 "Skill-zaaro" (Whisper hi: "स्किल्ज आरो"), S5 vo07 "Bol-verse" (Whisper hi: "bowl verse").
+  Both levelled to -18.5 LUFS like the other lines (voice/PICKS.txt). Captions on screen keep the real spelling.
+- S5 build.py CTA wordmark still read Bol<span>English</span> → fixed to Bol<span>verse</span>. No other leftovers (index.html regenerated).
+- out/s4-skillzaro.mp4 62.3 s, -15.6 LUFS, peak -2.5 dBFS · out/s5-bolverse.mp4 43.8 s, -15.2 LUFS, peak -1.5 dBFS.
+  Frames from every line checked: header wordmarks, CTA name + handle (@skillzaro / @bolverse.english) fit, no overlaps.
+- Covers = hook frame at 1.8 s, as before (header shows the new name). Drive: Reel to Hire/agency/<folder>/ (mp4 + cover).
+  Files also on branch results-explainframe. QUEUE rows S4/S5 → `draft`. ElevenLabs: ~390 characters (6 re-rolls).
+- S4 still runs long (62 s); trim the script if Anupam wants it nearer 45 s. Nothing posted.

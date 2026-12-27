@@ -1,1 +1,2 @@
 vo03 = re-roll b (whole take: 'have' heard as 'half')
+vo07 = re-roll c, phonetic "Bol-verse" (27 Dec rename; Whisper hi: "bowl verse"), levelled to -18.5 LUFS
