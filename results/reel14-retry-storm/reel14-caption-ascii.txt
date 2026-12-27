@@ -1,0 +1,16 @@
+Retry storm kya hai? Hinglish mein, 45 seconds | System Design Interview
+
+Server slow hua, sab clients ne turant retry kiya, server gir gaya. Fix kaise karein:
+- Retry storm = har fail pe aur requests, load double
+- Fix 1: exponential backoff (1 s, phir 2, phir 4)
+- Fix 2: jitter: thoda random wait, taaki sab ek saath na aayein
+- Fix 3: retry limit: 3-4 baar ke baad ruko, error dikhao
+- Payment jaise kaam: request idempotent ho (idempotency key)
++ interview mein bolne wala 1-line answer
+
+Bhejo us dost ko jo backend likhta hai.
+Follow @reeltohire, roz ek system design concept. Next: Vertical vs Horizontal scaling.
+
+Tumhari app mein retry kaise hota hai: fixed wait ya backoff?
+
+#systemdesign #backend #distributedsystems #codinginterview #techhindi
