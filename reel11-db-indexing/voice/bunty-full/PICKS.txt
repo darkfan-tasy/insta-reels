@@ -1,0 +1,7 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json + snapped split (split_whole_take.py).
+Whisper OK on lines 2, 3, 5-8.
+Re-rolls (voice/elevenlabs/override_r{a,b}.json, takes in voice/reroll/):
+  1 = ra  same text (take 1 "क्या गर होगे" for "kya karoge")                       Whisper: clean
+  4 = re  "बी ट्री", no tag (take 1 "भीटरी"; ra Roman B-tree "बीट रही"; rb clean but pitch 160 Hz = PITCH flag; rc 124 Hz but
+          Whisper only "बीटरी"; rd 172 Hz)   Whisper (English mode): "B-tree", clean; pitch 149 Hz (within 12 %)
+Lines 1 + 4 beats: build.py F_FIX from asr_words.py word stamps.

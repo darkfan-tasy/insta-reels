@@ -1,0 +1,16 @@
+Database Indexing kya hai? Hinglish mein, 45 seconds | System Design Interview
+
+1000 page ki kitaab aur uska index page, isi analogy se poora concept:
+- Bina index = full table scan: har row padhna
+- Index = naam se seedha page number
+- Database mein aksar B-tree: sorted, lakhon rows mein bhi kuch hi steps
+- Cost: har insert/update pe index bhi update, writes slow + extra storage
+- Index wahan lagao jo column WHERE, JOIN, ORDER BY mein baar baar aata hai
++ interview mein bolne wala 1-line answer
+
+Save kar lo, aur us dost ko bhejo jiska interview hai.
+Follow @reeltohire, roz ek system design concept. Next: SQL vs NoSQL.
+
+Tumhari sabse slow query kitne second leti hai?
+
+#systemdesign #database #sql #codinginterview #techhindi

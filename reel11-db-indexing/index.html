@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DB Indexing in 45 seconds — @reeltohire</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:104px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:500px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+.r11cyl { position:absolute; }
+.r11cyl i { position:absolute; left:0; right:0; top:14%; bottom:0; background:#13213D; border:6px solid #38BDF8; border-top:none;
+  border-radius:0 0 50% 50% / 0 0 22% 22%; }
+.r11cyl b { position:absolute; left:0; right:0; top:0; height:28%; background:#27406B; border:6px solid #38BDF8; border-radius:50%; }
+.r11cyl em { position:absolute; left:-40px; right:-40px; top:50%; text-align:center; font-style:normal; font-weight:800; color:#EEF2F7; }
+
+#h11spin { position:absolute; left:210px; top:790px; width:120px; height:120px; border-radius:50%; border:12px solid #27406B;
+  border-top-color:#38BDF8; z-index:3; }
+#h11tm { position:absolute; left:500px; top:700px; width:430px; height:210px; border-radius:30px; background:#13213D; border:6px solid #27406B; }
+#h11tm small { position:absolute; left:0; right:0; top:22px; text-align:center; font-size:30px; font-weight:800; letter-spacing:.1em; color:#8FA3C7; }
+#h11num { position:absolute; left:0; right:0; top:70px; text-align:center; font-family:"Unbounded",sans-serif; font-size:84px; font-weight:900; color:#EEF2F7; }
+#h11slow { position:absolute; left:470px; top:930px; width:490px; font-size:54px; padding:8px 0; transform:rotate(-6deg); z-index:6; font-family:"Unbounded",sans-serif; font-weight:900; color:#fff; background:#F43F5E; border-radius:16px; text-align:center; opacity:0; box-shadow:0 14px 40px rgba(244,63,94,.4); }
+#h11idx { position:absolute; left:110px; top:610px; width:320px; text-align:center; font-family:"Unbounded",sans-serif; font-size:64px; font-weight:900;
+  color:#0A1222; background:#22C55E; border-radius:20px; padding:8px 0; opacity:0; z-index:7; box-shadow:0 14px 40px rgba(34,197,94,.45); }
+
+
+#r11box { position:absolute; left:0; top:450px; width:1080px; height:650px; }
+#r11a, #r11tree, #r11cost { position:absolute; inset:0; }
+#r11tree svg, #r11cost svg { position:absolute; left:0; top:0; }
+#r11tbl { position:absolute; left:70px; top:80px; width:420px; height:540px; border-radius:24px; background:#13213D; border:5px solid #27406B; overflow:hidden; opacity:0; }
+#r11tbl h5 { position:absolute; left:0; right:0; top:18px; text-align:center; font-size:30px; font-weight:800; color:#38BDF8; }
+.r11row { position:absolute; left:26px; right:26px; height:30px; display:flex; gap:22px; align-items:center; border-bottom:2px solid #27406B; }
+.r11row u { display:block; height:12px; border-radius:6px; background:#8FA3C7; opacity:.7; }
+#r11scan { position:absolute; left:10px; right:10px; top:76px; height:38px; border-radius:8px; background:rgba(244,63,94,.35); border:3px solid #F43F5E; opacity:0; }
+#r11book { position:absolute; left:560px; top:120px; width:340px; height:440px; border-radius:12px 28px 28px 12px; background:#EEF2F7;
+  border-left:22px solid #38BDF8; opacity:0; }
+#r11book b { position:absolute; left:0; right:0; top:50px; text-align:center; font-family:"Unbounded",sans-serif; font-size:40px; font-weight:900; color:#0A1222; }
+#r11pg { position:absolute; left:0; right:0; top:180px; text-align:center; font-family:"Unbounded",sans-serif; font-size:52px; font-weight:900; color:#F43F5E; }
+#r11book em { position:absolute; left:0; right:0; bottom:40px; text-align:center; font-size:30px; font-weight:700; font-style:normal; color:#8FA3C7; }
+#r11ix { position:absolute; left:110px; top:90px; width:480px; height:470px; border-radius:24px; background:#EEF2F7; opacity:0; }
+#r11ix h5 { position:absolute; left:0; right:0; top:26px; text-align:center; font-family:"Unbounded",sans-serif; font-size:48px; font-weight:900; color:#0A1222; }
+.r11ir { position:absolute; left:30px; right:30px; height:80px; border-radius:16px; display:flex; align-items:center; gap:14px; padding:0 20px;
+  font-size:40px; font-weight:800; color:#0A1222; }
+.r11ir i { flex:1; border-bottom:5px dotted #8FA3C7; }
+#r11ir0 { top:130px; } #r11ir1 { top:240px; } #r11ir2 { top:350px; }
+#r11jump { position:absolute; left:680px; top:250px; width:250px; text-align:center; font-family:"Unbounded",sans-serif; font-size:42px; font-weight:900;
+  color:#0A1222; background:#22C55E; border-radius:18px; padding:18px 0; opacity:0; z-index:5; }
+#r11arr { position:absolute; left:590px; top:285px; width:0; height:12px; border-radius:6px; background:#22C55E; z-index:4; }
+.r11e { fill:none; stroke:#27406B; stroke-width:8; stroke-linecap:round; }
+.r11nd { position:absolute; width:190px; height:80px; border-radius:18px; background:#13213D; border:5px solid #38BDF8; display:flex; align-items:center;
+  justify-content:center; font-family:"Unbounded",sans-serif; font-size:34px; font-weight:800; color:#EEF2F7; opacity:0; }
+#r11steps { position:absolute; left:140px; width:800px; top:570px; text-align:center; font-size:38px; font-weight:800; color:#0A1222; background:#22C55E;
+  border-radius:16px; padding:8px 0; opacity:0; display:flex; align-items:center; justify-content:center; gap:14px; }
+#r11steps .ico { width:38px; height:38px; }
+#r11tree, #r11cost { opacity:0; }
+#r11ins { position:absolute; left:70px; top:270px; width:220px; height:110px; border-radius:22px; background:#38BDF8; color:#0A1222;
+  font-family:"Unbounded",sans-serif; font-size:38px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+.r11tg2 { position:absolute; left:560px; width:300px; height:110px; border-radius:22px; background:#13213D; border:5px solid #27406B;
+  font-family:"Unbounded",sans-serif; font-size:40px; font-weight:900; color:#EEF2F7; display:flex; align-items:center; justify-content:center; }
+#r11ct { top:120px; } #r11ci { top:420px; }
+.r11ca { fill:none; stroke:#38BDF8; stroke-width:8; stroke-linecap:round; stroke-dasharray:320; stroke-dashoffset:320; }
+#r11slow { position:absolute; left:80px; top:450px; width:360px; font-size:38px; padding:8px 0; transform:rotate(-5deg); font-family:"Unbounded",sans-serif; font-weight:900; color:#fff; background:#F43F5E; border-radius:16px; text-align:center; opacity:0; box-shadow:0 14px 40px rgba(244,63,94,.4); }
+#r11disk { position:absolute; left:600px; top:570px; width:240px; text-align:center; font-size:34px; font-weight:800; padding:6px 0; border-radius:999px;
+  background:#8FA3C7; color:#0A1222; opacity:0; }
+#r11sql { position:absolute; left:70px; top:110px; width:870px; height:440px; border-radius:24px; background:#0B1324; border:5px solid #27406B; opacity:0;
+  padding:50px 36px; box-sizing:border-box; }
+.r11sq { font-family:"DejaVu Sans Mono",monospace; font-size:34px; line-height:2.6; color:#EEF2F7; white-space:nowrap; }
+.r11sq k { color:#38BDF8; font-weight:700; border-radius:8px; padding:2px 6px; }
+.r11col { border-radius:8px; padding:2px 6px; }
+.r11tg { position:absolute; left:90px; width:820px; top:0px; text-align:center; font-size:36px; font-weight:800; color:#0A1222;
+  background:#22C55E; border-radius:14px; padding:8px 0; opacity:0; z-index:8; }
+.r11tg.red { background:#F43F5E; color:#fff; }
+
+#recap .rc11 { position:absolute; left:80px; right:130px; height:140px; display:flex; align-items:center; gap:26px; padding:0 30px;
+  font-size:40px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .ck11 { flex:none; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:800; }
+#recap .ck11 .ico { color:inherit; }
+#rc110 { top:520px; } #rc111 { top:700px; } #rc112 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.22" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="45.22" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="5.322" data-track-index="1">
+<div class="r11cyl" id="h11db" style="left:120px;top:680px;width:300px;height:270px"><i></i><b></b><em style="font-size:36px">DATABASE</em></div>
+<div id="h11spin"></div>
+<div id="h11tm"><small>QUERY TIME</small><b id="h11num">0.0 s</b></div>
+<div id="h11slow">SLOW QUERY</div>
+<div id="h11idx">INDEX</div>
+        <div class="k2 disp">DB<br/><span class="hl">INDEXING</span></div>
+        <div class="k3">QUERY 10 SEC? JAWAB:</div>
+      </div>
+      <div id="r11main" class="clip scene" data-start="5.322" data-duration="27.225" data-track-index="2">
+<div id="r11box">
+<div id="r11a">
+  <div id="r11tbl"><h5>orders · 10 lakh rows</h5><div class="r11row" style="top:80px"><u style="width:80px"></u><u style="width:60px"></u></div><div class="r11row" style="top:124px"><u style="width:127px"></u><u style="width:91px"></u></div><div class="r11row" style="top:168px"><u style="width:84px"></u><u style="width:122px"></u></div><div class="r11row" style="top:212px"><u style="width:131px"></u><u style="width:83px"></u></div><div class="r11row" style="top:256px"><u style="width:88px"></u><u style="width:114px"></u></div><div class="r11row" style="top:300px"><u style="width:135px"></u><u style="width:75px"></u></div><div class="r11row" style="top:344px"><u style="width:92px"></u><u style="width:106px"></u></div><div class="r11row" style="top:388px"><u style="width:139px"></u><u style="width:67px"></u></div><div class="r11row" style="top:432px"><u style="width:96px"></u><u style="width:98px"></u></div><div class="r11row" style="top:476px"><u style="width:143px"></u><u style="width:129px"></u></div><i id="r11scan"></i></div>
+  <div id="r11book"><b>KITAAB</b><span id="r11pg">PAGE 1</span><em>1000 pages</em></div>
+</div>
+<div id="r11ix"><h5>INDEX</h5>
+  <div class="r11ir" id="r11ir0"><span>Anita</span><i></i><b>112</b></div>
+  <div class="r11ir" id="r11ir1"><span>Rahul</span><i></i><b>742</b></div>
+  <div class="r11ir" id="r11ir2"><span>Zoya</span><i></i><b>981</b></div>
+</div>
+<div id="r11jump">PAGE 742</div><div id="r11arr"></div>
+<div id="r11tree"><svg width="1080" height="650" viewBox="0 0 1080 650"><path class="r11e" id="r11era" d="M520,160 L290,260"/><path class="r11e" id="r11erb" d="M520,160 L750,260"/><path class="r11e" id="r11eaa1" d="M290,340 L170,430"/><path class="r11e" id="r11eaa2" d="M290,340 L410,430"/><path class="r11e" id="r11ebb1" d="M750,340 L630,430"/><path class="r11e" id="r11ebb2" d="M750,340 L870,430"/></svg><div class="r11nd" id="r11nr" style="left:425px;top:80px">M</div><div class="r11nd" id="r11na" style="left:195px;top:260px">D · H</div><div class="r11nd" id="r11nb" style="left:655px;top:260px">R · W</div><div class="r11nd" id="r11na1" style="left:75px;top:430px">A–C</div><div class="r11nd" id="r11na2" style="left:315px;top:430px">E–G</div><div class="r11nd" id="r11nb1" style="left:535px;top:430px">N–Q</div><div class="r11nd" id="r11nb2" style="left:775px;top:430px">X–Z</div>
+  <div id="r11steps">10 LAKH ROWS <span><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ~3-4 STEPS</div></div>
+<div id="r11cost">
+  <div id="r11ins">INSERT</div>
+  <div class="r11tg2" id="r11ct">TABLE</div><div class="r11tg2" id="r11ci">INDEX</div>
+  <svg width="1080" height="650" viewBox="0 0 1080 650"><path class="r11ca" id="r11ca0" d="M290,320 L560,180"/><path class="r11ca" id="r11ca1" d="M290,330 L560,470"/></svg>
+  <div id="r11slow">WRITES SLOW</div><div id="r11disk">+ STORAGE</div>
+</div>
+<div id="r11sql"><div class="r11sq" id="r11sq0">SELECT * FROM orders o</div><div class="r11sq" id="r11sq1"><k id="r11kjoin">JOIN</k> users u ON u.id = <span class='r11col' id='r11cj'>o.user_id</span></div><div class="r11sq" id="r11sq2"><k id="r11kwhere">WHERE</k> <span class='r11col' id='r11cw'>o.status</span> = 'PAID'</div><div class="r11sq" id="r11sq3"><k id="r11korder">ORDER BY</k> <span class='r11col' id='r11co'>o.created_at</span></div></div>
+<div class="r11tg" id="r11tScan">FULL TABLE SCAN</div><div class="r11tg" id="r11tIdx">INDEX = SEEDHA PAGE</div>
+<div class="r11tg" id="r11tTree">B-TREE: SORTED</div><div class="r11tg red" id="r11tCost">FREE NAHI</div>
+<div class="r11tg" id="r11tWhere">INDEX YAHAN LAGAO</div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="32.547" data-duration="6.293" data-track-index="2">
+<div class="rc11" id="rc110"><span class="ck11"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Index = <span class="hl">fast reads</span></span></div>
+<div class="rc11" id="rc111"><span class="ck11"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cost: slow writes + storage</span></div>
+<div class="rc11" id="rc112"><span class="ck11"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Query plan (<span class="hl">EXPLAIN</span>) se check</span></div>
+      </div>
+      <div id="cta" class="clip scene" data-start="38.84" data-duration="6.380" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>SAVE KAR LO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Kal: <span class="hl">SQL vs NoSQL</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="5.322" data-duration="6.686" data-track-index="3"><h2>Full table scan</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="12.008" data-duration="4.585" data-track-index="3"><h2>Index</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="16.593" data-duration="5.634" data-track-index="3"><h2>B-tree</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="22.227" data-duration="5.785" data-track-index="3"><h2>Cost</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="28.012" data-duration="4.535" data-track-index="3"><h2>Kahan lagao</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="32.547" data-duration="6.293" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="3.474" data-track-index="4"><p>Interviewer ne pucha: query <span class="hl">10 second</span> le rahi hai,</p></div>
+      <div class="clip cap" id="cap1_1" data-start="3.474" data-duration="1.848" data-track-index="4"><p>kya karoge? Jawab: <span class="hl g">index</span>.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="5.322" data-duration="0.611" data-track-index="4"><p>Bina index,</p></div>
+      <div class="clip cap" id="cap2_1" data-start="5.933" data-duration="2.499" data-track-index="4"><p>database har row padhta hai: <span class="hl">full table scan</span>.</p></div>
+      <div class="clip cap" id="cap2_2" data-start="8.432" data-duration="1.818" data-track-index="4"><p>Jaise 1000 page ki kitaab mein</p></div>
+      <div class="clip cap" id="cap2_3" data-start="10.250" data-duration="1.758" data-track-index="4"><p>naam <span class="hl g">page by page</span> dhoondhna.</p></div>
+      <div class="clip cap" id="cap3_0" data-start="12.008" data-duration="2.107" data-track-index="4"><p>Index matlab kitaab ke peeche wala</p></div>
+      <div class="clip cap" id="cap3_1" data-start="14.115" data-duration="2.478" data-track-index="4"><p><span class="hl">index page</span>: naam se seedha <span class="hl g">page number</span>.</p></div>
+      <div class="clip cap" id="cap4_0" data-start="16.593" data-duration="2.817" data-track-index="4"><p>Database mein ye aksar <span class="hl">B-tree</span> hota hai: sorted,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="19.410" data-duration="2.817" data-track-index="4"><p>isliye lakhon rows mein bhi <span class="hl g">kuch hi steps</span>.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="22.227" data-duration="1.718" data-track-index="4"><p>Par free nahi: har insert,</p></div>
+      <div class="clip cap" id="cap5_1" data-start="23.945" data-duration="1.784" data-track-index="4"><p>update pe index bhi update.</p></div>
+      <div class="clip cap" id="cap5_2" data-start="25.729" data-duration="2.283" data-track-index="4"><p><span class="hl">Writes slow</span>, aur <span class="hl g">extra storage</span>.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="28.012" data-duration="1.141" data-track-index="4"><p>Toh index wahan lagao jo column <span class="hl">WHERE</span>,</p></div>
+      <div class="clip cap" id="cap6_1" data-start="29.153" data-duration="3.394" data-track-index="4"><p><span class="hl">JOIN</span> ya <span class="hl">ORDER BY</span> mein <span class="hl g">baar baar</span> aata hai.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="32.547" data-duration="2.550" data-track-index="4"><p>Interview mein bolo: index = fast reads,</p></div>
+      <div class="clip cap" id="cap7_1" data-start="35.097" data-duration="1.849" data-track-index="4"><p>cost = <span class="hl g">slow writes + storage</span>.</p></div>
+      <div class="clip cap" id="cap7_2" data-start="36.946" data-duration="1.894" data-track-index="4"><p>Query plan se check karo.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="38.840" data-duration="0.926" data-track-index="4"><p>Save kar lo,</p></div>
+      <div class="clip cap" id="cap8_1" data-start="39.766" data-duration="3.166" data-track-index="4"><p>aur <span class="hl">bhejo</span> us dost ko jiska interview hai.</p></div>
+      <div class="clip cap" id="cap8_2" data-start="42.932" data-duration="2.288" data-track-index="4"><p>Kal: <span class="hl">SQL vs NoSQL</span>.</p></div>
+      <audio id="vo1" class="clip" src="voice/bunty-full/_tight/vo01.wav" data-start="0.25" data-duration="4.772" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="voice/bunty-full/_tight/vo02.wav" data-start="5.322" data-duration="6.386" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="voice/bunty-full/_tight/vo03.wav" data-start="12.008" data-duration="4.285" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="voice/bunty-full/_tight/vo04.wav" data-start="16.593" data-duration="5.335" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="voice/bunty-full/_tight/vo05.wav" data-start="22.227" data-duration="5.485" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="voice/bunty-full/_tight/vo06.wav" data-start="28.012" data-duration="4.235" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="voice/bunty-full/_tight/vo07.wav" data-start="32.547" data-duration="5.993" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="voice/bunty-full/_tight/vo08.wav" data-start="38.84" data-duration="5.482" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="audio/sfx-bunty-full.wav" data-start="0" data-duration="45.22" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 5.322, 12.008, 16.593, 22.227, 28.012, 32.547, 38.84], E = [5.322, 12.008, 16.593, 22.227, 28.012, 32.547, 38.84, 45.22], V = [0.25, 5.322, 12.008, 16.593, 22.227, 28.012, 32.547, 38.84], TOTAL = 45.22;
+      const D = [4.772, 6.386, 4.285, 5.335, 5.485, 4.235, 5.993, 5.482];          // voice length per line
+      const PZ = [[1.412, 2.904, 3.639, 4.158, 4.247], [6.18, 7.639, 8.654], [14.216, 14.595, 14.692, 15.665], [17.875, 18.882, 19.539, 19.762], [23.142, 24.336, 25.58, 26.624], [29.153], [33.463, 35.078, 36.573, 37.379], [39.638, 39.91, 42.133, 42.559]];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 60, "y": 1000, "scale": 0.3};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+function r11tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r11pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r11shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+function r11stamp(sel, t) { tl.to(sel, { opacity: 1, duration: .1 }, t).fromTo(sel, { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, t); }
+
+P.face(0, "q", E[0] - .6);
+tl.to("#h11spin", { rotation: 360 * 4.354 * 1.4, duration: 4.354, ease: "none" }, 0);
+tl.set("#h11num", { textContent: "0.0 s" }, 0.000);tl.set("#h11num", { textContent: "0.4 s" }, 0.040);tl.set("#h11num", { textContent: "0.8 s" }, 0.080);tl.set("#h11num", { textContent: "1.2 s" }, 0.120);tl.set("#h11num", { textContent: "1.6 s" }, 0.160);tl.set("#h11num", { textContent: "2.0 s" }, 0.200);tl.set("#h11num", { textContent: "2.4 s" }, 0.240);tl.set("#h11num", { textContent: "2.8 s" }, 0.280);tl.set("#h11num", { textContent: "3.2 s" }, 0.320);tl.set("#h11num", { textContent: "3.6 s" }, 0.360);tl.set("#h11num", { textContent: "4.0 s" }, 0.400);tl.set("#h11num", { textContent: "4.4 s" }, 0.440);tl.set("#h11num", { textContent: "4.8 s" }, 0.480);tl.set("#h11num", { textContent: "5.2 s" }, 0.520);tl.set("#h11num", { textContent: "5.6 s" }, 0.560);tl.set("#h11num", { textContent: "6.0 s" }, 0.600);tl.set("#h11num", { textContent: "6.4 s" }, 0.640);tl.set("#h11num", { textContent: "6.8 s" }, 0.680);tl.set("#h11num", { textContent: "7.2 s" }, 0.720);tl.set("#h11num", { textContent: "7.6 s" }, 0.760);tl.set("#h11num", { textContent: "8.0 s" }, 0.800);tl.set("#h11num", { textContent: "8.4 s" }, 0.840);tl.set("#h11num", { textContent: "8.8 s" }, 0.880);tl.set("#h11num", { textContent: "9.2 s" }, 0.920);tl.set("#h11num", { textContent: "9.6 s" }, 0.960);tl.set("#h11num", { textContent: "10.0 s" }, 1.000);
+tl.to("#h11num", { color: TOK.red, duration: .2 }, 1.000 - .4).to("#h11tm", { borderColor: TOK.red, duration: .2 }, 1.000 - .2);
+tl.to("#h11db i, #h11db b", { borderColor: TOK.red, duration: .2 }, 1.000 - .2);
+r11stamp("#h11slow", 1.000 + .1); r11shake("#h11tm", 1.825);
+tl.set("#h11num", { textContent: "10.1 s" }, 1.250);tl.set("#h11num", { textContent: "10.2 s" }, 1.500);tl.set("#h11num", { textContent: "10.3 s" }, 1.750);tl.set("#h11num", { textContent: "10.4 s" }, 2.000);tl.set("#h11num", { textContent: "10.5 s" }, 2.250);tl.set("#h11num", { textContent: "10.6 s" }, 2.500);tl.set("#h11num", { textContent: "10.7 s" }, 2.750);tl.set("#h11num", { textContent: "10.8 s" }, 3.000);tl.set("#h11num", { textContent: "10.9 s" }, 3.250);tl.set("#h11num", { textContent: "11.0 s" }, 3.500);tl.set("#h11num", { textContent: "11.1 s" }, 3.750);tl.set("#h11num", { textContent: "11.2 s" }, 4.000);
+P.face(2.731, "q", .9);
+// "Jawab: index" -> INDEX slams on the DB, timer drops to 0.01 s (green)
+tl.to("#h11slow, #h11spin", { opacity: 0, duration: .2 }, 4.354);
+r11stamp("#h11idx", 4.354);
+tl.set("#h11num", { textContent: "0.01 s" }, 4.354 + .15).to("#h11num", { color: TOK.green, duration: .2 }, 4.354 + .15)
+  .to("#h11tm", { borderColor: TOK.green, duration: .2 }, 4.354 + .15).to("#h11db i, #h11db b", { borderColor: TOK.green, duration: .2 }, 4.354 + .15);
+tl.fromTo("#h11tm", { scale: 1.08 }, { scale: 1, duration: .35, ease: "back.out(2)" }, 4.354 + .15);
+P.glow(4.354, TOK.green, .6);
+
+
+// ── scene r11main ──
+const r112 = {"bina": 5.322, "row": 6.81, "scan": 7.653, "hazaar": 9.249, "naam": 10.495, "pbp": 10.718}, r113 = {"idx": 13.773, "naam": 14.883, "pnum": 15.727}, r114 = {"btree": 17.66, "sorted": 19.047, "lakhon": 20.167, "steps": 21.448}, r115 = {"free": 22.315, "insert": 23.609, "update": 24.037, "writes": 25.743, "storage": 27.383}, r116 = {"lagao": 28.643, "where": 29.714, "join": 30.201, "order": 30.676, "baar": 31.434};
+
+function r11tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r11pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r11shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+function r11stamp(sel, t) { tl.to(sel, { opacity: 1, duration: .1 }, t).fromTo(sel, { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, t); }
+
+// 2 · without an index the DB reads every row = full table scan; like a 1000-page book searched page by page
+r11pop("#r11tbl", S[1] + .1); r11pop("#r11book", S[1] + .3);
+tl.to("#r11scan", { opacity: 1, duration: .1 }, r112.row - .1);
+tl.fromTo("#r11scan", { y: 0 }, { y: 396, duration: .9, ease: "none", repeat: Math.max(1, Math.floor((E[1] - r112.row) / .9)) - 1 }, r112.row);
+r11tag("#r11tScan", r112.scan, E[1] - r112.scan - .1);
+P.face(r112.scan, "x", .8);
+for (let p = 1, t = r112.hazaar; t < E[1] - .1; p += 37, t += .12) tl.set("#r11pg", { textContent: "PAGE " + p }, t);
+tl.fromTo("#r11book", { rotation: -3 }, { rotation: 3, duration: .12, yoyo: true, repeat: Math.max(1, Math.floor((E[1] - r112.pbp) / .12)), ease: "none" }, r112.pbp);
+tl.to("#r11a", { opacity: 0, duration: .25 }, S[2]);
+// 3 · the index page at the back of the book: name -> straight to the page number
+r11pop("#r11ix", S[2] + .05);
+r11tag("#r11tIdx", r113.idx, E[2] - r113.idx - .1);
+tl.to("#r11ir1", { background: TOK.cyan, duration: .2 }, r113.naam);
+tl.to("#r11arr", { width: 90, duration: .3 }, r113.pnum - .2);
+r11pop("#r11jump", r113.pnum);
+P.glow(r113.pnum, TOK.green, .8);
+tl.to("#r11ix, #r11jump, #r11arr", { opacity: 0, duration: .25 }, S[3]);
+// 4 · in a database it's usually a B-tree: sorted, so even lakhs of rows take only a few hops
+tl.to("#r11tree", { opacity: 1, duration: .2 }, S[3]);
+tl.to(".r11nd", { opacity: 1, duration: .25, stagger: .07 }, r114.btree - .15);
+tl.from(".r11nd", { scale: .4, duration: .3, stagger: .07, ease: "back.out(2.5)" }, r114.btree - .15);
+r11tag("#r11tTree", r114.btree, E[3] - r114.btree - .1);
+tl.fromTo(".r11nd", { y: -10 }, { y: 0, duration: .3, stagger: .05, ease: "bounce.out" }, r114.sorted);
+const r11hop = [["#r11nr", null], ["#r11na", "#r11era"], ["#r11na2", "#r11eaa2"]];
+r11hop.forEach(([n, e], j) => {
+  const t = r114.lakhon + j * (r114.steps - r114.lakhon) / 2.4;
+  if (e) tl.to(e, { stroke: TOK.green, duration: .2 }, t - .1);
+  tl.to(n, { borderColor: TOK.green, background: TOK.green, color: TOK.navy900, duration: .2 }, t);
+});
+r11pop("#r11steps", r114.steps);
+tl.to("#r11tree", { opacity: 0, duration: .25 }, S[4]);
+// 5 · not free: every insert/update also updates the index -> slower writes + extra storage
+tl.to("#r11cost", { opacity: 1, duration: .25 }, S[4] + .05);
+r11tag("#r11tCost", r115.free, r115.insert - r115.free + .4);
+tl.fromTo("#r11ins", { scale: 1.15 }, { scale: 1, duration: .3, ease: "back.out(2)" }, r115.insert);
+tl.to("#r11ca0", { strokeDashoffset: 0, duration: .35 }, r115.insert + .1).to("#r11ct", { borderColor: TOK.cyan, duration: .2 }, r115.insert + .4);
+tl.to("#r11ca1", { strokeDashoffset: 0, duration: .35 }, r115.update).to("#r11ci", { borderColor: TOK.cyan, duration: .2 }, r115.update + .3);
+tl.fromTo("#r11ci", { scale: 1.08 }, { scale: 1, duration: .3 }, r115.update + .3);
+r11stamp("#r11slow", r115.writes);
+r11pop("#r11disk", r115.storage);
+P.face(r115.writes, "x", .8);
+tl.to("#r11cost", { opacity: 0, duration: .25 }, S[5]);
+// 6 · put the index on columns used again and again in WHERE / JOIN / ORDER BY
+r11pop("#r11sql", S[5] + .05);
+r11tag("#r11tWhere", r116.lagao, E[5] - r116.lagao - .1);
+[["where", "#r11cw"], ["join", "#r11cj"], ["order", "#r11co"]].forEach(([w, c]) => {
+  tl.to("#r11k" + w, { background: TOK.cyan, color: TOK.navy900, duration: .2 }, r116[w]);
+  tl.to(c, { background: TOK.green, color: TOK.navy900, duration: .2 }, r116.baar);
+});
+tl.fromTo("#r11sql", { scale: 1.03 }, { scale: 1, duration: .3 }, r116.baar);
+P.glow(r116.baar, TOK.green, .8);
+
+// ── scene recap ──
+
+tl.from("#recap .rc11", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[6] + .05);
+tl.set("#recap .ck11", { background: TOK.line, color: TOK.line }, 0);
+[33.306055, 34.966116, 37.183526].forEach((t, k) => {
+  tl.to("#rc11" + k + " .ck11", { background: TOK.green, color: TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc11" + k + " .ck11", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc11" + k, { borderColor: TOK.green, scale: 1.03, duration: .2 }, t).to("#rc11" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(33.306, "ok", 5.434); P.glow(37.184, TOK.green, .8);
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 38.940000000000005, FOLLOW_T = 39.750012000000005;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
