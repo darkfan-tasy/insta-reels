@@ -1,0 +1,15 @@
+[curious] चैट ऐप में मैसेज तुरंत कैसे आता है? हर सेकंड पूछना? नहीं! देखो।
+
+[playful] Polling मतलब client बार बार पूछता है: कुछ नया? जैसे कार में बच्चा: पहुँच गए?
+
+[frustrated] ज़्यादातर जवाब: नहीं। तो requests वेस्ट, और सर्वर पे लोड।
+
+[confident] Long polling: सर्वर जवाब रोक के रखता है, जब तक नया डेटा ना आए। कम वेस्ट।
+
+[excited] WebSocket: एक connection खुला रहता है, सर्वर ख़ुद भेजता है। Two-way, real-time।
+
+[confident] चैट, लाइव स्कोर, multiplayer गेम, मतलब WebSocket। कभी कभी update, मतलब simple polling काफ़ी।
+
+[confident] इंटरव्यू में बोलो: WebSocket मतलब persistent, two-way। पर लाखों open connections सँभालने पड़ते हैं।
+
+[warmly] भेजो उस दोस्त को, जो चैट ऐप बना रहा है। फ़ॉलो करो, कल: retry की ग़लती।

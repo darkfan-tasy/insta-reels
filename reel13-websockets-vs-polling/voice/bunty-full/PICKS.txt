@@ -1,0 +1,7 @@
+Whole take 1 (eleven_v3, Bunty FZkK3TvQ0pjyDmT8fzIW, 27 Dec 2026): spoken text = voice/voice_text.json + snapped split (split_whole_take.py).
+Whisper OK on lines 1-7 (line 1 "app" -> "आप" in Hindi mode, English mode "Chat App": OK; line 7 "open" -> "उपन", English mode "open connections": OK).
+Re-rolls (voice/elevenlabs/override_r{a,b}.json, takes in voice/reroll/):
+  8 = rb  "चैट ऐप ... रीट्राई की गलती" (take 1 "चैर टैब ... खलती": the nukta in ग़लती reads "ghalti"; ra "चैट अब")   Whisper: clean
+Line 8 beats: build.py F_FIX.
+review_voice: line 1 PITCH (144 Hz vs 125 median, [curious] hook). Re-rolls rc [confident] 145, rd [serious] 148 (and two
+untagged takes 155/186) -> this is Bunty's hook register; take 1 kept, flag ACCEPTED (same call as reel09 line 4).

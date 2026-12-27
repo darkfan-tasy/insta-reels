@@ -1,0 +1,16 @@
+WebSockets vs Polling kya hai? Hinglish mein, 42 seconds | System Design Interview
+
+Car mein bachcha: "pahunch gaye?", isi analogy se poora concept:
+- Polling = client baar baar poochta hai: kuch naya?
+- Zyadatar jawab "nahi": requests waste + server pe load
+- Long polling = server jawab rok ke rakhta hai jab tak naya data na aaye
+- WebSocket = ek connection khula, server khud bhejta hai: two-way, real-time
+- Chat, live score, multiplayer = WebSocket; kabhi kabhi update = simple polling
++ interview mein bolne wala 1-line answer
+
+Bhejo us dost ko jo chat app bana raha hai.
+Follow @reeltohire, roz ek system design concept. Next: Retry ki galti (retry storm).
+
+Tumhari app mein real-time kya hai: chat, notifications ya live score?
+
+#systemdesign #websocket #backend #codinginterview #techhindi

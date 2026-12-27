@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>WebSockets vs Polling in 45 seconds — @reeltohire</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(assets/fonts/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(assets/fonts/unbounded-latin-900-normal.woff2) format("woff2"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1222; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#EEF2F7;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(1500px 1300px at 50% 38%, #1A2B4C 0%, #0A1222 72%); }
+.clip { position:absolute; inset:0; }
+.ico { width:.9em; height:.9em; vertical-align:-.1em; display:inline-block; }
+.disp { font-family: "Unbounded", "Space Grotesk", sans-serif; font-weight:900; letter-spacing:-.02em; }
+/* backdrop */
+#dots { position:absolute; inset:0; opacity:.55;
+  background-image: radial-gradient(circle, #27406B 2.2px, transparent 2.6px); background-size: 54px 54px; background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(900px 1200px at 50% 45%, #000 30%, transparent 85%); }
+#progress { position:absolute; left:0; top:0; height:10px; width:1080px; background:#38BDF8; transform-origin:0 50%; }
+/* Ping — one persistent element, moved between hook / badge / cta poses */
+#ping { position:absolute; left:0; top:0; width:400px; height:331px; transform-origin:0 0; z-index:20; }
+#ping .ping-svg { width:100%; height:100%; display:block; overflow:visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+/* titles */
+.ttl h2 { position:absolute; top:392px; left:64px; right:64px; text-align:center; transform:translateY(-50%);
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:56px; line-height:1.1; letter-spacing:-.02em; }
+.ttl h2 .ico { color:#38BDF8; }
+/* captions — bottom-anchored at ~65 % height, ≤ 2 lines, clear of the right icon column */
+.cap p { position:absolute; bottom:670px; left:90px; right:130px; text-align:center;
+  font-size:60px; line-height:1.2; font-weight:700; text-wrap:balance; color:#fff;
+  text-shadow: 0 4px 0 rgba(10,18,34,.85), 0 8px 30px rgba(0,0,0,.6); }
+.hl { color:#0A1222; background:#38BDF8; padding:0 12px; border-radius:14px; text-shadow:none;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.hl.g { background:#22C55E; }
+/* hook: big title on frame 0 (it is also the grid thumbnail) */
+#hook .k2 { position:absolute; top:262px; width:100%; text-align:center; font-size:88px; line-height:1.0; }
+#hook .k2 .hl { color:#38BDF8; background:none; padding:0; }
+#hook .k3 { position:absolute; top:468px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-size:38px; font-weight:700; letter-spacing:.06em; color:#0A1222; background:#EEF2F7; padding:14px 30px; border-radius:999px; }
+/* cta */
+#cta .c0 { position:absolute; top:606px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; display:flex; align-items:center; gap:18px;
+  font-family:"Unbounded", sans-serif; font-weight:800; font-size:46px; letter-spacing:.02em; color:#38BDF8; border:5px solid #38BDF8;
+  padding:14px 38px; border-radius:999px; background:rgba(56,189,248,.08); }
+#cta .c0 svg { width:40px; height:48px; }
+#cta .c1 { position:absolute; top:740px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap;
+  font-family:"Unbounded", sans-serif; font-weight:900; font-size:88px; letter-spacing:-.01em;
+  color:#0A1222; background:#22C55E; padding:24px 60px 28px; border-radius:999px; box-shadow:0 20px 70px rgba(34,197,94,.45); }
+#cta .c2 { position:absolute; top:928px; width:100%; text-align:center; font-size:44px; font-weight:700; }
+#cta .c3 { position:absolute; top:988px; width:100%; text-align:center; font-size:40px; font-weight:700; color:#38BDF8; }
+#cta .c4 { position:absolute; top:1046px; left:0; right:0; margin:0 auto; width:fit-content; white-space:nowrap; font-size:30px; font-weight:700;
+  color:#8FA3C7; border:3px solid #27406B; padding:8px 22px; border-radius:999px; }
+#cta .c4 .hl { background:none; color:#EEF2F7; padding:0; }
+
+
+.r13ph { position:absolute; border-radius:30px; background:#13213D; border:6px solid #EEF2F7; }
+.r13ph::before { content:""; position:absolute; left:50%; margin-left:-24px; top:12px; width:48px; height:8px; border-radius:4px; background:#27406B; }
+.r13sv { position:absolute; border-radius:24px; background:#13213D; border:6px solid #38BDF8; }
+.r13sv i { display:block; margin:24px 22px 0; height:30px; border-radius:8px; background:#27406B; }
+.r13sv span, .r13ph span { position:absolute; left:0; right:0; bottom:16px; text-align:center; font-size:28px; font-weight:800; color:#EEF2F7; }
+.r13bb { position:absolute; padding:8px 18px; border-radius:20px 20px 20px 6px; background:#EEF2F7; color:#0A1222; font-size:26px; font-weight:800;
+  white-space:nowrap; opacity:0; }
+
+#h13pipe { position:absolute; left:340px; top:745px; width:400px; height:26px; border-radius:13px; background:#22C55E; opacity:.85; }
+.h13dot { position:absolute; left:715px; top:740px; width:36px; height:36px; border-radius:50%; background:#EEF2F7; opacity:0; z-index:3; }
+#h13clk { position:absolute; left:500px; top:880px; width:120px; height:120px; border-radius:50%; border:9px solid #8FA3C7; background:#0A1222; }
+#h13hand { position:absolute; left:51px; top:10px; width:10px; height:50px; border-radius:5px; background:#EEF2F7; transform-origin:5px 50px; }
+#h13clk b { position:absolute; left:140px; top:28px; font-size:36px; font-weight:800; color:#8FA3C7; white-space:nowrap; }
+#h13x { position:absolute; left:480px; top:955px; width:360px; height:14px; border-radius:7px; background:#F43F5E; z-index:5; }
+
+
+.r13ph { position:absolute; border-radius:30px; background:#13213D; border:6px solid #EEF2F7; }
+.r13ph::before { content:""; position:absolute; left:50%; margin-left:-24px; top:12px; width:48px; height:8px; border-radius:4px; background:#27406B; }
+.r13sv { position:absolute; border-radius:24px; background:#13213D; border:6px solid #38BDF8; }
+.r13sv i { display:block; margin:24px 22px 0; height:30px; border-radius:8px; background:#27406B; }
+.r13sv span, .r13ph span { position:absolute; left:0; right:0; bottom:16px; text-align:center; font-size:28px; font-weight:800; color:#EEF2F7; }
+.r13bb { position:absolute; padding:8px 18px; border-radius:20px 20px 20px 6px; background:#EEF2F7; color:#0A1222; font-size:26px; font-weight:800;
+  white-space:nowrap; opacity:0; }
+
+#r13box { position:absolute; left:0; top:450px; width:1080px; height:650px; }
+#r13lane, #r13use { position:absolute; inset:0; }
+#r13use { opacity:0; }
+#r13ph, #r13sv { opacity:0; }
+.r13rq { position:absolute; left:290px; top:250px; width:60px; height:16px; border-radius:8px; background:#38BDF8; opacity:0; }
+.r13rs { position:absolute; left:640px; top:330px; padding:4px 12px; border-radius:10px; background:#8FA3C7; color:#0A1222; font-size:22px; font-weight:900; opacity:0; }
+#r13ld { position:absolute; left:760px; top:510px; width:160px; height:24px; border-radius:12px; background:#27406B; overflow:hidden; opacity:0; }
+#r13ldB { position:absolute; left:0; top:0; bottom:0; width:10%; background:#38BDF8; }
+#r13ldL { position:absolute; left:760px; top:545px; width:160px; text-align:center; font-size:24px; font-weight:800; color:#8FA3C7; opacity:0; }
+#r13hold { position:absolute; left:290px; top:300px; width:450px; height:16px; border-radius:8px; background:#38BDF8; }
+#r13hc { position:absolute; left:470px; top:350px; width:100px; height:100px; border-radius:50%; border:8px solid #38BDF8; background:#0A1222; opacity:0; }
+#r13hh { position:absolute; left:42px; top:8px; width:8px; height:40px; border-radius:4px; background:#EEF2F7; transform-origin:4px 40px; }
+#r13new { position:absolute; left:760px; top:70px; width:180px; text-align:center; padding:8px 0; border-radius:14px; background:#F5B942; color:#0A1222;
+  font-size:26px; font-weight:900; opacity:0; }
+#r13resp { position:absolute; left:640px; top:290px; padding:6px 16px; border-radius:12px; background:#22C55E; color:#0A1222; font-size:26px; font-weight:900; opacity:0; z-index:3; }
+#r13pipe { position:absolute; left:280px; top:285px; width:460px; height:60px; border-radius:30px; background:#13213D; border:6px solid #22C55E;
+  box-sizing:border-box; }
+.r13fl { position:absolute; top:302px; width:28px; height:28px; border-radius:50%; background:#EEF2F7; opacity:0; z-index:3; }
+#r13two { position:absolute; left:330px; top:390px; width:360px; height:70px; display:flex; align-items:center; justify-content:center; gap:16px; color:#22C55E;
+  font-size:36px; font-weight:900; opacity:0; }
+#r13two .ico { width:50px; height:50px; } #r13two > svg { transform:scaleX(-1); }
+.r13col { position:absolute; top:60px; width:420px; height:540px; border-radius:30px; background:#13213D; border:6px solid #22C55E; }
+#r13cW { left:70px; } #r13cP { left:540px; border-color:#38BDF8; }
+.r13col h5 { position:absolute; left:0; right:0; top:28px; text-align:center; font-family:"Unbounded",sans-serif; font-size:40px; font-weight:900; color:#22C55E; }
+#r13cP h5 { color:#38BDF8; }
+.r13ch { position:absolute; width:340px; text-align:center; font-size:36px; font-weight:800; padding:14px 0; border-radius:18px; background:#22C55E;
+  color:#0A1222; opacity:0; }
+.r13ch.n { background:#38BDF8; }
+.r13tg { position:absolute; left:90px; width:820px; top:0px; text-align:center; font-size:36px; font-weight:800; color:#0A1222;
+  background:#22C55E; border-radius:14px; padding:8px 0; opacity:0; z-index:8; }
+.r13tg.red { background:#F43F5E; color:#fff; }
+
+#recap .rc13 { position:absolute; left:80px; right:130px; height:140px; display:flex; align-items:center; gap:26px; padding:0 30px;
+  font-size:40px; font-weight:700; border-radius:30px; background:#13213D; border:5px solid #27406B; }
+#recap .ck13 { flex:none; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:52px; font-weight:800; }
+#recap .ck13 .ico { color:inherit; }
+#rc130 { top:520px; } #rc131 { top:700px; } #rc132 { top:880px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.41" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="42.41" data-track-index="0">
+        <div id="dots"></div>
+        <div id="progress"></div>
+        <div id="ping"><svg class="ping-svg" viewBox="190 250 700 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(0 90)">
+    <g id="ping-earL"><rect x="230" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(15 285 360)"/></g>
+    <g id="ping-earR"><rect x="740" y="360" width="110" height="260" rx="55" fill="#C3CEDD" transform="rotate(-15 795 360)"/></g>
+    <rect x="528" y="210" width="24" height="100" fill="#EEF2F7"/>
+    <circle id="ping-glow" cx="540" cy="205" r="32" fill="#38BDF8" opacity="0"/>
+    <circle id="ping-tip" cx="540" cy="205" r="32" fill="#38BDF8"/>
+    <rect x="300" y="300" width="480" height="420" rx="120" fill="#EEF2F7"/>
+    <rect x="350" y="360" width="380" height="280" rx="64" fill="#0B1324"/>
+    <g id="ping-face-play">
+      <polygon id="ping-eye" points="432,452 432,540 505,496" fill="#38BDF8" stroke="#38BDF8" stroke-width="20" stroke-linejoin="round"/>
+      <rect id="ping-cursor" x="570" y="518" width="100" height="32" rx="8" fill="#FFFFFF"/>
+    </g>
+    <!-- expression faces (screen content swaps; body unchanged). Provisional until the designer's expression sheet. -->
+    <g id="ping-face-q" opacity="0"><path d="M488 452 Q488 404 540 404 Q594 404 594 452 Q594 486 556 500 Q540 508 540 530 L540 542"
+      fill="none" stroke="#38BDF8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="590" r="19" fill="#38BDF8"/></g>
+    <g id="ping-face-x" opacity="0"><rect x="524" y="400" width="32" height="140" rx="16" fill="#F43F5E"/><circle cx="540" cy="592" r="20" fill="#F43F5E"/></g>
+    <g id="ping-face-ok" opacity="0"><path d="M470 502 L522 554 L616 446" fill="none" stroke="#22C55E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+</svg></div>
+      </div>
+      <div id="hook" class="clip scene" data-start="0" data-duration="4.687" data-track-index="1">
+<div class="r13ph" id="h13ph" style="left:90px;top:620px;width:250px;height:400px"></div>
+<div class="r13bb" id="h13b0" style="left:110px;top:680px">Hi!</div><div class="r13bb" id="h13b1" style="left:110px;top:750px">Kal milte?</div>
+<div class="r13bb" id="h13b2" style="left:110px;top:820px">Done!</div>
+<div id="h13pipe"></div><div class="h13dot" id="h13d0"></div><div class="h13dot" id="h13d1"></div><div class="h13dot" id="h13d2"></div>
+<div class="r13sv" id="h13sv" style="left:740px;top:640px;width:190px;height:240px"><i></i><i></i><span>SERVER</span></div>
+<div id="h13clk"><i id="h13hand"></i><b>HAR 1 SEC?</b></div><div id="h13x"></div>
+        <div class="k2 disp">WEBSOCKET<br/><span class="hl">vs POLLING</span></div>
+        <div class="k3">CHAT MEIN TURANT KAISE?</div>
+      </div>
+      <div id="r13main" class="clip scene" data-start="4.687" data-duration="26.175" data-track-index="2">
+<div id="r13box">
+<div id="r13lane">
+  <div class="r13ph" id="r13ph" style="left:70px;top:150px;width:210px;height:340px"><span>CLIENT</span></div>
+  <div class="r13sv" id="r13sv" style="left:740px;top:160px;width:200px;height:320px"><i></i><i></i><i></i><span>SERVER</span></div>
+  <div id="r13ld"><i id="r13ldB"></i></div><small id="r13ldL">LOAD</small>
+  <div class="r13rq" id="r13q0"></div><div class="r13rs" id="r13a0">NAHI</div><div class="r13rq" id="r13q1"></div><div class="r13rs" id="r13a1">NAHI</div><div class="r13rq" id="r13q2"></div><div class="r13rs" id="r13a2">NAHI</div><div class="r13rq" id="r13q3"></div><div class="r13rs" id="r13a3">NAHI</div><div class="r13rq" id="r13q4"></div><div class="r13rs" id="r13a4">NAHI</div><div class="r13rq" id="r13q5"></div><div class="r13rs" id="r13a5">NAHI</div><div class="r13rq" id="r13q6"></div><div class="r13rs" id="r13a6">NAHI</div><div class="r13rq" id="r13q7"></div><div class="r13rs" id="r13a7">NAHI</div>
+  <div class="r13bb" id="r13kid" style="left:80px;top:70px">Pahunch gaye?</div>
+  <div id="r13hold"></div><div id="r13hc"><i id="r13hh"></i></div><div id="r13new">NAYA MSG</div><div id="r13resp">JAWAB</div>
+  <div id="r13pipe"></div><div class="r13fl" id="r13f0"></div><div class="r13fl" id="r13f1"></div><div class="r13fl" id="r13f2"></div><div class="r13fl" id="r13f3"></div><div class="r13fl" id="r13f4"></div><div class="r13fl" id="r13f5"></div>
+  <div id="r13two"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TWO-WAY</span><b><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>
+</div>
+<div id="r13use">
+  <div class="r13col" id="r13cW"><h5>WEBSOCKET</h5></div><div class="r13col" id="r13cP"><h5>POLLING</h5></div>
+  <div class="r13ch" id="r13uChat" style="left:110px;top:190px">Chat</div><div class="r13ch" id="r13uScore" style="left:110px;top:300px">Live score</div>
+  <div class="r13ch" id="r13uGame" style="left:110px;top:410px">Multiplayer game</div>
+  <div class="r13ch n" id="r13uOrd" style="left:580px;top:190px">Order status</div><div class="r13ch n" id="r13uDash" style="left:580px;top:300px">Daily report</div>
+</div>
+<div class="r13tg" id="r13tPoll">POLLING: BAAR BAAR POOCHNA</div><div class="r13tg red" id="r13tWaste">REQUESTS WASTE + SERVER LOAD</div>
+<div class="r13tg" id="r13tLong">LONG POLLING: JAWAB ROK KE</div><div class="r13tg" id="r13tWs">WEBSOCKET: CONNECTION KHULA</div>
+</div>
+      </div>
+      <div id="recap" class="clip scene" data-start="30.862" data-duration="6.016" data-track-index="2">
+<div class="rc13" id="rc130"><span class="ck13"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WebSocket = <span class="hl">persistent</span> connection</span></div>
+<div class="rc13" id="rc131"><span class="ck13"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="hl">Two-way</span>, real-time</span></div>
+<div class="rc13" id="rc132"><span class="ck13"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Lakhon open connections sambhalo</span></div>
+      </div>
+      <div id="cta" class="clip scene" data-start="36.878" data-duration="5.532" data-track-index="1">
+        <div class="c0"><svg viewBox="0 0 24 28"><path d="M4 2h16v24l-8-6-8 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>DOST KO BHEJO</div>
+        <div class="c1">FOLLOW</div>
+        <div class="c2">Roz 1 System Design concept</div>
+        <div class="c3">@reeltohire</div>
+        <div class="c4">Kal: <span class="hl">Retry ki galti</span></div>
+      </div>
+      <div class="clip ttl" id="ttl2" data-start="4.687" data-duration="5.155" data-track-index="3"><h2>Polling</h2></div>
+      <div class="clip ttl" id="ttl3" data-start="9.842" data-duration="4.107" data-track-index="3"><h2>Waste</h2></div>
+      <div class="clip ttl" id="ttl4" data-start="13.949" data-duration="5.147" data-track-index="3"><h2>Long polling</h2></div>
+      <div class="clip ttl" id="ttl5" data-start="19.096" data-duration="5.253" data-track-index="3"><h2>WebSocket</h2></div>
+      <div class="clip ttl" id="ttl6" data-start="24.349" data-duration="6.513" data-track-index="3"><h2>Kab kya</h2></div>
+      <div class="clip ttl" id="ttl7" data-start="30.862" data-duration="6.016" data-track-index="3"><h2>Interview mein bolo</h2></div>
+      <div class="clip cap" id="cap1_0" data-start="0.000" data-duration="2.282" data-track-index="4"><p>Chat app mein message <span class="hl">turant</span> kaise aata hai?</p></div>
+      <div class="clip cap" id="cap1_1" data-start="2.282" data-duration="2.405" data-track-index="4"><p>Har second poochna? <span class="hl g">Nahi</span>! Dekho.</p></div>
+      <div class="clip cap" id="cap2_0" data-start="4.687" data-duration="1.372" data-track-index="4"><p><span class="hl">Polling</span> matlab client baar</p></div>
+      <div class="clip cap" id="cap2_1" data-start="6.059" data-duration="1.530" data-track-index="4"><p>baar poochta hai: kuch naya?</p></div>
+      <div class="clip cap" id="cap2_2" data-start="7.589" data-duration="2.253" data-track-index="4"><p>Jaise car mein bachcha: <span class="hl g">pahunch gaye?</span></p></div>
+      <div class="clip cap" id="cap3_0" data-start="9.842" data-duration="1.355" data-track-index="4"><p>Zyadatar jawab: nahi.</p></div>
+      <div class="clip cap" id="cap3_1" data-start="11.197" data-duration="1.226" data-track-index="4"><p>Toh <span class="hl">requests waste</span>,</p></div>
+      <div class="clip cap" id="cap3_2" data-start="12.423" data-duration="1.526" data-track-index="4"><p>aur <span class="hl g">server pe load</span>.</p></div>
+      <div class="clip cap" id="cap4_0" data-start="13.949" data-duration="0.953" data-track-index="4"><p><span class="hl">Long polling</span>: server jawab rok ke rakhta hai,</p></div>
+      <div class="clip cap" id="cap4_1" data-start="14.902" data-duration="4.194" data-track-index="4"><p>jab tak naya data na aaye. <span class="hl g">Kam waste</span>.</p></div>
+      <div class="clip cap" id="cap5_0" data-start="19.096" data-duration="2.447" data-track-index="4"><p><span class="hl">WebSocket</span>: ek connection khula rehta hai,</p></div>
+      <div class="clip cap" id="cap5_1" data-start="21.543" data-duration="1.373" data-track-index="4"><p>server khud bhejta hai.</p></div>
+      <div class="clip cap" id="cap5_2" data-start="22.916" data-duration="1.433" data-track-index="4"><p><span class="hl g">Two-way, real-time</span>.</p></div>
+      <div class="clip cap" id="cap6_0" data-start="24.349" data-duration="1.143" data-track-index="4"><p>Chat, live score,</p></div>
+      <div class="clip cap" id="cap6_1" data-start="25.492" data-duration="2.071" data-track-index="4"><p>multiplayer game = <span class="hl">WebSocket</span>.</p></div>
+      <div class="clip cap" id="cap6_2" data-start="27.562" data-duration="3.300" data-track-index="4"><p>Kabhi kabhi update = <span class="hl g">simple polling</span> kaafi.</p></div>
+      <div class="clip cap" id="cap7_0" data-start="30.862" data-duration="2.490" data-track-index="4"><p>Interview mein bolo: WebSocket = persistent,</p></div>
+      <div class="clip cap" id="cap7_1" data-start="33.352" data-duration="0.453" data-track-index="4"><p>two-way.</p></div>
+      <div class="clip cap" id="cap7_2" data-start="33.805" data-duration="3.073" data-track-index="4"><p>Par lakhon open connections <span class="hl g">sambhalne padte hain</span>.</p></div>
+      <div class="clip cap" id="cap8_0" data-start="36.878" data-duration="2.653" data-track-index="4"><p><span class="hl">Bhejo</span> us dost ko jo chat app bana raha hai.</p></div>
+      <div class="clip cap" id="cap8_1" data-start="39.531" data-duration="2.879" data-track-index="4"><p>Follow karo, kal: <span class="hl">Retry ki galti</span>.</p></div>
+      <audio id="vo1" class="clip" src="voice/bunty-full/_tight/vo01.wav" data-start="0.25" data-duration="4.137" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="voice/bunty-full/_tight/vo02.wav" data-start="4.687" data-duration="4.854" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="voice/bunty-full/_tight/vo03.wav" data-start="9.842" data-duration="3.807" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="voice/bunty-full/_tight/vo04.wav" data-start="13.949" data-duration="4.847" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="voice/bunty-full/_tight/vo05.wav" data-start="19.096" data-duration="4.954" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="voice/bunty-full/_tight/vo06.wav" data-start="24.349" data-duration="6.212" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="voice/bunty-full/_tight/vo07.wav" data-start="30.862" data-duration="5.716" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="voice/bunty-full/_tight/vo08.wav" data-start="36.878" data-duration="4.627" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="audio/sfx-bunty-full.wav" data-start="0" data-duration="42.41" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const S = [0.0, 4.687, 9.842, 13.949, 19.096, 24.349, 30.862, 36.878], E = [4.687, 9.842, 13.949, 19.096, 24.349, 30.862, 36.878, 42.41], V = [0.25, 4.687, 9.842, 13.949, 19.096, 24.349, 30.862, 36.878], TOTAL = 42.41;
+      const D = [4.137, 4.854, 3.807, 4.847, 4.954, 6.212, 5.716, 4.627];          // voice length per line
+      const PZ = [[2.282, 3.336, 3.892], [5.524, 7.013, 7.588, 8.864], [10.803, 11.345, 12.499], [14.902, 18.059], [19.899, 22.737, 23.346], [24.511, 26.647, 27.751, 28.006, 28.982], [31.88, 32.137, 33.85, 34.371], [39.274, 39.988, 40.422]];  // absolute pause times per line
+      const at = (i, f) => V[i] + D[i] * f;                         // time at fraction f of line i's voice
+      const lastP = (i, f) => (PZ[i].length ? PZ[i][PZ[i].length - 1] : at(i, f));
+      const TOK = {"navy900": "#0A1222", "navy700": "#1A2B4C", "screen": "#0B1324", "body": "#EEF2F7", "ear": "#C3CEDD", "cyan": "#38BDF8", "green": "#22C55E", "red": "#F43F5E", "panel": "#13213D", "line": "#27406B", "muted": "#8FA3C7"}, LAY = {"header_y": 240, "title_y": 392, "stage_y": 450, "stage_h": 650, "cap_bottom": 1250, "cap_left": 90, "cap_right": 130, "top": 250, "bottom": 1520, "left": 64, "right": 950};
+      const HOOK_PING = {"x": 60, "y": 1010, "scale": 0.28};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+// ── Ping helper: poses, faces, cursor blink, ear flick, antenna glow ─────────────
+const P = (() => {
+  const el = "#ping", W0 = 400;
+  const pose = {
+    hook:  HOOK_PING,
+    badge: { x: LAY.left, y: LAY.header_y - 10, scale: 136 / W0 },
+    cta:   { x: 390, y: 330, scale: .75 },
+  };
+  const FACES = ["play", "q", "x", "ok"];
+  const api = {
+    set(name, t) { tl.set(el, pose[name], t); },
+    move(name, t, d = .6, ease = "power3.inOut") { tl.to(el, { ...pose[name], duration: d, ease }, t); },
+    face(t, kind, hold = 1.2) {   // swap the screen content: "q" = ?, "x" = !, "ok" = ✓
+      FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === kind ? 1 : 0 }, t));
+      tl.fromTo("#ping-face-" + kind, { scale: .4, svgOrigin: "540 500" }, { scale: 1, svgOrigin: "540 500", duration: .3, ease: "back.out(3)" }, t);
+      if (hold < 60) FACES.forEach(f => tl.set("#ping-face-" + f, { opacity: f === "play" ? 1 : 0 }, t + hold));
+    },
+    flick(t) {   // ears ±6° from rest, 180ms ease-out, pivot at ear tops
+      tl.to("#ping-earL", { rotation: -6, svgOrigin: "285 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earL", { rotation: 0,  svgOrigin: "285 450", duration: .18, ease: "power2.in" }, t + .18)
+        .to("#ping-earR", { rotation: 6,  svgOrigin: "795 450", duration: .18, ease: "power2.out" }, t)
+        .to("#ping-earR", { rotation: 0,  svgOrigin: "795 450", duration: .18, ease: "power2.in" }, t + .18);
+    },
+    hop(t, h = 22) { tl.to("#ping .ping-svg", { y: -h, duration: .16, ease: "power2.out", yoyo: true, repeat: 1 }, t); },
+    shake(t) { tl.to("#ping .ping-svg", { x: 8, duration: .05, yoyo: true, repeat: 7 }, t); },
+    glow(t, color = TOK.green, hold = 1.4) {   // antenna tip lights up (green = success)
+      tl.to("#ping-tip", { fill: color, duration: .15 }, t)
+        .fromTo("#ping-glow", { attr: { r: 32 }, fill: color, opacity: .75 }, { attr: { r: 96 }, opacity: 0, duration: .7, ease: "power2.out" }, t);
+      if (hold < 60) tl.to("#ping-tip", { fill: TOK.cyan, duration: .3 }, t + hold);
+    },
+    blink(from, to) {   // README: step timing, ~530ms on / 530ms off
+      for (let t = from + .53; t < to; t += 1.06) {
+        tl.set("#ping-cursor", { opacity: 0 }, t).set("#ping-cursor", { opacity: 1 }, Math.min(t + .53, to));
+      }
+    },
+  };
+  return api;
+})();
+// slow "camera" push on a stage container: cam("#sbox", t, {scale, x, y}, dur)
+const cam = (sel, t, to, d = 1.2) => tl.to(sel, { ...to, duration: d, ease: "power2.inOut" }, t);
+
+      // ── chrome ──
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+      document.querySelectorAll(".cap p").forEach(p => {
+        const st = +p.parentElement.dataset.start;
+        if (st < .05) tl.fromTo(p, { scale: 1.08 }, { scale: 1, duration: .3, ease: "back.out(2)" }, 0);
+        else tl.from(p, { y: 28, opacity: 0, scale: .96, duration: .22, ease: "back.out(2)" }, st + .01);
+      });
+      document.querySelectorAll(".ttl h2").forEach(h => {
+        tl.from(h, { y: -24, opacity: 0, duration: .35, ease: "power3.out" }, +h.parentElement.dataset.start + .02);
+      });
+      P.blink(0, TOTAL);
+
+      // ── hook: frame 0 = full title card (grid thumbnail); Ping in the scene, then → corner badge ──
+      P.set("hook", 0);
+      tl.fromTo("#hook .k2", { scale: 1.1 }, { scale: 1, duration: .45, ease: "back.out(2.5)" }, 0)
+        .fromTo("#hook .k3", { scale: 1.2 }, { scale: 1, duration: .4, ease: "back.out(3)" }, .2);
+      P.move("badge", E[0] - .55, .55);
+      tl.to("#hook > *", { opacity: 0, duration: .3, ease: "power2.in" }, E[0] - .4);
+      P.flick(E[0] + .05);
+
+function r13tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r13pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r13shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+function r13stamp(sel, t) { tl.to(sel, { opacity: 1, duration: .1 }, t).fromTo(sel, { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, t); }
+
+P.face(0, "q", E[0] - .6);
+// messages fly server -> phone through the open pipe, landing as chat bubbles right away
+[0, 1, 2].forEach(j => {
+  const t0 = j * .38;
+  tl.fromTo("#h13d" + j, { x: 0, opacity: 1 }, { x: -380, duration: .3, ease: "power1.in", immediateRender: j === 0 }, t0).to("#h13d" + j, { opacity: 0, duration: .05 }, t0 + .3);
+  tl.to("#h13b" + j, { opacity: 1, duration: .1 }, t0 + .3).fromTo("#h13b" + j, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t0 + .3);
+});
+tl.to("#h13hand", { rotation: 360 * 4, duration: 3.531, ease: "none" }, 0);
+tl.fromTo("#h13x", { rotation: -5, scaleX: 0, transformOrigin: "0 50%" }, { rotation: -5, scaleX: 1, duration: .25, ease: "power2.out" }, 1.200);
+tl.to("#h13clk", { borderColor: TOK.red, duration: .2 }, 1.200).to("#h13clk b", { color: TOK.red, duration: .2 }, 1.200);
+r13shake("#h13clk", 3.531); P.shake(3.531);
+tl.fromTo("#h13pipe", { scaleY: 1 }, { scaleY: 1.5, duration: .25, yoyo: true, repeat: 1 }, 4.089);
+
+
+// ── scene r13main ──
+const r132 = {"polling": 4.687, "baar": 5.803, "naya": 6.93, "car": 8.133, "pahunch": 8.925}, r133 = {"nahi": 10.714, "waste": 12.168, "load": 13.383}, r134 = {"long": 13.949, "rok": 15.699, "naya": 16.964, "kam": 18.219}, r135 = {"ws": 19.096, "conn": 19.884, "khud": 21.692, "two": 22.826, "rt": 23.376}, r136 = {"chat": 24.349, "score": 25.007, "game": 26.026, "ws": 26.424, "kabhi": 27.902, "polling": 29.437};
+
+function r13tag(sel, t, hold) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t).to(sel, { opacity: 0, duration: .2 }, t + hold); }
+function r13pop(sel, t) { tl.to(sel, { opacity: 1, duration: .15 }, t).fromTo(sel, { scale: .3 }, { scale: 1, duration: .3, ease: "back.out(3)" }, t); }
+function r13shake(sel, t) { tl.fromTo(sel, { x: -10 }, { x: 0, duration: .45, ease: "elastic.out(1,.25)" }, t); }
+function r13stamp(sel, t) { tl.to(sel, { opacity: 1, duration: .1 }, t).fromTo(sel, { scale: 1.8 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, t); }
+
+// 2 · polling: the client asks again and again ("kuch naya?") like a kid in the car ("pahunch gaye?")
+r13pop("#r13ph", S[1] + .05); r13pop("#r13sv", S[1] + .2);
+r13tag("#r13tPoll", r132.polling, E[1] - r132.polling - .1);
+const r13per = (E[2] - r132.baar) / 8;
+for (let j = 0; j < 8; j++) {
+  const t0 = r132.baar + j * r13per;
+  tl.fromTo("#r13q" + j, { x: 0, opacity: 1 }, { x: 390, duration: .35, ease: "power1.in" }, t0).to("#r13q" + j, { opacity: 0, duration: .05 }, t0 + .35);
+  tl.fromTo("#r13a" + j, { x: 0, opacity: 1 }, { x: -330, duration: .35, ease: "power1.in" }, t0 + .4).to("#r13a" + j, { opacity: 0, duration: .1 }, t0 + .75);
+  tl.fromTo("#r13ph", { scale: 1.04 }, { scale: 1, duration: .2 }, t0);
+}
+tl.to("#r13kid", { opacity: 1, duration: .1 }, r132.car).fromTo("#r13kid", { scale: .4 }, { scale: 1, duration: .3, ease: "back.out(3)" }, r132.car);
+tl.fromTo("#r13kid", { scale: 1.15 }, { scale: 1, duration: .3, ease: "back.out(3)", immediateRender: false }, r132.pahunch);
+tl.to("#r13kid", { opacity: 0, duration: .2 }, E[1] - .1);
+// 3 · most answers are "nahi": wasted requests, load on the server
+r13tag("#r13tWaste", r133.waste - .1, E[2] - r133.waste);
+tl.to("#r13ld, #r13ldL", { opacity: 1, duration: .2 }, S[2]);
+tl.to("#r13ldB", { width: "92%", background: TOK.red, duration: E[2] - S[2] - .3, ease: "power1.in" }, S[2]);
+tl.to("#r13sv", { borderColor: TOK.red, duration: .2 }, r133.load); r13shake("#r13sv", r133.load);
+P.face(r133.nahi, "x", .9);
+tl.to("#r13ld, #r13ldL", { opacity: 0, duration: .2 }, S[3]).to("#r13sv", { borderColor: TOK.cyan, duration: .2 }, S[3]);
+// 4 · long polling: one request held open until new data, then answered
+r13tag("#r13tLong", r134.long, E[3] - r134.long - .1);
+tl.fromTo("#r13hold", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: .4, ease: "power2.out" }, r134.long + .2);
+r13pop("#r13hc", r134.rok); tl.to("#r13hh", { rotation: 540, duration: r134.naya - r134.rok, ease: "none" }, r134.rok);
+r13pop("#r13new", r134.naya - .2); tl.to("#r13new", { y: 120, opacity: 0, duration: .35 }, r134.naya + .3);
+tl.to("#r13resp", { opacity: 1, duration: .1 }, r134.naya + .5).to("#r13resp", { x: -330, duration: .4, ease: "power2.in" }, r134.naya + .5)
+  .to("#r13resp", { opacity: 0, duration: .1 }, r134.naya + .9);
+tl.to("#r13hold", { background: TOK.green, duration: .2 }, r134.naya + .5);
+tl.fromTo("#r13hold", { scaleY: 2 }, { scaleY: 1, duration: .3, immediateRender: false }, r134.kam);
+tl.to("#r13hold, #r13hc", { opacity: 0, duration: .2 }, S[4]);
+// 5 · WebSocket: one connection stays open, the server pushes by itself, two-way, real-time
+r13tag("#r13tWs", r135.ws, E[4] - r135.ws - .1);
+tl.fromTo("#r13pipe", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: .45, ease: "power2.out" }, r135.conn - .1);
+[0, 1, 2].forEach(j => {
+  const t0 = r135.khud + j * .45;
+  tl.fromTo("#r13f" + j, { x: 700, opacity: 1 }, { x: 300, duration: .4, ease: "none" }, t0).to("#r13f" + j, { opacity: 0, duration: .05 }, t0 + .4);
+});
+[3, 4, 5].forEach((j, n) => {
+  const t0 = r135.two + n * .4, back = n % 2;
+  tl.fromTo("#r13f" + j, { x: back ? 700 : 300, opacity: 1 }, { x: back ? 300 : 700, duration: .4, ease: "none" }, t0).to("#r13f" + j, { opacity: 0, duration: .05 }, t0 + .4);
+});
+r13pop("#r13two", r135.two);
+tl.to("#r13ph", { borderColor: TOK.green, duration: .2 }, r135.rt).to("#r13sv", { borderColor: TOK.green, duration: .2 }, r135.rt);
+P.glow(r135.rt, TOK.green, .8);
+tl.to("#r13lane", { opacity: 0, duration: .25 }, S[5]);
+// 6 · chat / live score / multiplayer = WebSocket; rare updates = simple polling is enough
+tl.to("#r13use", { opacity: 1, duration: .2 }, S[5]);
+tl.from(".r13col", { scale: .6, opacity: 0, duration: .35, stagger: .12, ease: "back.out(2)" }, S[5] + .05);
+[["#r13uChat", "chat"], ["#r13uScore", "score"], ["#r13uGame", "game"], ["#r13uOrd", "kabhi"], ["#r13uDash", "kabhi"]].forEach(([s, w], j) => {
+  const t = r136[w] + (j === 4 ? .3 : 0);
+  tl.to(s, { opacity: 1, duration: .1 }, t).fromTo(s, { y: -80 }, { y: 0, duration: .4, ease: "bounce.out" }, t);
+});
+tl.fromTo("#r13cW", { scale: 1.05 }, { scale: 1, duration: .3 }, r136.ws).fromTo("#r13cP", { scale: 1.05 }, { scale: 1, duration: .3 }, r136.kabhi);
+
+// ── scene recap ──
+
+tl.from("#recap .rc13", { x: -80, opacity: 0, duration: .4, stagger: .12, ease: "power3.out" }, S[6] + .05);
+tl.set("#recap .ck13", { background: TOK.line, color: TOK.line }, 0);
+[33.052672, 33.710012, 34.990396000000004].forEach((t, k) => {
+  tl.to("#rc13" + k + " .ck13", { background: TOK.green, color: TOK.navy900, duration: .2 }, t)
+    .fromTo("#rc13" + k + " .ck13", { scale: .5 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t)
+    .to("#rc13" + k, { borderColor: TOK.green, scale: 1.03, duration: .2 }, t).to("#rc13" + k, { scale: 1, duration: .25 }, t + .25);
+});
+P.face(33.053, "ok", 3.725); P.glow(34.990, TOK.green, .8);
+document.querySelector("#cta .c0 svg path").setAttribute("d", "M2 13L22 3l-6 22-5-9z M11 16L22 3");
+
+
+      // ── CTA: save first, then follow; Ping back, green antenna = hired ──
+      const CS = S[S.length - 1], SAVE_T = 36.978, FOLLOW_T = 39.14523;
+      P.move("cta", CS, .5, "back.out(1.4)");
+      tl.from("#cta .c0", { scale: .5, opacity: 0, duration: .4, ease: "back.out(2.6)" }, SAVE_T)
+        .to("#cta .c0", { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, SAVE_T + .5)
+        .from("#cta .c1", { scale: .5, opacity: 0, duration: .45, ease: "back.out(2.2)" }, FOLLOW_T)
+        .to("#cta .c1", { scale: 1.06, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, FOLLOW_T + .6)
+        .from("#cta .c2", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .25)
+        .from("#cta .c3", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .4)
+        .from("#cta .c4", { y: 30, opacity: 0, duration: .35 }, FOLLOW_T + .55);
+      P.flick(SAVE_T + .1); P.glow(FOLLOW_T + .1, TOK.green, 99); P.hop(FOLLOW_T + .3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
