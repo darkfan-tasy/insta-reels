@@ -1,7 +1,7 @@
 # ExplainFrame Studio — build queue
 
 The Jarvis app reads this file: every sample line below ends with DONE when its video and cover are finished, and with POSTED <day> once it is on
-@explainframestudio. Voice and render run in the cloud environment "Studio"; finished files go on the branch `results-explainframe`.
+@explainframestudio. Voice and render run in the cloud environment "Studio"; Jarvis brings the finished files back into results/.
 
 Rules for every agency reel: client-style, the PROSPECT's own brand look (colours/logo style taken from their Instagram), never
 Ping / @reeltohire / Reel to Hire branding. Copy the standalone structure of `sample01-codenest-api/` (script.py + build.py,

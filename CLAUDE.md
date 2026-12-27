@@ -8,8 +8,8 @@ Source of truth (read these first, follow them, keep them updated):
 Where the work runs (since 27 Dec 2026 everything starts in the Jarvis app on the phone):
 - On the phone: topics, scripts, scenes, captions, planning. In the cloud, environment **"Studio"** (it replaces "reels"; older notes that say
   "reels" mean Studio): voice, Whisper check, render, cover. Jarvis starts it with the right environment by itself.
-- A finished video comes back on the branch `results-reels` (agency: `results-explainframe`): only the mp4, cover and caption, one commit,
-  force-pushed. Jarvis shows it in the app and can put it into Drive with the phone's login (the Drive login in the cloud runs out every 7 days).
+- A cloud session's answer and the finished files (mp4, cover, caption) come back on a branch of their own that Jarvis names in the task; Jarvis shows them in the app
+  (folder results/) and can put them into Drive with the phone's login (the Drive login in the cloud runs out every 7 days).
 - **METRICOOL TRAP (found 27 Dec): brand 7447061 is connected to @explainframestudio now, not to @reeltohire** (its label still says reeltohire).
   Never schedule a Reel to Hire reel there, and do not read its numbers as Reel to Hire's. Check `instagramData` in getBrandSettings before every use.
 - Work goes to `main`. Do not leave finished work on a claude/... branch: S2-S6 lay unseen on one for two weeks.
