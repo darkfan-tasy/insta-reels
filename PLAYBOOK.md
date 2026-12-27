@@ -239,3 +239,11 @@ Next kaunsa concept? 👇 <option 1>, <option 2> ya <option 3>?
   The SEND share-intent to ReelShareHandlerActivity only opens the home feed. Read the screen with `uiautomator dump`.
   Caption (ASCII only, typed via `input text`) and cover (Edit cover → Add from camera roll → newest → Finished tick) both tested OK.
   All of it is in template/ig_post.py (stops before Share unless --share; the Next→Share last step is not tested yet). Captions for phone posting must be ASCII: no emoji/Devanagari.
+- Batch 1 (28 Dec): a nukta changes the sound in v3: "ग़लती" came out "ghalti" -> write "गलती" in voice_text.json. Whisper (Hindi mode)
+  misreads Roman tech words often ("B-tree" -> "भीटरी", "ACID" -> "asset"): run English mode on the doubtful line before re-rolling;
+  "ACID" came back "asset" even in a control sentence, so that one is Whisper, not the voice.
+- Batch 1: a calmer re-roll can pass PITCH/FLAT and then trip LOUD (low crest factor -> it reaches the full -16 LUFS while the
+  peak-capped lines sit lower). Fix per line in build.py: LINE_TRIM + wrap rk._line_gain (reel14/15), then move _tight aside.
+- Batch 1: hyperframes lint "gsap_css_transform_conflict" = a CSS transform (scaleX(0), rotate) on an element GSAP also animates;
+  put the start transform in tl.fromTo instead. fromTo on a hidden element needs immediateRender:false or it shows from t=0.
+- Batch 1: 6 reels in one session ≈ 2.8k credits; render ≈ 1.5 min each; one reel end to end ≈ 35-45 min incl. re-rolls and frame checks.

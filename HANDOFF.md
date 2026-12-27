@@ -326,3 +326,26 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   Files also on branch results-explainframe. QUEUE rows S4/S5 → `draft`. ElevenLabs: ~390 characters (6 re-rolls).
 - S4 still runs long (62 s); trim the script if Anupam wants it nearer 45 s. Nothing posted.
 - 27 Dec (night): Anupam approved S2-S6 for posting 28 Dec - 1 Jan at ~19:20 IST (QUEUE rows -> approved).
+
+## 28 Dec 2026 — BATCH 1 (reels 10-15) produced in one cloud run (not posted, QUEUE rows stay `draft`)
+- Every reel: mix written from the approved caption (script.py) + voice/voice_text.json (spoken text), eleven_v3 Bunty whole take,
+  snapped split, Whisper per line (Hindi + English mode for doubtful words), re-rolls, build.py main scene (beats from ElevenLabs
+  timestamps, re-rolled lines via F_FIX), 30 fps high render, verify_render OK + review_voice OK, cover, out/reelNN-caption.txt,
+  caption-ascii.txt. Committed per reel on main; mp4/cover/caption(+ascii) on results-reels in results/<reel folder>/.
+| Reel | Length | LUFS | Re-rolls (picked) | Notes |
+|---|---|---|---|---|
+| 10 API Gateway | 46.7 s | -16.2 | 3 rb ("pe ID" garbled) | — |
+| 11 DB Indexing | 45.2 s | -15.7 | 1 ra ("kya karoge" slurred), 4 re (B-tree; rb was clean but PITCH 160 Hz) | — |
+| 12 SQL vs NoSQL | 45.6 s | -16.1 | none picked (3: 2 tries) | "ACID": Whisper hears "asset" in every take AND in a control ("नींबू में एसिड") -> Whisper bias, kept take 1. Listen. Line 1 says "40 second mein clear": the concept ends ~39.5 s, CTA after. |
+| 13 WebSockets vs Polling | 42.4 s | -16.9 | 8 rb ("ग़लती" read "ghalti", "chat app" blurred) | line 1 PITCH (144 vs 125 Hz) ACCEPTED: 4 re-rolls all 145-186 Hz = Bunty's hook register (like reel09 line 4) |
+| 14 Retry storm | 44.7 s | -16.5 | 2 rc (FLAT range 59 Hz), 4 rb (PITCH 154 Hz) | build.py LINE_TRIM vo02 -1.8 dB (LOUD otherwise) |
+| 15 Vertical vs Horizontal | 42.7 s | -16.6 | 6 rc ("वहार application"; ra clean but PITCH) | LINE_TRIM vo06/vo07 -1.2 dB |
+- ElevenLabs: 2,785 credits for the batch (~464/reel incl. ~25 re-roll takes); 85,367 left.
+- Caption text: no meaning changes. Only voice-side spellings (voice_text.json), e.g. "429" spoken "फ़ोर ट्वेंटी नाइन", "=" spoken "मतलब",
+  "+" spoken "और", ग़लती -> गलती in the voice. CTA chips: reels 11 + 15 open with "Save" (kit bookmark), the others "DOST KO BHEJO" (paper plane).
+- Drive: NOT uploaded. drive_put.py check -> invalid_grant with the GDRIVE_OAUTH_JSON on Studio (the 27 Dec token). Renew + re-run
+  `python3 template/drive_put.py put reelNN-*/out/reelNN.mp4 reelNN-*/out/reelNN-cover.png reelNN-*/out/reelNN-caption.txt --dest reelNN-<slug>`
+  for 10-15 (renders are on results-reels; voice lines are in git).
+- template/cover/make_cover.py: new env COVER_TITLE_MAX (default 200 = old behaviour); short two-line titles need ~150 to keep the pill in the 3:4 crop.
+- QUEUE.md paths say results/reelNN.mp4; on results-reels the files sit in results/<reel folder>/reelNN.mp4 (same layout as reel09).
+- Open: Anupam approves the batch (QUEUE rows -> approved). Drive login. Listen to: 12 line 3 "ACID", 13 line 1 (higher pitch hook).
