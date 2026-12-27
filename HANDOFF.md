@@ -296,3 +296,9 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   `python3 template/drive_put.py put reel09-db-replication/out/reel09.mp4 reel09-db-replication/out/reel09-cover.png reel09-db-replication/out/reel09-caption.txt --dest reel09-db-replication`
   and `... put reel09-db-replication/voice/bunty-full --dest reel09-db-replication/voice`.
 - Files sent to the phone via branch jarvis/c1798389015166338 (and results-reels). Nothing posted or scheduled.
+
+## 27 Dec 2026 (evening) — Reel 09 approved; posting scheduled via the Instagram app on the phone
+- Anupam approved reel09 (49.8 s) for Mon 28 Dec 10:00 IST. Phone session job (one-shot, durable) at 04:22 UTC runs
+  template/ig_post.py with results/reel09.mp4 + cover + reel09-db-replication/caption-ascii.txt, checks the screen, then shares ~10:00 IST.
+- Phone posting = adb into the Instagram app (no Metricool for @reeltohire). Captions must be ASCII. Final Next→Share step untested until this post.
+- Drive: GDRIVE_OAUTH_JSON missing in the Studio env → reel09 not in Drive yet (files on results-reels + results/).
