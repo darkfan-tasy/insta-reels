@@ -5,8 +5,17 @@ Source of truth (read these first, follow them, keep them updated):
 - **HANDOFF.md** — project state: what's done per reel, decisions, open items. Append a dated entry after each reel.
 - METRICS.md — per-reel numbers; template/README.md — the reel kit (reelkit.py) and scene JS cheat-sheet.
 
-Cloud sessions (the default now — Anupam works from the phone):
-- Environment "reels" has ffmpeg, Noto fonts (Devanagari + emoji), hyperframes@0.8.162 + its Chrome, torch (CPU), transformers, playwright.
+Where the work runs (since 27 Dec 2026 everything starts in the Jarvis app on the phone):
+- On the phone: topics, scripts, scenes, captions, planning. In the cloud, environment **"Studio"** (it replaces "reels"; older notes that say
+  "reels" mean Studio): voice, Whisper check, render, cover. Jarvis starts it with the right environment by itself.
+- A finished video comes back on the branch `results-reels` (agency: `results-explainframe`): only the mp4, cover and caption, one commit,
+  force-pushed. Jarvis shows it in the app and can put it into Drive with the phone's login (the Drive login in the cloud runs out every 7 days).
+- **METRICOOL TRAP (found 27 Dec): brand 7447061 is connected to @explainframestudio now, not to @reeltohire** (its label still says reeltohire).
+  Never schedule a Reel to Hire reel there, and do not read its numbers as Reel to Hire's. Check `instagramData` in getBrandSettings before every use.
+- Work goes to `main`. Do not leave finished work on a claude/... branch: S2-S6 lay unseen on one for two weeks.
+
+Cloud details:
+- The environment has ffmpeg, Noto fonts (Devanagari + emoji), hyperframes@0.8.162 + its Chrome, torch (CPU), transformers, playwright.
   Use plain `python3` everywhere; the `../voice-tests/.venv-*` paths and the `.command` launchers are legacy Mac-only.
 - ElevenLabs: `ELEVENLABS_API_KEY` is a placeholder; the network proxy adds the real `xi-api-key` header for api.elevenlabs.io.
   Never write a real key into a file, env var, commit or chat.

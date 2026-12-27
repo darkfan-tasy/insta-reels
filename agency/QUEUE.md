@@ -1,4 +1,7 @@
-# ExplainFrame Studio — build queue (for cloud sessions on the "reels" environment)
+# ExplainFrame Studio — build queue
+
+The Jarvis app reads this file: every sample line below ends with DONE when its video and cover are finished, and with POSTED <day> once it is on
+@explainframestudio. Voice and render run in the cloud environment "Studio"; finished files go on the branch `results-explainframe`.
 
 Rules for every agency reel: client-style, the PROSPECT's own brand look (colours/logo style taken from their Instagram), never
 Ping / @reeltohire / Reel to Hire branding. Copy the standalone structure of `sample01-codenest-api/` (script.py + build.py,
@@ -7,14 +10,14 @@ render, LOOK at frames from every scene, send the mp4 to Anupam, `git add -f` th
 Personalised reels (P1, P2) are sent privately to that brand only — never posted on the agency page.
 
 ## Order
-1. sample01 (CodeNest, "What is an API?") — DONE.
+1. sample01 (Byteshala, first called CodeNest, "What is an API?") — DONE, POSTED 18 Dec 2026.
 2. P1 IELTS Ninja — personalised — DONE (sent).
 3. P2 PurpleTutor — personalised — DONE (sent).
 4. Portfolio samples S2-S6 — scripts APPROVED by Anupam (14 Dec 2026, "OK all"); build.py written + frames checked for all five
    (estimated timing, silent). DONE 14 Dec 2026: voiced, Whisper-checked, rendered, sent to Anupam (see HANDOFF).
    Drive upload DONE 16 Dec (Reel to Hire/agency/<folder>/).
 
-### S2-S6 next steps (in a session on the "reels" environment), per folder s2-… s6-…
+### S2-S6 next steps (finished 14-16 Dec; kept as the recipe, in the cloud environment "Studio"), per folder s2-… s6-…
     cd agency/sN-…; python3 ../make_voice.py            # whole take -> voice/vo01..NN.wav (voice id + tags in script.py)
     python3 ../make_voice.py --check                    # Whisper each line; --reroll N for bad lines
     python3 build.py                                     # re-time to the real voice
@@ -44,9 +47,9 @@ Lines (7):
 7. "Live coding classes for ages 6-15 — follow PurpleTutor."  (CTA, @purpletutor)
 
 ## Portfolio samples S2-S6 (made-up brands; ~30-45 s each; one per sub-segment, vary the visual style)
-- S2 Exam coaching (JEE/NEET) — "Newton's 3rd law in 40 seconds" (rocket / boat push analogy), brand "Rankora Classes", doodle style.
-- S3 Test prep — "3 IELTS Speaking mistakes that cost you a band", brand "BandUp IELTS", bold kinetic-typography style.
-- S4 Upskilling — "AI vs ML vs Deep Learning" (nested circles + chai analogy), brand "SkillSetu", clean flat style.
-- S5 Language — "'I am having a car' — 3 common English mistakes", brand "BolEnglish", Hinglish, chat-bubble style.
-- S6 Kids learning — "How does a robot 'see'? (sensors)", brand "Botbuddy Labs", colourful character style.
+- S2 Exam coaching (JEE/NEET) — "Newton's 3rd law in 40 seconds" (rocket / boat push analogy), brand "Rankora Classes", doodle style. DONE, not on the page yet.
+- S3 Test prep — "3 IELTS Speaking mistakes that cost you a band", brand "BandUp IELTS", bold kinetic-typography style. Now called Bandora IELTS (@bandora.ielts). DONE, not on the page yet.
+- S4 Upskilling — "AI vs ML vs Deep Learning" (nested circles + chai analogy), brand "SkillSetu", clean flat style. DONE, not on the page yet.
+- S5 Language — "'I am having a car' — 3 common English mistakes", brand "BolEnglish", Hinglish, chat-bubble style. DONE, not on the page yet.
+- S6 Kids learning — "How does a robot 'see'? (sensors)", brand "Botbuddy Labs", colourful character style. DONE, not on the page yet.
 Write each script in that sample's script.py first and send all five scripts to Anupam for one OK before generating voice.

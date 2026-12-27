@@ -252,3 +252,9 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - The 14 Dec renders were never uploaded (renders are gitignored), so both were re-rendered from the committed voice + build.py
   (rebuilt index.html identical to git). P1 21.9 s -15.7 LUFS; P2 30.4 s -15.7 LUFS. Covers: P1 at 3.6 s (crossed-out "sad"),
   P2 at 3.0 s ("variable" badge). Folder: https://drive.google.com/drive/folders/1cbL6wH59cvq5X6i-OK7BY8OlktV8fwtI
+
+## 27 Dec 2026 — projects set up in Jarvis
+- Branch claude/great-edison-dgzsna (voice + renders of S2-S6, brand renames) merged into main. S2-S6 are finished and in Drive (Reel to Hire/agency), but only
+  sample01 (Byteshala) was posted (18 Dec 19:00, https://www.instagram.com/reel/DhF3dakJhWa/). Next for the agency: plan and post the other five.
+- Metricool brand 7447061 now belongs to @explainframestudio (see CLAUDE.md). @reeltohire is not connected anywhere: its numbers stop at early December.
+- Cloud environments: Studio (reels + agency), Trading (intraday), Builder (the rest). Setup scripts: jarvis repo, tools/cloud.
