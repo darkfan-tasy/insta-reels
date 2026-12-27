@@ -266,3 +266,20 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   replicas/reads, late photocopy = replication lag, read-your-writes from primary or sync replication, monitor promoted = failover).
   Share CTA ("dost ko bhejo") + next: API Gateway. voice/tags.json written. build.py scene not written yet (cloud, after voice).
 - Muse (muse.ai) separately holds its own "DB Replication" reel awaiting approval — don't post both.
+
+## 27 Dec 2026 — Reel 09 (DB Replication): visuals built, voice BLOCKED (ElevenLabs payment)
+- Script approved by Anupam (script.py unchanged). ElevenLabs refuses every TTS call: HTTP 401 "payment_issue — Your subscription has a
+  failed or incomplete payment. Complete the latest invoice" (the /v1/user/subscription read still says 200, 58.7k credits left).
+  So no voice, no Whisper check, no render, no cover, nothing to Drive. Pay the invoice, then rerun from PLAYBOOK step 2.
+- build.py written: hook (DB flooded by request arrows -> red APP DOWN by 1.0 s, title "DB CRASH?", chip "DB REPLICATION KYA HAI?",
+  copies pop at "DB Replication"), one classroom scene for lines 2-6 (board + teacher -> PRIMARY with pen/WRITES; 3 monitors with v1
+  photocopies -> REPLICA with eye/READS; v2 notes, late copy, student gets OLD v1; two fix panels primary-read | sync clock + WRITES SLOW;
+  teacher ABSENT, middle monitor gets crown + PRIMARY = failover), recap card, share CTA ("DOST KO BHEJO" with a paper-plane icon).
+- Beats are automatic: BEATS lists the spoken word per beat; build.py reads its time from voice/bunty-full/align.json + lines.json
+  (whole take). A re-rolled line has no timestamps -> put its fractions in F_FIX (from asr_words.py). If the take uses Roman for a word,
+  add it to that beat's list. Checked with `python3 build.py --preview` (placeholder timing ~50 s): out/reel09-preview-sheet.png.
+  Note: in a plain-browser preview frame 0 shows Ping big at the top-left (seek(0) artifact); the hyperframes render is fine (R08).
+- out/reel09-caption.txt drafted (says "45 seconds": adjust to the real length). Cover not made yet:
+  `python3 template/cover/make_cover.py template/cover reel09-db-replication/out/reel09-cover.png "DB REPLICATION" "" 09` with COVER_SUB.
+- Words to check by ear: database, crash, DB Replication, replication, copies, servers, primary, writes, replicas, reads, replication lag,
+  sync replication, wait, slow, absent, failover, API Gateway.
