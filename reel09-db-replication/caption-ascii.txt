@@ -1,0 +1,15 @@
+DB Replication kya hai? Hinglish mein, 50 seconds | System Design Interview
+
+Teacher aur monitors wali class, isi analogy se poora concept:
+- Replication = data ki copies, alag servers pe
+- Primary pe saare writes, replicas pe reads
+- Replication lag: replica se purana data (fix: abhi likha toh primary se padho, ya sync replication)
+- Primary crash? Replica ko primary banao = failover
++ interview mein bolne wala 1-line answer
+
+Ye reel us dost ko bhejo jiska interview aa raha hai.
+Follow @reeltohire, roz ek system design concept. Next: API Gateway.
+
+Tumhare project mein reads zyada hain ya writes?
+
+#systemdesign #database #replication #codinginterview #techhindi
