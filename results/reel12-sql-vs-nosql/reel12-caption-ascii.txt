@@ -1,0 +1,16 @@
+SQL vs NoSQL kab kya use karein? Hinglish mein, 46 seconds | System Design Interview
+
+Bank ki passbook vs diary, isi analogy se poora concept:
+- SQL = tables, fixed columns, joins (passbook: har entry same format)
+- ACID transactions: paisa A se gaya toh B mein aayega, ya kuch nahi
+- NoSQL = flexible documents, key-value (diary: har page alag)
+- NoSQL scale out ke liye: data bahut saare servers pe
+- Payments/orders = SQL, feed/logs/catalog = NoSQL
++ interview mein bolne wala 1-line answer
+
+Bhejo us dost ko jo SQL aur NoSQL mein confuse hota hai.
+Follow @reeltohire, roz ek system design concept. Next: WebSockets vs Polling.
+
+Tumhara project kaunsa DB use karta hai, aur kyun?
+
+#systemdesign #sql #nosql #database #techhindi
