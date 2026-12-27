@@ -302,3 +302,6 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   template/ig_post.py with results/reel09.mp4 + cover + reel09-db-replication/caption-ascii.txt, checks the screen, then shares ~10:00 IST.
 - Phone posting = adb into the Instagram app (no Metricool for @reeltohire). Captions must be ASCII. Final Next→Share step untested until this post.
 - Drive: GDRIVE_OAUTH_JSON missing in the Studio env → reel09 not in Drive yet (files on results-reels + results/).
+- Drive login renewed 27 Dec (device flow via intraday/drive_auth.py, drive.file): saved in reels/.env on the phone, Anupam added it
+  to the Studio env (GDRIVE_OAUTH_JSON). reel09 mp4 + cover + caption uploaded to Reel to Hire/reel09-db-replication from the phone.
+  intraday/.env still holds the old expired copy (not touched).
