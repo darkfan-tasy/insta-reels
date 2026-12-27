@@ -325,3 +325,4 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - Covers = hook frame at 1.8 s, as before (header shows the new name). Drive: Reel to Hire/agency/<folder>/ (mp4 + cover).
   Files also on branch results-explainframe. QUEUE rows S4/S5 → `draft`. ElevenLabs: ~390 characters (6 re-rolls).
 - S4 still runs long (62 s); trim the script if Anupam wants it nearer 45 s. Nothing posted.
+- 27 Dec (night): Anupam approved S2-S6 for posting 28 Dec - 1 Jan at ~19:20 IST (QUEUE rows -> approved).
