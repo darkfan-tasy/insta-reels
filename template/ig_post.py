@@ -36,6 +36,17 @@ def tap_where(what, pred, wait=3):
     sh("input", "tap", str(p[0]), str(p[1])); time.sleep(wait)
 def tap_profile(): tap_where("the Profile tab", lambda t, d, y: y > 1800 and (d.startswith("Profile") and "picture" not in d), wait=4)
 def tap_create(): tap_where("the Create (+) button", lambda t, d, y: y < 400 and d.startswith("Create"), wait=4)
+def read_inbox(account):
+    """READ ONLY: after a post, open the app's Messages tab and save the visible chats (and Requests count) to
+    /tmp/ig-inbox-<account>.txt, so the daily job can tell Anupam about replies. Never opens or answers a chat."""
+    try:
+        time.sleep(8); tap_where("the Messages tab", lambda t, d, y: y > 1800 and d.startswith("Message"), wait=5)
+        rows = [f"{t}\t{d}" for t, d, x, y in nodes() if (t or d) and 250 < y < 2150]
+        pathlib.Path(f"/tmp/ig-inbox-{account}.txt").write_text("\n".join(rows))
+        print(f"INBOX saved: /tmp/ig-inbox-{account}.txt ({len(rows)} labels)")
+        tap_where("the Home tab", lambda t, d, y: y > 1800 and d.startswith("Home"), wait=2)
+    except SystemExit as e:
+        print("inbox not read:", e)
 def mine():
     """While we work, Instagram must stay in front; if anyone else takes the screen we stop at once and leave it alone."""
     fg = (focus() or ("?", ""))[0]
@@ -203,5 +214,6 @@ try:
         # One-time sheet "Update on your original audio" has its own Share button (tested 28 Dec: plain Share keeps defaults)
         if find("Update on your original audio", contains=True): tap("Share", wait=10, required=False)
         print("SHARED" if ok else "STOP: no Share button after Next; look at the screen")
+        if ok: read_inbox(a.account)
 finally:
     if a.share or a.switch_only: give_back(prev)
