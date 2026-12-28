@@ -350,3 +350,12 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - QUEUE.md paths say results/reelNN.mp4; on results-reels the files sit in results/<reel folder>/reelNN.mp4 (same layout as reel09).
 - Open: Anupam approves the batch (QUEUE rows -> approved). Drive login. Listen to: 12 line 3 "ACID", 13 line 1 (higher pitch hook).
 - 27 Dec (night): ig_post.py switches accounts itself (tested both ways), waits for a free phone (lock, no touch 3 min, Jarvis/launcher in front, or another app LEFT open: no touch 10 min + frozen screen), stops if another app takes the screen, matches changed IG labels ('Profile, updates', 'Create a post, story, reel or live video'). The first test opened Instagram over a Jarvis browser Swiggy page (before the guard knew Chrome).
+
+## 28 Dec 2026 — ExplainFrame Monday prospect batch (P3-P7)
+- 5 prospects in agency/PROSPECTS.md: Dolphin Head Hunters, Touchstone Educationals (both IELTS/PTE Chandigarh: competitors),
+  AnalytixLabs (data), CoderU (kids AI/coding, IG quiet since Aug), Xcellent Academy (Hindi spoken English). Researched WITHOUT the
+  browser (phone locked all morning): followers/bio from public IG pages, colours + emails from their websites.
+- Scripts written (script.py with look + "v" notes; build.py to be written in the cloud from the P1 pattern): p3-dolphin-ielts-graph,
+  p4-touchstone-pte-pause, p5-analytixlabs-where-having, p6-coderu-loop, p7-xcellent-discuss. DM/email drafts in PROSPECTS.md.
+- Open: [POST] (a specific post per brand) and P7's colours need the browser (phone unlocked) before the Wednesday approval batch.
+- Reel to Hire reel09 was NOT posted at 10:00 (phone locked; row still `approved`). ig_post.py now waits for unlock and STOPs with a clear reason.
