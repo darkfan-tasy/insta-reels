@@ -394,3 +394,6 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   (focus() resolves a popup's owner package; taps "Start new video"). Run 2: the screen timed out + locked again during the 3-min idle wait.
 - Open: unattended morning posting needs the phone unlocked at ~10:00 (no screen lock, or a longer screen timeout).
   Insight read 28 Dec skipped: browser couldn't open with the phone locked; nothing was posted on 27 Dec or 21 Dec anyway.
+- 17:02 IST: reel 09 POSTED (https://www.instagram.com/reeltohire/reel/DhfZk1oyKyY/). Anupam turned the phone's screen lock off.
+  ig_post fixes: the leftover-draft dialog shows right after Create (tap "Start new video" before REEL); first Share opens a one-time
+  "Update on your original audio" sheet -> its own Share (defaults kept). Next->Share path now tested end to end.

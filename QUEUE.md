@@ -5,7 +5,7 @@ Files: mp4 + cover from results/ locally, else `git show origin/results-reels:<p
 
 | Date (IST 10:00) | Reel | Status | mp4 | cover | caption | Link |
 |---|---|---|---|---|---|---|
-| Mon 28 Dec | 09 DB Replication | approved | results/reel09.mp4 | results/reel09-cover.png | reel09-db-replication/caption-ascii.txt | |
+| Mon 28 Dec | 09 DB Replication | posted 17:02 IST | results/reel09.mp4 | results/reel09-cover.png | reel09-db-replication/caption-ascii.txt | https://www.instagram.com/reeltohire/reel/DhfZk1oyKyY/ |
 | Tue 29 Dec | 10 API Gateway | approved | results/reel10-api-gateway/reel10.mp4 | results/reel10-api-gateway/reel10-cover.png | reel10-api-gateway/caption-ascii.txt | |
 | Wed 30 Dec | 11 DB Indexing | approved | results/reel11-db-indexing/reel11.mp4 | results/reel11-db-indexing/reel11-cover.png | reel11-db-indexing/caption-ascii.txt | |
 | Thu 31 Dec | 12 SQL vs NoSQL | approved | results/reel12-sql-vs-nosql/reel12.mp4 | results/reel12-sql-vs-nosql/reel12-cover.png | reel12-sql-vs-nosql/caption-ascii.txt | |

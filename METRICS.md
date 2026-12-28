@@ -62,3 +62,7 @@ Reel 03 notes: new tension hook; voice = ElevenLabs eleven_v3 'Bunty' (whole tak
 
 ### +7d read — Reel 08 (11 Dec 10:05 IST): BLOCKED
 - Metricool still has no social network connected (since ~5 Dec). No numbers; no reels posted since R08. Last scheduled check-in; none left.
+
+### Reel 09 DB Replication — posted Mon 28 Dec 2026 17:02 IST (Instagram app on the Jarvis phone, ig_post.py)
+- Link: https://www.instagram.com/reeltohire/reel/DhfZk1oyKyY/ · 49.8 s · followers at posting: 51 (account: 276 views in the last 30 days).
+- Late slot (17:02, not 10:00): the morning run was blocked by the phone's screen lock; Anupam removed the lock on 28 Dec.

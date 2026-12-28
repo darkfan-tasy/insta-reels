@@ -172,8 +172,10 @@ try:
     sh("mkdir", "-p", "/sdcard/Movies/ReelToHire", "/sdcard/Pictures/ReelToHire")
     push_newest(a.mp4, f"/sdcard/Movies/ReelToHire/{stem}.mp4")
     push_newest(a.cover, f"/sdcard/Pictures/ReelToHire/{stem}-cover.png")
-    tap_create(); tap("REEL", wait=4)
-    tap("Start new video", wait=3, required=False)  # leftover draft dialog (old draft stays saved in Drafts)
+    tap_create()
+    tap("Start new video", wait=3, required=False)  # leftover-draft dialog pops up right after Create (old draft stays in Drafts)
+    tap("REEL", wait=4)
+    tap("Start new video", wait=3, required=False)
     v = next(((x, y) for t, d, x, y in nodes() if "Video thumbnail" in d), None)
     if not v: sys.exit("STOP: no video in the reel picker")
     mine(); sh("input", "tap", str(v[0]), str(v[1])); time.sleep(6)
@@ -189,7 +191,9 @@ try:
     print(f"READY on the last screen. Check /tmp/{stem}-ig-check.png")
     if a.share:
         tap("Next", wait=6)
-        ok = tap("Share", wait=10, required=False)
+        ok = tap("Share", wait=6, required=False)
+        # One-time sheet "Update on your original audio" has its own Share button (tested 28 Dec: plain Share keeps defaults)
+        if find("Update on your original audio", contains=True): tap("Share", wait=10, required=False)
         print("SHARED" if ok else "STOP: no Share button after Next; look at the screen")
 finally:
     if a.share or a.switch_only: give_back(prev)
