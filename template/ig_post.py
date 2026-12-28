@@ -44,8 +44,13 @@ def mine():
         sys.exit(f"STOP: {fg} came to the front while posting (someone else is using the phone); stopped, nothing shared")
 def tap(label, contains=False, wait=3, required=True):
     mine(); p = find(label, contains)
+    for _ in range(2 if required else 0):  # slow screens (28 Dec: 'Add from camera roll' came late once): look again
+        if p: break
+        time.sleep(3); mine(); p = find(label, contains)
     if not p:
-        if required: sys.exit(f"STOP: '{label}' not on screen (Instagram layout changed?)")
+        if required:
+            pathlib.Path("/tmp/ig-stop-screen.txt").write_text("\n".join(f"{y}\t{t!r}\t{d!r}" for t, d, x, y in nodes() if t or d))
+            sys.exit(f"STOP: '{label}' not on screen (Instagram layout changed?) - labels on screen: /tmp/ig-stop-screen.txt")
         return False
     sh("input", "tap", str(p[0]), str(p[1])); time.sleep(wait); return True
 # ---- sharing the phone safely (added 27 Dec 2026) -------------------------------------------------------------------------
@@ -185,13 +190,16 @@ try:
     img = next(((x, y) for t, d, x, y in nodes() if "Photo thumbnail" in d), None)
     mine(); sh("input", "tap", str(img[0]), str(img[1])); time.sleep(4); tap("Finished", wait=4)
     tap("Write a caption", wait=2); type_text(cap); time.sleep(1)
-    sh("input", "keyevent", "KEYCODE_BACK"); time.sleep(1)
+    # close the caption editor with its own OK (28 Dec: BACK left the keyboard up, so Next landed on the keyboard)
+    if not tap("OK", wait=2, required=False): sh("input", "keyevent", "KEYCODE_BACK"); time.sleep(1)
     sh("screencap", "-p", "/sdcard/Pictures/ig_post_check.png")
     subprocess.run(ADB + ["pull", "/sdcard/Pictures/ig_post_check.png", f"/tmp/{stem}-ig-check.png"], capture_output=True)
     print(f"READY on the last screen. Check /tmp/{stem}-ig-check.png")
     if a.share:
         tap("Next", wait=6)
         ok = tap("Share", wait=6, required=False)
+        if not ok and find("Next"):  # still on the caption page: one more Next, then Share
+            tap("Next", wait=6); ok = tap("Share", wait=6, required=False)
         # One-time sheet "Update on your original audio" has its own Share button (tested 28 Dec: plain Share keeps defaults)
         if find("Update on your original audio", contains=True): tap("Share", wait=10, required=False)
         print("SHARED" if ok else "STOP: no Share button after Next; look at the screen")

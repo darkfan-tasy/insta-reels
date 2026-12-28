@@ -15,7 +15,7 @@ Files: mp4 + cover in agency/results/ (pulled from Drive), caption = <folder>/ca
 
 | Date (IST 19:00) | Reel | Status | mp4 | cover | caption | Link |
 |---|---|---|---|---|---|---|
-| Mon 28 Dec | S2 Rankora, Newton's 3rd law | approved | results/s2-rankora.mp4 | results/s2-rankora-cover.jpg | s2-rankora-newton3/caption-ascii.txt | |
+| Mon 28 Dec | S2 Rankora, Newton's 3rd law | posted ~19:57 IST | results/s2-rankora.mp4 | results/s2-rankora-cover.jpg | s2-rankora-newton3/caption-ascii.txt | https://www.instagram.com/explainframestudio/reel/DhftlAxx_lQ/ |
 | Tue 29 Dec | S3 Bandora IELTS, 3 Speaking mistakes | approved | results/s3-bandora.mp4 | results/s3-bandora-cover.jpg | s3-bandup-ielts-mistakes/caption-ascii.txt | |
 | Wed 30 Dec | S6 Botbuddy Labs, robot sensors | approved | results/s6-botbuddy.mp4 | results/s6-botbuddy-cover.jpg | s6-botbuddy-robot-sensors/caption-ascii.txt | |
 | Thu 31 Dec | S4 Skillzaro (was SkillSetu), AI vs ML vs DL | approved | results/s4-skillzaro.mp4 | results/s4-skillzaro-cover.jpg | s4-skillsetu-ai-ml-dl/caption-ascii.txt | |

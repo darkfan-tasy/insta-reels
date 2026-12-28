@@ -397,3 +397,6 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - 17:02 IST: reel 09 POSTED (https://www.instagram.com/reeltohire/reel/DhfZk1oyKyY/). Anupam turned the phone's screen lock off.
   ig_post fixes: the leftover-draft dialog shows right after Create (tap "Start new video" before REEL); first Share opens a one-time
   "Update on your original audio" sheet -> its own Share (defaults kept). Next->Share path now tested end to end.
+- 28 Dec ~19:57 IST: ExplainFrame S2 Rankora POSTED (https://www.instagram.com/explainframestudio/reel/DhftlAxx_lQ/). First tries stopped safely
+  (cover screen slow; then Next hit the open keyboard). ig_post: buttons retry twice, caption closed with its OK, extra Next before Share,
+  on-screen labels saved to /tmp/ig-stop-screen.txt on any STOP.
