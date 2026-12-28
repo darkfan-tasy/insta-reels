@@ -90,6 +90,8 @@ def take_phone():
         busy = []
         if idle_ms() < IDLE_MIN * 60000: busy.append(f"phone touched {idle_ms() // 1000} s ago")
         if sh("pidof", "uiautomator").strip(): busy.append("another uiautomator is running (Jarvis?)")
+        if "isKeyguardShowing=true" in sh("dumpsys", "window"):
+            busy.append("the phone is LOCKED (Anupam has to unlock it; never bypassed)")
         fg = (focus() or ("?", ""))[0]
         if fg not in FREE_APPS:
             # Another app in front. Busy while it is alive; "left open" when nobody touched the phone for ABANDON_MIN
