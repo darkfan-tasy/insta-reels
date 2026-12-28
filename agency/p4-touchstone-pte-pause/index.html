@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Touchstone Educationals — PTE Read Aloud: the 3-second rule (ExplainFrame Studio, private sample)</title>
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; inset:0; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.cap p { text-wrap:balance; }
+
+@font-face { font-family: NU; src: url(assets/fonts/nunito-latin-900-normal.woff2); font-weight: 900; }
+@font-face { font-family: NU; src: url(assets/fonts/nunito-latin-800-normal.woff2); font-weight: 800; }
+@font-face { font-family: NU; src: url(assets/fonts/nunito-latin-600-normal.woff2); font-weight: 600; }
+body { background:#F6F6F6; font-family: NU, 'Noto Color Emoji', sans-serif; color:#393567; }
+#root { background: radial-gradient(circle at 15% 85%, #E3E9F5 0, transparent 45%), #F6F6F6; }
+.top .wm { position:absolute; left:64px; top:160px; font-weight:800; font-size:46px; color:#393567; }
+.top .wm b { font-weight:900; color:#2572B6; }
+.top .wm i { display:inline-block; width:26px; height:26px; background:#2572B6; border-radius:6px; margin-right:16px; transform:rotate(45deg); }
+.top .ex { position:absolute; right:64px; top:162px; font-weight:900; font-size:28px; color:#393567; border:4px solid #393567; padding:6px 18px; border-radius:30px; }
+.cap p { position:absolute; bottom:560px; left:60px; right:60px; margin:0 auto; width:fit-content; max-width:960px; text-align:center;
+         background:#fff; color:#393567; font-weight:900; font-size:46px; line-height:1.2; padding:18px 32px; border-radius:20px;
+         box-shadow: 0 8px 0 #393567; border:4px solid #393567; }
+.hl { color:#2572B6; } .ok { color:#2572B6; }
+.screen { position:absolute; left:64px; right:64px; top:290px; background:#fff; border-radius:28px; overflow:hidden;
+          box-shadow: 0 20px 50px rgba(57,53,103,.18); border:3px solid #E1E3EC; }
+.screen .hd { display:flex; justify-content:space-between; background:#393567; color:#fff; font-weight:900; font-size:40px; padding:22px 36px; }
+.screen .hd .tm { font-weight:800; color:#C8C6E6; }
+.screen .txt { padding:36px 42px 26px; font-weight:800; font-size:54px; line-height:1.42; }
+#scr .w { color:#A9ADBF; }
+#scr .st { display:flex; align-items:center; gap:22px; padding:16px 36px 34px; }
+#scr .mic { position:relative; flex:none; width:96px; height:96px; border-radius:50%; background:#2572B6; display:flex; align-items:center; justify-content:center; }
+#scr .mic .off { position:absolute; left:10px; right:10px; top:44px; height:8px; background:#E0484B; transform:rotate(-45deg) scaleX(0); border-radius:4px; }
+#scr .lab { position:relative; width:290px; height:50px; font-weight:900; font-size:34px; }
+#scr .lab span { position:absolute; left:0; top:4px; white-space:nowrap; }
+#scr .rec i { display:inline-block; width:20px; height:20px; border-radius:50%; background:#E0484B; margin-right:10px; }
+#scr .stop { color:#E0484B; opacity:0; }
+#scr .trk { flex:1; height:22px; border-radius:11px; background:#E6E8F0; overflow:hidden; }
+#scr .fill { height:100%; background:#2572B6; border-radius:11px; }
+#scr .timer { position:absolute; left:390px; top:560px; width:300px; height:300px; background:#fff; border-radius:50%;
+              box-shadow: 0 20px 60px rgba(57,53,103,.35); }
+#scr .timer .rb { fill:none; stroke:#E6E8F0; stroke-width:18; }
+#scr .timer .rf { fill:none; stroke:#393567; stroke-width:18; stroke-dasharray:1; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; }
+#scr .timer .n span { position:absolute; left:0; right:0; top:62px; text-align:center; font-weight:900; font-size:140px; opacity:0; }
+#scr .timer .sil { position:absolute; left:0; right:0; top:206px; text-align:center; font-weight:800; font-size:28px; color:#A9ADBF; }
+#scr .moff { position:absolute; left:64px; top:1110px; font-weight:900; font-size:46px; color:#fff; background:#E0484B; padding:12px 30px; border-radius:40px; }
+#scr .um { position:absolute; left:64px; top:1110px; font-weight:900; font-size:46px; color:#E0484B; background:#fff; padding:12px 28px;
+           border-radius:30px; border:4px solid #E0484B; }
+#scr .um b { font-style:italic; }
+#scr .go { position:absolute; left:64px; top:1110px; font-weight:900; font-size:50px; color:#fff; background:#2572B6; padding:12px 34px; border-radius:40px; }
+#wave .wc { position:absolute; left:64px; right:64px; height:330px; background:#fff; border-radius:28px; padding:26px 36px;
+            box-shadow: 0 16px 40px rgba(57,53,103,.15); }
+#wave .good { top:310px; border:5px solid #2572B6; } #wave .bad { top:800px; border:5px solid #D8DAE5; }
+#wave .wt { font-weight:900; font-size:48px; }
+#wave .good .wt b { color:#21A366; display:inline-block; } #wave .bad .wt b { color:#E0484B; display:inline-block; }
+#wave .bad .wt { color:#8A8EA3; }
+#wave .bars { display:flex; align-items:center; gap:7px; height:190px; margin-top:16px; }
+#wave .bars i { flex:1; border-radius:6px; transform-origin:50% 50%; }
+#wave .good i { background:#2572B6; } #wave .bad i { background:#A9ADBF; }
+#wave .beats { position:absolute; left:420px; top:682px; width:240px; text-align:center; font-weight:900; font-size:46px; color:#fff;
+               background:#393567; padding:10px 0; border-radius:40px; z-index:2; }
+#prep .hard { background: linear-gradient(#2572B633, #2572B633) no-repeat 0 0 / 0% 100%; border-radius:8px; color:#2572B6; box-decoration-break:clone; }
+#prep .w { color:#393567; }
+#prep .hd .c { color:#fff; } #prep .hd .c i { font-style:normal; display:none; } #prep .hd .c .n30 { display:inline; }
+#prep .tip { margin:0 40px 34px; font-weight:900; font-size:42px; color:#393567; background:#EEF2FA; border-radius:18px; padding:16px 24px; }
+#cta .flood { position:absolute; inset:0; background: linear-gradient(170deg, #393567 0 60%, #2B2852 60%); }
+#cta > div:not(.flood) { position:absolute; left:0; right:0; text-align:center; color:#fff; }
+#cta .c0 { top:380px; font-weight:800; font-size:46px; color:#C8C6E6 !important; }
+#cta .c1 { top:460px; font-weight:900; font-size:116px; line-height:1.05; }
+#cta .c1 b { color:#7FB6EA; }
+#cta .chips { top:745px; }
+#cta .chips span { display:inline-block; font-weight:900; font-size:40px; background:#fff; color:#393567; padding:8px 28px; border-radius:30px; margin:0 8px; }
+#cta .c3 { top:880px; left:320px !important; right:320px !important; font-weight:900; font-size:64px; background:#2572B6; padding:16px 0; border-radius:50px; }
+#cta .c4 { top:1040px; font-weight:900; font-size:52px; }
+#cap6-1, #cap6-2 { display:none; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.63" data-width="1080" data-height="1920">
+
+<div id="top" class="clip " data-start="0.000" data-duration="17.710" data-track-index="1"><div class="top"><div class="wm"><i></i>Touchstone <b>Educationals</b></div><div class="ex">PTE Academic</div></div></div>
+<div id="scr" class="clip scene" data-start="0.0" data-duration="11.610" data-track-index="2"><div class="screen"><div class="hd"><span>Read Aloud</span><span class="tm">Item 3 of 6</span></div><div class="txt"><span class="w">Urban</span> <span class="w hard">infrastructure</span> <span class="w">has</span> <span class="w">developed</span> <span class="w">rapidly</span> <span class="w">over</span> <span class="w">the</span> <span class="w">past</span> <span class="w">decade,</span> <span class="w">and</span> <span class="w">the</span> <span class="w hard">phenomenon</span> <span class="w">of</span> <span class="w">smart</span> <span class="w">cities</span> <span class="w">is</span> <span class="w">now</span> <span class="w">changing</span> <span class="w">how</span> <span class="w">people</span> <span class="w">live</span> <span class="w">and</span> <span class="w">work</span> <span class="w hard">simultaneously.</span> </div><div class="st"><div class="mic"><svg viewBox="0 0 60 60" width="60" height="60"><rect x="20" y="6" width="20" height="32" rx="10" fill="#fff"/><path d="M12 28 q0 16 18 16 q18 0 18 -16" stroke="#fff" stroke-width="5" fill="none"/><rect x="27" y="44" width="6" height="10" fill="#fff"/></svg><div class="off"></div></div><div class="lab"><span class="rec"><i></i>Recording…</span><span class="stop">Recording stopped</span></div><div class="trk"><div class="fill"></div></div></div></div><div class="timer"><svg viewBox="0 0 220 220" width="300" height="300"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" pathLength="1"/></svg><div class="n"><span>1</span><span>2</span><span>3</span></div><div class="sil">silence…</div></div><div class="um">um… <b>phe-no…</b></div><div class="go">Keep going →</div><div class="moff">🎙️ Mic off after 3 s</div></div>
+<div id="wave" class="clip scene" data-start="11.61" data-duration="3.320" data-track-index="2"><div class="wc good"><div class="wt">Smooth &amp; steady <b>✓</b></div><div class="bars"><i style="height:60%"></i><i style="height:68%"></i><i style="height:43%"></i><i style="height:80%"></i><i style="height:91%"></i><i style="height:49%"></i><i style="height:41%"></i><i style="height:38%"></i><i style="height:32%"></i><i style="height:81%"></i><i style="height:100%"></i><i style="height:67%"></i><i style="height:37%"></i><i style="height:58%"></i><i style="height:96%"></i><i style="height:98%"></i><i style="height:76%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:63%"></i><i style="height:57%"></i><i style="height:33%"></i><i style="height:63%"></i><i style="height:64%"></i><i style="height:54%"></i><i style="height:51%"></i><i style="height:69%"></i><i style="height:67%"></i><i style="height:77%"></i><i style="height:41%"></i><i style="height:73%"></i><i style="height:79%"></i><i style="height:94%"></i></div></div><div class="wc bad"><div class="wt">Perfect &amp; broken <b>✗</b></div><div class="bars"><i style="height:61%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:90%"></i><i style="height:65%"></i><i style="height:41%"></i><i style="height:100%"></i><i style="height:68%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:30%"></i><i style="height:67%"></i><i style="height:69%"></i><i style="height:95%"></i><i style="height:54%"></i><i style="height:82%"></i><i style="height:84%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:66%"></i><i style="height:85%"></i><i style="height:87%"></i><i style="height:50%"></i><i style="height:59%"></i><i style="height:69%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:63%"></i><i style="height:35%"></i><i style="height:40%"></i><i style="height:35%"></i><i style="height:89%"></i></div></div><div class="beats">beats</div></div>
+<div id="prep" class="clip scene" data-start="14.93" data-duration="2.780" data-track-index="2"><div class="screen"><div class="hd"><span>Preparation</span><span class="tm">⏱ 00:<b class="c"><i class="n30">30</i><i class="n29">29</i><i class="n28">28</i><i class="n27">27</i><i class="n26">26</i></b></span></div><div class="txt"><span class="w">Urban</span> <span class="w hard">infrastructure</span> <span class="w">has</span> <span class="w">developed</span> <span class="w">rapidly</span> <span class="w">over</span> <span class="w">the</span> <span class="w">past</span> <span class="w">decade,</span> <span class="w">and</span> <span class="w">the</span> <span class="w hard">phenomenon</span> <span class="w">of</span> <span class="w">smart</span> <span class="w">cities</span> <span class="w">is</span> <span class="w">now</span> <span class="w">changing</span> <span class="w">how</span> <span class="w">people</span> <span class="w">live</span> <span class="w">and</span> <span class="w">work</span> <span class="w hard">simultaneously.</span> </div><div class="tip">✏️ Mark the hard words first</div></div></div>
+<div id="cta" class="clip scene" data-start="17.71" data-duration="4.920" data-track-index="2"><div class="flood"></div><div class="c0">Practise PTE the right way</div><div class="c1">Touchstone<br/><b>Educationals</b></div><div class="chips"><span>IELTS</span><span>PTE</span><span>TOEFL</span></div><div class="c3">FOLLOW</div><div class="c4">@touchstoneedu</div></div>
+<div id="cap1-1" class="clip cap" data-start="0.000" data-duration="1.416" data-track-index="5"><p>PTE Read Aloud:</p></div>
+<div id="cap1-2" class="clip cap" data-start="1.416" data-duration="3.294" data-track-index="5"><p>one long pause can end your answer.</p></div>
+<div id="cap2-1" class="clip cap" data-start="4.710" data-duration="1.671" data-track-index="5"><p>Stay silent for <span class="hl">three seconds</span>,</p></div>
+<div id="cap2-2" class="clip cap" data-start="6.381" data-duration="2.289" data-track-index="5"><p>and the microphone stops recording.</p></div>
+<div id="cap3-1" class="clip cap" data-start="8.670" data-duration="1.867" data-track-index="5"><p>So don't stop to fix a word.</p></div>
+<div id="cap3-2" class="clip cap" data-start="10.537" data-duration="1.073" data-track-index="5"><p><span class="hl">Keep going.</span></p></div>
+<div id="cap4-1" class="clip cap" data-start="11.610" data-duration="1.632" data-track-index="5"><p>Smooth and steady beats</p></div>
+<div id="cap4-2" class="clip cap" data-start="13.242" data-duration="1.688" data-track-index="5"><p>perfect and broken.</p></div>
+<div id="cap5-1" class="clip cap" data-start="14.930" data-duration="1.402" data-track-index="5"><p>Use the preparation time to</p></div>
+<div id="cap5-2" class="clip cap" data-start="16.332" data-duration="1.378" data-track-index="5"><p>mark the hard words.</p></div>
+<div id="cap6-1" class="clip cap" data-start="17.710" data-duration="2.040" data-track-index="5"><p>Practise PTE the right way with</p></div>
+<div id="cap6-2" class="clip cap" data-start="19.750" data-duration="2.880" data-track-index="5"><p><span class="ok">Touchstone Educationals</span>.</p></div>
+<audio id="vo1" class="clip" src="voice/vo01.wav" data-start="0.15" data-duration="4.220" data-track-index="6" data-volume="1"></audio>
+<audio id="vo2" class="clip" src="voice/vo02.wav" data-start="4.71" data-duration="3.620" data-track-index="6" data-volume="1"></audio>
+<audio id="vo3" class="clip" src="voice/vo03.wav" data-start="8.67" data-duration="2.600" data-track-index="6" data-volume="1"></audio>
+<audio id="vo4" class="clip" src="voice/vo04.wav" data-start="11.61" data-duration="2.980" data-track-index="6" data-volume="1"></audio>
+<audio id="vo5" class="clip" src="voice/vo05.wav" data-start="14.93" data-duration="2.440" data-track-index="6" data-volume="1"></audio>
+<audio id="vo6" class="clip" src="voice/vo06.wav" data-start="17.71" data-duration="3.620" data-track-index="6" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+document.querySelectorAll(".cap p").forEach(p => {
+  const st = +p.parentElement.dataset.start;
+  if (st > .05) tl.fromTo(p, {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.22, ease:"back.out(2)"}, st + .01);
+});
+
+tl.fromTo("#scr .screen", {y:80, opacity:0}, {y:0, opacity:1, duration:.4, ease:"back.out(1.5)"}, .02)
+  .fromTo("#scr .rec i", {opacity:1}, {opacity:.2, duration:.3, yoyo:true, repeat:14}, .2)
+  .fromTo("#scr .w:nth-child(-n+9)", {color:"#A9ADBF"}, {color:"#393567", duration:.1, stagger:0.352}, .3)
+  .fromTo("#scr .fill", {width:"0%"}, {width:"34%", duration:4.41, ease:"none"}, .3)
+  // L2: silence -> 1, 2, 3 -> mic stops
+  .fromTo("#scr .timer", {scale:.5, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"back.out(2)"}, 4.76)
+  .fromTo("#scr .rf", {strokeDashoffset:1}, {strokeDashoffset:0, duration:2.24, ease:"none"}, 4.81)
+tl.fromTo("#scr .n span:nth-child(1)", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:.18}, 4.81).to("#scr .n span:nth-child(1)", {opacity:0, duration:.1}, 5.48);
+tl.fromTo("#scr .n span:nth-child(2)", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:.18}, 5.56).to("#scr .n span:nth-child(2)", {opacity:0, duration:.1}, 6.23);
+tl.fromTo("#scr .n span:nth-child(3)", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:.18}, 6.31);
+
+tl.to("#scr .rf", {stroke:"#E0484B", duration:.1}, 7.05)
+  .to("#scr .rec", {opacity:0, duration:.1}, 7.05)
+  .fromTo("#scr .stop", {opacity:0}, {opacity:1, duration:.15}, 7.05)
+  .to("#scr .mic", {backgroundColor:"#A9ADBF", duration:.2}, 7.05)
+  .fromTo("#scr .off", {scaleX:0}, {scaleX:1, duration:.2}, 7.05)
+  .to("#scr .fill", {backgroundColor:"#A9ADBF", duration:.2}, 7.05)
+  .to("#scr .screen", {x:12, duration:.05, yoyo:true, repeat:5}, 7.05)
+  .fromTo("#scr .moff", {scale:0, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"back.out(2.5)"}, 7.05)
+  .to("#scr .moff", {opacity:0, duration:.15}, 8.67)
+  // L3: new attempt: stumble on 'phenomenon', skip it, keep going
+  .to("#scr .timer", {opacity:0, scale:.6, duration:.2}, 8.67)
+  .set("#scr .rec", {opacity:1}, 8.67).set("#scr .stop", {opacity:0}, 8.67)
+  .set("#scr .off", {scaleX:0}, 8.67).set("#scr .mic", {backgroundColor:"#2572B6"}, 8.67)
+  .set("#scr .fill", {backgroundColor:"#2572B6"}, 8.67)
+  .fromTo("#scr .w:nth-child(n+10):nth-child(-n+11)", {color:"#A9ADBF"}, {color:"#393567", duration:.08, stagger:.07}, 8.72)
+  .fromTo("#scr .um", {scale:0, opacity:0}, {scale:1, opacity:1, duration:.25, ease:"back.out(2.5)"}, 8.82)
+  .to("#scr .w:nth-child(12)", {color:"#E0484B", textDecoration:"line-through", duration:.1}, 8.92)
+  .to("#scr .um", {opacity:0, duration:.15}, 9.84)
+  .fromTo("#scr .go", {x:-60, opacity:0}, {x:0, opacity:1, duration:.3, ease:"back.out(2)"}, 9.84)
+  .fromTo("#scr .w:nth-child(n+13)", {color:"#A9ADBF"}, {color:"#393567", duration:.08, stagger:0.108}, 9.84)
+  .to("#scr .fill", {width:"92%", duration:2.94, ease:"none"}, 8.67);
+
+tl.fromTo("#wave .wc", {x:-80, opacity:0}, {x:0, opacity:1, duration:.35, ease:"back.out(1.6)", stagger:.25}, 11.61)
+  .fromTo("#wave .good i", {scaleY:0}, {scaleY:1, duration:.2, stagger:.025}, 11.76)
+  .fromTo("#wave .bad i", {scaleY:0}, {scaleY:1, duration:.2, stagger:.025}, 12.01)
+  .fromTo("#wave .beats", {scale:0}, {scale:1, duration:.3, ease:"back.out(2.5)"}, 12.504)
+  .fromTo("#wave .good .wt b", {scale:0}, {scale:1, duration:.3, ease:"back.out(3)"}, 13.249)
+  .fromTo("#wave .bad .wt b", {scale:0}, {scale:1, duration:.3, ease:"back.out(3)"}, 13.994);
+
+tl.fromTo("#prep .screen", {opacity:0, y:40}, {opacity:1, y:0, duration:.3}, 14.93)
+  .fromTo("#prep .hard", {backgroundSize:"0% 100%"}, {backgroundSize:"100% 100%", duration:.3, stagger:0.61}, 15.28)
+  .fromTo("#prep .tip", {y:30, opacity:0}, {y:0, opacity:1, duration:.3, ease:"back.out(2)"}, 15.662);
+tl.set("#prep .n30", {display:"none"}, 15.43).set("#prep .n29", {display:"inline"}, 15.43);
+tl.set("#prep .n29", {display:"none"}, 15.93).set("#prep .n28", {display:"inline"}, 15.93);
+tl.set("#prep .n28", {display:"none"}, 16.43).set("#prep .n27", {display:"inline"}, 16.43);
+tl.set("#prep .n27", {display:"none"}, 16.93).set("#prep .n26", {display:"inline"}, 16.93);
+
+tl.fromTo("#cta .flood", {clipPath:"circle(0% at 50% 40%)"}, {clipPath:"circle(140% at 50% 40%)", duration:.6, ease:"power2.in"}, 17.71)
+  .fromTo("#cta .c0", {opacity:0, y:-20}, {opacity:1, y:0, duration:.3}, 18.060000000000002)
+  .fromTo("#cta .c1", {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.45, ease:"back.out(2)"}, 18.11)
+  .fromTo("#cta .chips span", {y:30, opacity:0}, {y:0, opacity:1, duration:.3, ease:"back.out(2)", stagger:.12}, 18.41)
+  .fromTo("#cta .c3", {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, 19.701)
+  .to("#cta .c3", {scale:1.07, duration:.3, yoyo:true, repeat:5, ease:"sine.inOut"}, 20.151)
+  .fromTo("#cta .c4", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 19.901);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>

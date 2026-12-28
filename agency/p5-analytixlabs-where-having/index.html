@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>AnalytixLabs — WHERE vs HAVING (ExplainFrame Studio, private sample)</title>
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; inset:0; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.cap p { text-wrap:balance; }
+
+@font-face { font-family: SG; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: SG; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: JB; src: local('JetBrains Mono ExtraBold'); font-weight: 800; }
+@font-face { font-family: JB; src: local('JetBrains Mono SemiBold'); font-weight: 600; }
+body { background:#09263F; font-family: SG, 'Noto Color Emoji', sans-serif; color:#fff; font-weight:700; }
+#root { background: radial-gradient(circle at 85% 20%, rgba(7,179,231,.18) 0, transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(29,229,181,.12) 0, transparent 40%),
+        linear-gradient(rgba(201,213,227,.06) 2px, transparent 2px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(201,213,227,.06) 2px, transparent 2px) 0 0 / 60px 60px, #09263F; }
+.top .wm { position:absolute; left:64px; top:150px; font-weight:700; font-size:56px; letter-spacing:-1px; }
+.top .wm b { color:#07B3E7; }
+.top .tg { position:absolute; right:64px; top:170px; font-family:JB; font-weight:600; font-size:28px; color:#1DE5B5; }
+.cap p { position:absolute; bottom:530px; left:70px; right:70px; margin:0 auto; width:fit-content; max-width:920px; text-align:center;
+         background:rgba(9,38,63,.92); color:#fff; font-weight:700; font-size:50px; line-height:1.22; padding:16px 30px;
+         border:3px solid #07B3E7; border-radius:16px; box-shadow: 0 0 30px rgba(7,179,231,.35); }
+.hl { color:#07B3E7; } .ok { color:#1DE5B5; }
+#ask .bub { position:absolute; left:64px; right:160px; top:330px; background:#fff; color:#09263F; font-size:64px; padding:26px 40px 34px;
+            border-radius:34px 34px 34px 8px; }
+#ask .bub .who { font-size:32px; color:#5B7490; margin-bottom:6px; font-weight:500; }
+#ask .kw { position:absolute; left:0; right:0; text-align:center; font-family:JB; font-weight:800; font-size:150px; letter-spacing:-4px; }
+#ask .w1 { top:640px; color:#07B3E7; text-shadow:0 0 40px rgba(7,179,231,.6); }
+#ask .w2 { top:930px; color:#1DE5B5; text-shadow:0 0 40px rgba(29,229,181,.6); }
+#ask .vs { position:absolute; left:470px; top:845px; width:140px; height:80px; border-radius:40px; background:#C9D5E3; color:#09263F; text-align:center;
+           font-size:52px; line-height:78px; }
+#ask .q { position:absolute; font-family:JB; font-weight:800; font-size:120px; color:rgba(201,213,227,.5); }
+#ask .q1 { left:90px; top:870px; } #ask .q2 { right:110px; top:860px; }
+#flow .steps { position:absolute; left:50px; right:50px; top:300px; text-align:center; font-family:JB; font-weight:800; font-size:34px; }
+#flow .steps .s { display:inline-block; color:#C9D5E3; border:3px solid rgba(201,213,227,.4); border-radius:12px; padding:8px 16px; }
+#flow .steps i { font-style:normal; color:rgba(201,213,227,.5); margin:0 8px; }
+#flow .tbl { position:absolute; left:64px; right:64px; top:420px; background:#0E3352; border:3px solid rgba(201,213,227,.25); border-radius:22px; overflow:hidden; }
+#flow .th, #flow .r { display:grid; grid-template-columns: 180px 1fr 280px; padding:0 34px; height:72px; align-items:center; font-family:JB; font-size:40px; }
+#flow .th { background:rgba(201,213,227,.12); color:#C9D5E3; font-weight:600; font-size:32px; }
+#flow .r { font-weight:600; border-top:2px solid rgba(201,213,227,.12); }
+#flow .r span:first-child { color:#6F8AA6; } #flow .r span:last-child { text-align:right; color:#07B3E7; }
+#flow .th span:last-child { text-align:right; }
+#flow .groups { position:absolute; left:64px; right:64px; top:470px; }
+#flow .g { background:#0E3352; border:4px solid #1DE5B5; border-radius:24px; padding:22px 36px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; }
+#flow .gout { border-color:#FF6B6B; }
+#flow .gc { font-size:64px; } #flow .gn { font-family:JB; font-weight:600; font-size:40px; color:#C9D5E3; } #flow .gn b { color:#1DE5B5; }
+#flow .gout .gn b { color:#FF6B6B; }
+#flow .pill { position:absolute; left:64px; right:64px; top:1080px; text-align:center; font-size:44px; padding:16px 0; border-radius:40px; }
+#flow .p1 { background:rgba(7,179,231,.15); border:3px solid #07B3E7; } #flow .p1 b { color:#07B3E7; font-family:JB; }
+#flow .p2 { background:rgba(29,229,181,.12); border:3px solid #1DE5B5; } #flow .p2 b { color:#1DE5B5; font-family:JB; }
+.code { position:absolute; left:64px; right:64px; top:300px; background:#061A2C; border:3px solid rgba(7,179,231,.5); border-radius:22px; padding:22px 34px 30px;
+        font-family:JB; font-weight:600; font-size:46px; line-height:1.5; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.code .dots { font-size:24px; color:#5B7490; margin-bottom:10px; }
+.code .dots b { display:inline-block; width:18px; height:18px; border-radius:50%; background:#2A4A69; margin-right:10px; }
+.code .dots span { margin-left:14px; }
+.code i { font-style:normal; white-space:pre; } .code .k { color:#07B3E7; font-weight:800; } .code .s { color:#1DE5B5; } .code .n { color:#FFC857; }
+#q1 .mini { position:absolute; left:64px; right:64px; top:620px; }
+#q1 .mini .r { display:flex; justify-content:space-between; font-family:JB; font-weight:600; font-size:44px; padding:14px 36px; margin-bottom:12px;
+               background:#0E3352; border:3px solid transparent; border-radius:16px; }
+#q1 .badge { position:absolute; right:64px; top:1150px; font-family:JB; font-weight:800; font-size:40px; color:#09263F; background:#07B3E7; padding:8px 24px; border-radius:30px; }
+#q2 .chart { position:absolute; left:64px; right:64px; top:660px; height:560px; }
+#q2 .b { display:grid; grid-template-columns: 230px 1fr 110px; align-items:center; height:96px; margin-bottom:10px; }
+#q2 .bc { font-size:40px; } #q2 .bn { font-family:JB; font-weight:800; font-size:40px; text-align:right; }
+#q2 .bt { height:56px; } #q2 .bf { height:100%; background:#07B3E7; border-radius:0 12px 12px 0; transform-origin:0 50%; }
+#q2 .lim { position:absolute; left:465px; top:-20px; bottom:0; border-left:5px dashed #FFC857; transform-origin:50% 0; }
+#q2 .lim span { position:absolute; left:-44px; top:-44px; font-family:JB; font-weight:800; font-size:32px; color:#FFC857; }
+#cta .flood { position:absolute; inset:0; background: linear-gradient(140deg, #09263F 0 55%, #0B3A5E 55% 100%); }
+#cta > div:not(.flood) { position:absolute; left:0; right:0; text-align:center; }
+#cta .c0 { top:390px; font-size:52px; color:#C9D5E3; font-weight:500; }
+#cta .c1 { top:470px; font-size:140px; letter-spacing:-3px; } #cta .c1 b { color:#07B3E7; }
+#cta .c2 { top:680px; left:150px !important; right:150px !important; font-family:JB; font-weight:600; font-size:36px; color:#1DE5B5; background:#061A2C;
+           border-radius:16px; padding:16px 0; line-height:1.4; }
+#cta .c3 { top:900px; left:320px !important; right:320px !important; font-size:64px; color:#09263F; background:#1DE5B5; padding:16px 0; border-radius:16px; }
+#cta .c4 { top:1060px; font-family:JB; font-weight:800; font-size:50px; color:#07B3E7; }
+#cap6-1, #cap6-2 { display:none; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.4" data-width="1080" data-height="1920">
+
+<div id="top" class="clip " data-start="0.000" data-duration="24.959" data-track-index="1"><div class="top"><div class="wm">Analytix<b>Labs</b></div><div class="tg">-- SQL interview prep</div></div></div>
+<div id="ask" class="clip scene" data-start="0.0" data-duration="5.931" data-track-index="2"><div class="bub"><div class="who">👔 Interviewer</div>Difference kya hai?</div><div class="kw w1">WHERE</div><div class="vs">vs</div><div class="kw w2">HAVING</div><div class="q q1">?</div><div class="q q2">?</div></div>
+<div id="flow" class="clip scene" data-start="5.931" data-duration="7.344" data-track-index="2"><div class="steps"><span class="s s0">FROM</span><i>→</i><span class="s s1">WHERE</span><i>→</i><span class="s s2">GROUP BY</span><i>→</i><span class="s s3">HAVING</span></div><div class="tbl"><div class="th"><span>id</span><span>city</span><span>amount</span></div><div class="r"><span>101</span><span>Delhi</span><span>₹1,200</span></div><div class="r out"><span>102</span><span>Mumbai</span><span>₹300</span></div><div class="r out"><span>103</span><span>Delhi</span><span>₹450</span></div><div class="r"><span>104</span><span>Pune</span><span>₹900</span></div><div class="r"><span>105</span><span>Mumbai</span><span>₹1,500</span></div><div class="r"><span>106</span><span>Delhi</span><span>₹800</span></div><div class="r out"><span>107</span><span>Pune</span><span>₹200</span></div><div class="r"><span>108</span><span>Mumbai</span><span>₹700</span></div></div><div class="groups"><div class="g"><div class="gc">Delhi</div><div class="gn">COUNT = <b>2</b></div></div><div class="g gout"><div class="gc">Pune</div><div class="gn">COUNT = <b>1</b></div></div><div class="g"><div class="gc">Mumbai</div><div class="gn">COUNT = <b>2</b></div></div></div><div class="pill p1"><b>WHERE</b> filters <u>rows</u> · amount ≥ 500</div><div class="pill p2"><b>HAVING</b> filters <u>groups</u> · COUNT ≥ 2</div></div>
+<div id="q1" class="clip scene" data-start="13.275" data-duration="4.196" data-track-index="2"><div class="code"><div class="dots"><b></b><b></b><b></b><span>query.sql</span></div><div class="ln"><i class="k">S</i><i class="k">E</i><i class="k">L</i><i class="k">E</i><i class="k">C</i><i class="k">T</i><i> </i><i class="">*</i><i> </i><i class="k">F</i><i class="k">R</i><i class="k">O</i><i class="k">M</i><i> </i><i class="">o</i><i class="">r</i><i class="">d</i><i class="">e</i><i class="">r</i><i class="">s</i><i> </i></div><div class="ln"><i class="k">W</i><i class="k">H</i><i class="k">E</i><i class="k">R</i><i class="k">E</i><i> </i><i class="">c</i><i class="">i</i><i class="">t</i><i class="">y</i><i> </i><i class="">=</i><i> </i><i class="s">'</i><i class="s">D</i><i class="s">e</i><i class="s">l</i><i class="s">h</i><i class="s">i</i><i class="s">'</i><i class="s">;</i><i> </i></div></div><div class="mini"><div class="r dl"><span>Delhi</span><span>₹1,200</span></div><div class="r"><span>Mumbai</span><span>₹300</span></div><div class="r dl"><span>Delhi</span><span>₹450</span></div><div class="r"><span>Pune</span><span>₹900</span></div><div class="r"><span>Mumbai</span><span>₹1,500</span></div><div class="r dl"><span>Delhi</span><span>₹800</span></div></div><div class="badge">3 rows</div></div>
+<div id="q2" class="clip scene" data-start="17.471" data-duration="7.488" data-track-index="2"><div class="code"><div class="dots"><b></b><b></b><b></b><span>query.sql</span></div><div class="ln"><i class="k">S</i><i class="k">E</i><i class="k">L</i><i class="k">E</i><i class="k">C</i><i class="k">T</i><i> </i><i class="">c</i><i class="">i</i><i class="">t</i><i class="">y</i><i class="">,</i><i> </i><i class="">C</i><i class="">O</i><i class="">U</i><i class="">N</i><i class="">T</i><i class="">(</i><i class="">*</i><i class="">)</i><i> </i></div><div class="ln"><i class="k">F</i><i class="k">R</i><i class="k">O</i><i class="k">M</i><i> </i><i class="">o</i><i class="">r</i><i class="">d</i><i class="">e</i><i class="">r</i><i class="">s</i><i> </i><i class="k">G</i><i class="k">R</i><i class="k">O</i><i class="k">U</i><i class="k">P</i><i> </i><i class="k">B</i><i class="k">Y</i><i> </i><i class="">c</i><i class="">i</i><i class="">t</i><i class="">y</i><i> </i></div><div class="ln"><i class="k">H</i><i class="k">A</i><i class="k">V</i><i class="k">I</i><i class="k">N</i><i class="k">G</i><i> </i><i class="">C</i><i class="">O</i><i class="">U</i><i class="">N</i><i class="">T</i><i class="">(</i><i class="">*</i><i class="">)</i><i> </i><i class="">></i><i> </i><i class="n">1</i><i class="n">0</i><i class="n">0</i><i class="n">;</i><i> </i></div></div><div class="chart"><div class="b"><span class="bc">Delhi</span><div class="bt"><div class="bf" style="width:92.3%"></div></div><span class="bn">240</span></div><div class="b"><span class="bc">Mumbai</span><div class="bt"><div class="bf" style="width:69.2%"></div></div><span class="bn">180</span></div><div class="b"><span class="bc">Bengaluru</span><div class="bt"><div class="bf" style="width:50.0%"></div></div><span class="bn">130</span></div><div class="b lo"><span class="bc">Pune</span><div class="bt"><div class="bf" style="width:26.9%"></div></div><span class="bn">70</span></div><div class="b lo"><span class="bc">Jaipur</span><div class="bt"><div class="bf" style="width:17.3%"></div></div><span class="bn">45</span></div><div class="lim"><span>100</span></div></div></div>
+<div id="cta" class="clip scene" data-start="24.959" data-duration="4.441" data-track-index="2"><div class="flood"></div><div class="c0">Data analytics seekhna hai?</div><div class="c1">Analytix<b>Labs</b></div><div class="c2">SELECT * FROM careers<br/>WHERE skill = 'data';</div><div class="c3">FOLLOW</div><div class="c4">@analytixlabs</div></div>
+<div id="cap1-1" class="clip cap" data-start="0.000" data-duration="2.871" data-track-index="5"><p>SQL interview ka favourite sawaal:</p></div>
+<div id="cap1-2" class="clip cap" data-start="2.871" data-duration="2.481" data-track-index="5"><p><span class="hl">WHERE</span> aur <span class="hl">HAVING</span> mein farak kya</p></div>
+<div id="cap1-3" class="clip cap" data-start="5.351" data-duration="0.580" data-track-index="5"><p>hai?</p></div>
+<div id="cap2-1" class="clip cap" data-start="5.931" data-duration="1.861" data-track-index="5"><p>WHERE rows ko filter karta hai —</p></div>
+<div id="cap2-2" class="clip cap" data-start="7.792" data-duration="1.307" data-track-index="5"><p>grouping se <span class="hl">pehle</span>.</p></div>
+<div id="cap3-1" class="clip cap" data-start="9.099" data-duration="2.485" data-track-index="5"><p>HAVING groups ko filter karta hai</p></div>
+<div id="cap3-2" class="clip cap" data-start="11.584" data-duration="1.691" data-track-index="5"><p>— GROUP BY ke <span class="hl">baad</span>.</p></div>
+<div id="cap4-1" class="clip cap" data-start="13.275" data-duration="2.283" data-track-index="5"><p>Sirf Delhi ke orders chahiye?</p></div>
+<div id="cap4-2" class="clip cap" data-start="15.558" data-duration="1.913" data-track-index="5"><p>WHERE city = 'Delhi'.</p></div>
+<div id="cap5-1" class="clip cap" data-start="17.471" data-duration="3.614" data-track-index="5"><p>Sirf woh cities jinke sau se zyada</p></div>
+<div id="cap5-2" class="clip cap" data-start="21.085" data-duration="1.275" data-track-index="5"><p>orders hain?</p></div>
+<div id="cap5-3" class="clip cap" data-start="22.360" data-duration="2.599" data-track-index="5"><p>HAVING COUNT(∗) &gt; 100.</p></div>
+<div id="cap6-1" class="clip cap" data-start="24.959" data-duration="1.888" data-track-index="5"><p>Data analytics seekhna hai?</p></div>
+<div id="cap6-2" class="clip cap" data-start="26.847" data-duration="2.553" data-track-index="5"><p>Follow <span class="ok">AnalytixLabs</span>.</p></div>
+<audio id="vo1" class="clip" src="voice/vo01.wav" data-start="0.15" data-duration="5.521" data-track-index="6" data-volume="1"></audio>
+<audio id="vo2" class="clip" src="voice/vo02.wav" data-start="5.931" data-duration="2.908" data-track-index="6" data-volume="1"></audio>
+<audio id="vo3" class="clip" src="voice/vo03.wav" data-start="9.099" data-duration="3.916" data-track-index="6" data-volume="1"></audio>
+<audio id="vo4" class="clip" src="voice/vo04.wav" data-start="13.275" data-duration="3.936" data-track-index="6" data-volume="1"></audio>
+<audio id="vo5" class="clip" src="voice/vo05.wav" data-start="17.471" data-duration="7.228" data-track-index="6" data-volume="1"></audio>
+<audio id="vo6" class="clip" src="voice/vo06.wav" data-start="24.959" data-duration="3.287" data-track-index="6" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+document.querySelectorAll(".cap p").forEach(p => {
+  const st = +p.parentElement.dataset.start;
+  if (st > .05) tl.fromTo(p, {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.22, ease:"back.out(2)"}, st + .01);
+});
+
+tl.fromTo("#ask .bub", {y:-40, opacity:0}, {y:0, opacity:1, duration:.35, ease:"back.out(2)"}, .03)
+  .fromTo("#ask .w1", {x:-500}, {x:0, duration:.45, ease:"power3.out"}, 2.635)
+  .fromTo("#ask .w2", {x:500}, {x:0, duration:.45, ease:"power3.out"}, 3.463)
+  .fromTo("#ask .vs", {scale:0, rotation:-30}, {scale:1, rotation:0, duration:.3, ease:"back.out(3)"}, 4.291)
+  .fromTo("#ask .q", {scale:0, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"back.out(3)", stagger:.12}, 4.843)
+  .to("#ask .kw", {y:-10, duration:.25, yoyo:true, repeat:3, stagger:.12, ease:"sine.inOut"}, 4.843);
+
+tl.fromTo("#flow .steps", {opacity:0, y:-20}, {opacity:1, y:0, duration:.3}, 5.931)
+  .fromTo("#flow .tbl", {opacity:0, y:40}, {opacity:1, y:0, duration:.35, ease:"power3.out"}, 5.931)
+  .fromTo("#flow .r", {opacity:0, x:-30}, {opacity:1, x:0, duration:.2, stagger:.04}, 6.031)
+  .to("#flow .s1", {backgroundColor:"#07B3E7", color:"#09263F", duration:.2}, 6.513)
+  .fromTo("#flow .p1", {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"back.out(2)"}, 6.658)
+  .to("#flow .r.out", {opacity:.18, duration:.3, stagger:.12}, 7.24)
+  .to("#flow .r.out span", {textDecoration:"line-through", duration:.01}, 7.24)
+  // L3: GROUP BY then HAVING
+  .to("#flow .s1", {backgroundColor:"transparent", color:"#C9D5E3", duration:.2}, 9.099)
+  .to("#flow .s2", {backgroundColor:"#C9D5E3", color:"#09263F", duration:.2}, 9.099)
+  .to("#flow .p1", {opacity:0, duration:.2}, 9.099)
+  .to("#flow .tbl", {opacity:0, scale:.9, duration:.35, ease:"power2.in"}, 9.199)
+  .fromTo("#flow .g", {opacity:0, y:60, scale:.8}, {opacity:1, y:0, scale:1, duration:.35, ease:"back.out(2)", stagger:.12}, 9.449)
+  .to("#flow .s2", {backgroundColor:"transparent", color:"#C9D5E3", duration:.2}, 11.057)
+  .to("#flow .s3", {backgroundColor:"#1DE5B5", color:"#09263F", duration:.2}, 11.057)
+  .fromTo("#flow .p2", {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.3, ease:"back.out(2)"}, 11.057)
+  .to("#flow .gout", {opacity:.2, scale:.92, duration:.3}, 11.84);
+
+tl.fromTo("#q1 .code", {opacity:0, y:30}, {opacity:1, y:0, duration:.3}, 13.275)
+  .fromTo("#q1 .code .ln i", {opacity:0}, {opacity:1, duration:.01, stagger:0.043}, 13.425)
+  .fromTo("#q1 .mini .r", {opacity:0, x:40}, {opacity:1, x:0, duration:.2, stagger:.05}, 14.653)
+  .to("#q1 .mini .r:not(.dl)", {opacity:.15, duration:.3}, 15.715)
+  .to("#q1 .mini .dl", {backgroundColor:"rgba(7,179,231,.22)", borderColor:"#07B3E7", duration:.3}, 15.715)
+  .fromTo("#q1 .badge", {scale:0}, {scale:1, duration:.3, ease:"back.out(3)"}, 16.227);
+
+tl.fromTo("#q2 .code", {opacity:0, y:30}, {opacity:1, y:0, duration:.3}, 17.471)
+  .fromTo("#q2 .code .ln i", {opacity:0}, {opacity:1, duration:.01, stagger:0.055}, 17.571)
+  .fromTo("#q2 .chart", {opacity:0}, {opacity:1, duration:.3}, 17.771)
+  .fromTo("#q2 .bf", {scaleX:0}, {scaleX:1, duration:.5, ease:"power3.out", stagger:.1}, 17.871)
+  .fromTo("#q2 .lim", {scaleY:0}, {scaleY:1, duration:.35}, 21.446)
+  .to("#q2 .lo", {opacity:.25, duration:.35, stagger:.1}, 22.675)
+  .to("#q2 .b:not(.lo) .bf", {backgroundColor:"#1DE5B5", duration:.3}, 22.675);
+
+tl.fromTo("#cta .flood", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.45, ease:"power3.inOut"}, 24.959)
+  .fromTo("#cta .c0", {opacity:0}, {opacity:1, duration:.3}, 25.209)
+  .fromTo("#cta .c1", {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.45, ease:"back.out(2)"}, 25.309)
+  .fromTo("#cta .c2", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 25.559)
+  .fromTo("#cta .c3", {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, 26.603)
+  .to("#cta .c3", {scale:1.07, duration:.3, yoyo:true, repeat:4, ease:"sine.inOut"}, 27.053)
+  .fromTo("#cta .c4", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 26.803);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>

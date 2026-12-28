@@ -11,6 +11,6 @@ LINES = [
     {"caption": "WHERE rows ko filter karta hai — grouping se *pehle*.", "v": "orders table (city, amount); some rows fade out"},
     {"caption": "HAVING groups ko filter karta hai — GROUP BY ke *baad*.", "v": "rows collapse into city groups with counts"},
     {"caption": "Sirf Delhi ke orders chahiye? WHERE city = 'Delhi'.", "v": "code card types the query, only Delhi rows stay"},
-    {"caption": "Sirf woh cities jinke sau se zyada orders hain? HAVING COUNT(*) > 100.", "v": "grouped bars, a line at 100, bars below fade"},
+    {"caption": "Sirf woh cities jinke sau se zyada orders hain? HAVING COUNT(∗) > 100.", "v": "grouped bars, a line at 100, bars below fade"},
     {"caption": "Data analytics seekhna hai? Follow {AnalytixLabs}.", "v": "CTA: navy flood, wordmark, @analytixlabs, FOLLOW"},
 ]

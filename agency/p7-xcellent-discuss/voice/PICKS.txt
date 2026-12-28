@@ -1,0 +1,2 @@
+Whole take 28 Dec 2026 (eleven_v3, Ruhaan). Whisper: L3 "Sahi hai" heard as "Say it / से यह".
+vo03 = re-roll b, text "Sahi hai: Let's discuss it." (Whisper hi "साई है, let's discuss it", en "It's perfect. Let's discuss it."), gain-matched.

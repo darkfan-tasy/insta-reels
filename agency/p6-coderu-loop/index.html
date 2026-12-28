@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>CoderU — What is a loop? (ExplainFrame Studio, private sample)</title>
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: 'Noto Color Emoji'; src: local('Noto Color Emoji'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; inset:0; }
+.full { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+.cap p { text-wrap:balance; }
+
+@font-face { font-family: FR; src: url(assets/fonts/fredoka-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: FR; src: url(assets/fonts/fredoka-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: FR; src: url(assets/fonts/fredoka-latin-500-normal.woff2); font-weight: 500; }
+body { background:#EEEADD; font-family: FR, 'Noto Color Emoji', sans-serif; color:#112337; font-weight:700; }
+#root { background: radial-gradient(circle, rgba(17,35,55,.07) 3px, transparent 4px) 0 0 / 48px 48px, #EEEADD; }
+.top .wm { position:absolute; left:64px; top:146px; font-weight:700; font-size:64px; letter-spacing:-1px; }
+.top .wm b { display:inline-block; color:#fff; background:#FF6F59; border-radius:16px; padding:0 14px; margin-left:4px; transform:rotate(-6deg); }
+.top .tg { position:absolute; right:64px; top:168px; font-weight:600; font-size:28px; color:#EEEADD; background:#112337; padding:8px 20px; border-radius:30px; }
+.cap p { position:absolute; bottom:530px; left:70px; right:70px; margin:0 auto; width:fit-content; max-width:900px; text-align:center;
+         background:#112337; color:#fff; font-weight:600; font-size:52px; line-height:1.2; padding:16px 34px; border-radius:40px; }
+.hl { color:#FFC93C; } .ok { color:#FFC93C; }
+#main .rb { position:absolute; left:340px; top:330px; width:400px; height:520px; transform-origin:50% 50%; }
+#main .cnt { font-family:FR; font-weight:700; font-size:72px; fill:#FFC93C; }
+#main .cnt .k { opacity:0; }
+#main .title { position:absolute; left:0; right:0; top:920px; text-align:center; font-size:104px; letter-spacing:-1px; }
+#main .title b { display:inline-block; color:#FF6F59; }
+.b { display:inline-block; position:relative; background:#FF6F59; color:#fff; font-weight:600; font-size:44px; padding:10px 30px 12px 26px; border-radius:14px;
+     border:5px solid #112337; box-shadow: 0 6px 0 #112337; white-space:nowrap; }
+.b::before { content:""; position:absolute; left:30px; top:-5px; width:44px; height:12px; background:#EEEADD; border:5px solid #112337; border-top:none; border-radius:0 0 10px 10px; }
+#main .stack { position:absolute; left:560px; top:320px; width:400px; }
+#main .s { display:block; width:290px; margin-bottom:4px; height:82px; }
+#main .silly { position:absolute; left:90px; top:930px; font-size:56px; background:#fff; border:5px solid #112337; padding:10px 28px; border-radius:30px; }
+#main .loop { position:absolute; left:470px; top:420px; width:560px; height:560px; }
+#main .ring { position:absolute; left:0; top:0; }
+.rep { position:absolute; background:#FFC93C; border:5px solid #112337; border-radius:20px; box-shadow: 0 7px 0 #112337; }
+#main .rep { left:70px; top:150px; width:420px; height:260px; }
+.rep .rh { font-size:46px; padding:14px 26px; } .rep .rh b { color:#FF6F59; font-size:56px; }
+.rep .in { position:absolute; left:46px; right:-5px; top:96px; background:#EEEADD; border:5px solid #112337; border-right:none; border-radius:16px 0 0 16px; padding:14px 16px; }
+#main .rep .in { height:120px; }
+#main .again { position:absolute; left:470px; top:1010px; width:560px; text-align:center; font-size:54px; color:#112337; }
+#game .win { position:absolute; left:64px; right:64px; top:300px; height:560px; background:linear-gradient(#112337, #1E3A5C); border-radius:34px; overflow:hidden;
+             border:6px solid #112337; box-shadow: 0 12px 0 rgba(17,35,55,.25); }
+#game .hud { position:absolute; left:30px; top:24px; font-size:40px; color:#fff; } #game .hud b { color:#FFC93C; }
+#game .fr { position:absolute; right:30px; top:24px; font-size:36px; color:#2EC4B6; } #game .fr b { color:#fff; display:none; } #game .fr .f1 { display:inline; }
+#game .hero { position:absolute; left:60px; top:330px; font-size:120px; }
+#game .coin { position:absolute; top:340px; font-size:70px; } #game .c1 { left:330px; } #game .c2 { left:620px; }
+#game .ground { position:absolute; left:0; right:0; bottom:0; height:80px; background: repeating-linear-gradient(90deg, #2EC4B6 0 60px, #27A99D 60px 120px); }
+#game .code { position:absolute; left:64px; top:920px; width:620px; height:320px; }
+#game .rep { left:0; top:0; width:620px; height:300px; }
+#game .rep .in { height:170px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+#game .rep .in .b { font-size:38px; padding:6px 22px 8px; }
+#cta .flood { position:absolute; inset:0; background:#112337; }
+#cta > div:not(.flood) { position:absolute; left:0; right:0; text-align:center; color:#EEEADD; }
+#cta .c0 { top:390px; font-size:50px; font-weight:500; }
+#cta .c1 { top:450px; font-size:190px; letter-spacing:-3px; color:#fff !important; }
+#cta .c1 b { display:inline-block; color:#fff; background:#FF6F59; border-radius:30px; padding:0 30px; margin-left:8px; transform:rotate(-6deg); }
+#cta .chips { top:740px; }
+#cta .chips span { display:inline-block; font-size:42px; background:#EEEADD; color:#112337; padding:10px 26px; border-radius:30px; margin:0 8px; }
+#cta .c3 { top:880px; left:320px !important; right:320px !important; font-size:66px; background:#FFC93C; color:#112337 !important; padding:14px 0; border-radius:50px; box-shadow:0 8px 0 #FF6F59; }
+#cta .c4 { top:1050px; font-size:52px; }
+#cap6-1, #cap6-2 { display:none; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.05" data-width="1080" data-height="1920">
+
+<div id="top" class="clip " data-start="0.000" data-duration="20.330" data-track-index="1"><div class="top"><div class="wm">Coder<b>U</b></div><div class="tg">AI · Robotics · Coding</div></div></div>
+<div id="main" class="clip scene" data-start="0.0" data-duration="16.210" data-track-index="2"><div class="rb"><svg class="robot" viewBox="0 -30 400 520" width="400" height="520"><g id="armL"><rect x="86" y="5" width="28" height="235" rx="14" fill="#EEEADD" stroke="#112337" stroke-width="8"/><circle cx="100" cy="18" r="30" fill="#FFC93C" stroke="#112337" stroke-width="8"/></g><g id="armR"><rect x="286" y="5" width="28" height="235" rx="14" fill="#EEEADD" stroke="#112337" stroke-width="8"/><circle cx="300" cy="18" r="30" fill="#FFC93C" stroke="#112337" stroke-width="8"/></g><rect x="150" y="380" width="36" height="80" rx="14" fill="#112337"/><rect x="214" y="380" width="36" height="80" rx="14" fill="#112337"/><rect x="95" y="210" width="210" height="180" rx="38" fill="#FF6F59" stroke="#112337" stroke-width="10"/><rect x="140" y="250" width="120" height="96" rx="18" fill="#112337"/><text class="cnt" text-anchor="middle"><tspan class="k k1" x="200" y="318">1</tspan><tspan class="k k2" x="200" y="318">2</tspan><tspan class="k k3" x="200" y="318">3</tspan><tspan class="k k4" x="200" y="318">4</tspan><tspan class="k k5" x="200" y="318">5</tspan><tspan class="k k6" x="200" y="318">6</tspan><tspan class="k k7" x="200" y="318">7</tspan><tspan class="k k8" x="200" y="318">8</tspan><tspan class="k k9" x="200" y="318">9</tspan><tspan class="k k10" x="200" y="318">10</tspan></text><rect x="120" y="60" width="160" height="140" rx="40" fill="#fff" stroke="#112337" stroke-width="10"/><circle cx="112" cy="130" r="14" fill="#2EC4B6" stroke="#112337" stroke-width="6"/><circle cx="288" cy="130" r="14" fill="#2EC4B6" stroke="#112337" stroke-width="6"/><g id="eyes"><circle cx="168" cy="122" r="15" fill="#112337"/><circle cx="232" cy="122" r="15" fill="#112337"/></g><path d="M172 162 q28 22 56 0" stroke="#112337" stroke-width="9" fill="none" stroke-linecap="round"/></svg></div><div class="title">What is a <b>LOOP</b>?</div><div class="stack"><div class="b s s0"><span>👏 clap</span></div><div class="b s s1"><span>👏 clap</span></div><div class="b s s2"><span>👏 clap</span></div><div class="b s s3"><span>👏 clap</span></div><div class="b s s4"><span>👏 clap</span></div><div class="b s s5"><span>👏 clap</span></div><div class="b s s6"><span>👏 clap</span></div><div class="b s s7"><span>👏 clap</span></div><div class="b s s8"><span>👏 clap</span></div><div class="b s s9"><span>👏 clap</span></div></div><div class="silly">😵 10 lines!</div><div class="loop"><svg class="ring" viewBox="0 0 200 200" width="560" height="560"><circle cx="100" cy="100" r="88" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-dasharray="40 14" stroke-linecap="round"/><path d="M184 86 l4 26 l-24 -8 z" fill="#2EC4B6"/></svg><div class="rep"><div class="rh">repeat <b>10</b> times</div><div class="in"><div class="b"><span>👏 clap</span></div></div><div class="rf"></div></div></div><div class="again">again &amp; again 🔁</div></div>
+<div id="game" class="clip scene" data-start="16.21" data-duration="4.120" data-track-index="2"><div class="win"><div class="hud">⭐ SCORE <b>120</b></div><div class="hero">🤖</div><div class="coin c1">🪙</div><div class="coin c2">🪙</div><div class="ground"></div><div class="fr">frame <b class="f f1">1</b><b class="f f2">2</b><b class="f f3">3</b><b class="f f4">4</b><b class="f f5">5</b><b class="f f6">6</b><b class="f f7">7</b><b class="f f8">8</b><b class="f f9">9</b><b class="f f10">10</b><b class="f f11">11</b><b class="f f12">12</b><b class="f f13">13</b><b class="f f14">14</b><b class="f f15">15</b><b class="f f16">16</b></div></div><div class="code"><div class="rep"><div class="rh">forever 🔁</div><div class="in"><div class="b"><span>➡️ move 10 steps</span></div><div class="b"><span>🔄 next frame</span></div></div><div class="rf"></div></div></div></div>
+<div id="cta" class="clip scene" data-start="20.33" data-duration="5.720" data-track-index="2"><div class="flood"></div><div class="c0">Kids learn live with</div><div class="c1">Coder<b>U</b></div><div class="chips"><span>🤖 AI</span><span>⚙️ Robotics</span><span>💻 Coding</span></div><div class="c3">FOLLOW</div><div class="c4">@coderuclass</div></div>
+<div id="cap1-1" class="clip cap" data-start="0.000" data-duration="1.458" data-track-index="5"><p>What is a <span class="hl">loop</span>?</p></div>
+<div id="cap1-2" class="clip cap" data-start="1.458" data-duration="2.529" data-track-index="5"><p>Let's ask a robot to clap ten</p></div>
+<div id="cap1-3" class="clip cap" data-start="3.987" data-duration="0.843" data-track-index="5"><p>times.</p></div>
+<div id="cap2-1" class="clip cap" data-start="4.830" data-duration="1.854" data-track-index="5"><p>You could write 'clap'...</p></div>
+<div id="cap2-2" class="clip cap" data-start="6.684" data-duration="1.506" data-track-index="5"><p>ten whole times.</p></div>
+<div id="cap3-1" class="clip cap" data-start="8.190" data-duration="1.315" data-track-index="5"><p>Or say it once:</p></div>
+<div id="cap3-2" class="clip cap" data-start="9.505" data-duration="2.425" data-track-index="5"><p><span class="hl">repeat ten times</span> — clap!</p></div>
+<div id="cap4-1" class="clip cap" data-start="11.930" data-duration="2.583" data-track-index="5"><p>That's a loop: the same steps,</p></div>
+<div id="cap4-2" class="clip cap" data-start="14.513" data-duration="1.697" data-track-index="5"><p>again and again.</p></div>
+<div id="cap5-1" class="clip cap" data-start="16.210" data-duration="1.619" data-track-index="5"><p>Games use loops to move</p></div>
+<div id="cap5-2" class="clip cap" data-start="17.829" data-duration="2.501" data-track-index="5"><p>characters every single second.</p></div>
+<div id="cap6-1" class="clip cap" data-start="20.330" data-duration="1.238" data-track-index="5"><p>Kids learn AI,</p></div>
+<div id="cap6-2" class="clip cap" data-start="21.568" data-duration="2.564" data-track-index="5"><p>robotics and coding live with</p></div>
+<div id="cap6-3" class="clip cap" data-start="24.131" data-duration="1.919" data-track-index="5"><p><span class="ok">CoderU</span>.</p></div>
+<audio id="vo1" class="clip" src="voice/vo01.wav" data-start="0.15" data-duration="4.360" data-track-index="6" data-volume="1"></audio>
+<audio id="vo2" class="clip" src="voice/vo02.wav" data-start="4.83" data-duration="3.040" data-track-index="6" data-volume="1"></audio>
+<audio id="vo3" class="clip" src="voice/vo03.wav" data-start="8.19" data-duration="3.420" data-track-index="6" data-volume="1"></audio>
+<audio id="vo4" class="clip" src="voice/vo04.wav" data-start="11.93" data-duration="3.960" data-track-index="6" data-volume="1"></audio>
+<audio id="vo5" class="clip" src="voice/vo05.wav" data-start="16.21" data-duration="3.800" data-track-index="6" data-volume="1"></audio>
+<audio id="vo6" class="clip" src="voice/vo06.wav" data-start="20.33" data-duration="4.420" data-track-index="6" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+document.querySelectorAll(".cap p").forEach(p => {
+  const st = +p.parentElement.dataset.start;
+  if (st > .05) tl.fromTo(p, {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.22, ease:"back.out(2)"}, st + .01);
+});
+
+tl.set("#armL", {rotation:-158, svgOrigin:"100 235"}, 0).set("#armR", {rotation:158, svgOrigin:"300 235"}, 0)
+  .fromTo("#main .rb", {y:80, opacity:0, scale:.8}, {y:0, opacity:1, scale:1, duration:.45, ease:"back.out(2)"}, .02)
+  .fromTo("#main .title", {scale:.5, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, .2)
+  .to("#armR", {rotation:40, duration:.35, ease:"back.out(2)"}, .45)
+  .to("#armR", {rotation:70, duration:.22, yoyo:true, repeat:8, ease:"sine.inOut"}, .8)
+  .to("#main .title b", {color:"#FF6F59", scale:1.15, duration:.2, yoyo:true, repeat:1}, 1.458)
+  .to("#armR", {rotation:158, duration:.3}, 4.83)
+  // L2: robot steps aside, ten clap blocks pile up
+  .to("#main .title", {opacity:0, y:-30, duration:.25}, 4.83)
+  .to("#main .rb", {x:-250, y:90, scale:.78, duration:.45, ease:"power3.inOut"}, 4.83)
+  .fromTo("#main .s", {y:-260, opacity:0}, {y:0, opacity:1, duration:.22, ease:"bounce.out", stagger:0.188}, 5.03)
+  .fromTo("#main .silly", {scale:0, rotation:-12}, {scale:1, rotation:-6, duration:.3, ease:"back.out(3)"}, 7.323)
+  .to("#main .stack", {rotation:3, duration:.12, yoyo:true, repeat:3, transformOrigin:"50% 100%"}, 7.323)
+  // L3: the pile collapses into ONE repeat block; robot claps 10 times
+  .to("#main .silly", {opacity:0, duration:.15}, 8.19)
+  .to("#main .s", {y:(i) => -i*86 + 140, opacity:0, scale:.8, duration:.35, ease:"power2.in", stagger:.02}, 8.19)
+  .fromTo("#main .loop", {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2)"}, 8.54)
+  .fromTo("#main .ring", {opacity:0}, {opacity:0, duration:.01}, 8.19)
+  .to("#armL", {rotation:-8, duration:.25}, 8.59).to("#armR", {rotation:8, duration:.25}, 8.59)
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 8.890).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 8.890).to("#armL", {rotation:-8, duration:0.140}, 9.030).to("#armR", {rotation:8, duration:0.140}, 9.030).set("#main .k1", {opacity:1}, 9.030).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 8.890);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 9.170).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 9.170).to("#armL", {rotation:-8, duration:0.140}, 9.310).to("#armR", {rotation:8, duration:0.140}, 9.310).set("#main .k2", {opacity:1}, 9.310).set("#main .k1", {opacity:0}, 9.310).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 9.170);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 9.450).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 9.450).to("#armL", {rotation:-8, duration:0.140}, 9.590).to("#armR", {rotation:8, duration:0.140}, 9.590).set("#main .k3", {opacity:1}, 9.590).set("#main .k2", {opacity:0}, 9.590).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 9.450);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 9.730).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 9.730).to("#armL", {rotation:-8, duration:0.140}, 9.870).to("#armR", {rotation:8, duration:0.140}, 9.870).set("#main .k4", {opacity:1}, 9.870).set("#main .k3", {opacity:0}, 9.870).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 9.730);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 10.010).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 10.010).to("#armL", {rotation:-8, duration:0.140}, 10.150).to("#armR", {rotation:8, duration:0.140}, 10.150).set("#main .k5", {opacity:1}, 10.150).set("#main .k4", {opacity:0}, 10.150).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 10.010);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 10.290).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 10.290).to("#armL", {rotation:-8, duration:0.140}, 10.430).to("#armR", {rotation:8, duration:0.140}, 10.430).set("#main .k6", {opacity:1}, 10.430).set("#main .k5", {opacity:0}, 10.430).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 10.290);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 10.570).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 10.570).to("#armL", {rotation:-8, duration:0.140}, 10.710).to("#armR", {rotation:8, duration:0.140}, 10.710).set("#main .k7", {opacity:1}, 10.710).set("#main .k6", {opacity:0}, 10.710).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 10.570);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 10.850).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 10.850).to("#armL", {rotation:-8, duration:0.140}, 10.990).to("#armR", {rotation:8, duration:0.140}, 10.990).set("#main .k8", {opacity:1}, 10.990).set("#main .k7", {opacity:0}, 10.990).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 10.850);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 11.130).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 11.130).to("#armL", {rotation:-8, duration:0.140}, 11.270).to("#armR", {rotation:8, duration:0.140}, 11.270).set("#main .k9", {opacity:1}, 11.270).set("#main .k8", {opacity:0}, 11.270).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 11.130);
+tl.to("#armL", {rotation:25, duration:0.140, ease:"power2.in"}, 11.410).to("#armR", {rotation:-25, duration:0.140, ease:"power2.in"}, 11.410).to("#armL", {rotation:-8, duration:0.140}, 11.550).to("#armR", {rotation:8, duration:0.140}, 11.550).set("#main .k10", {opacity:1}, 11.550).set("#main .k9", {opacity:0}, 11.550).fromTo("#main .in .b", {scale:1}, {scale:1.08, duration:0.140, yoyo:true, repeat:1}, 11.410);
+
+tl.to("#armL", {rotation:-158, duration:.3}, 11.93).to("#armR", {rotation:158, duration:.3}, 11.93)
+  .to("#main .ring", {opacity:1, duration:.3}, 11.93)
+  .fromTo("#main .ring", {rotation:0}, {rotation:720, duration:4.28, ease:"none", transformOrigin:"50% 50%"}, 11.93)
+  .fromTo("#main .again", {y:30, opacity:0}, {y:0, opacity:1, duration:.3, ease:"back.out(2)"}, 13.316)
+  .to("#eyes", {y:-6, duration:.2, yoyo:true, repeat:5}, 11.93);
+
+tl.fromTo("#game .win", {scale:.85, opacity:0}, {scale:1, opacity:1, duration:.35, ease:"back.out(2)"}, 16.21)
+  .fromTo("#game .code", {y:60, opacity:0}, {y:0, opacity:1, duration:.35, ease:"back.out(2)"}, 16.36)
+  .fromTo("#game .hero", {x:0}, {x:640, duration:4.00, ease:"steps(16)"}, 16.51)
+  .fromTo("#game .hero", {y:0}, {y:-26, duration:.12, yoyo:true, repeat:33}, 16.51)
+  .to("#game .c1", {scale:0, duration:.15}, 17.83)
+  .to("#game .c2", {scale:0, duration:.15}, 19.39)
+  .fromTo("#game .code .in .b", {backgroundColor:"#FF6F59"}, {backgroundColor:"#FFC93C", duration:.12, yoyo:true, repeat:15, stagger:.12}, 16.51);
+tl.set("#game .f1", {display:"none"}, 16.760).set("#game .f2", {display:"inline"}, 16.760);
+tl.set("#game .f2", {display:"none"}, 17.010).set("#game .f3", {display:"inline"}, 17.010);
+tl.set("#game .f3", {display:"none"}, 17.260).set("#game .f4", {display:"inline"}, 17.260);
+tl.set("#game .f4", {display:"none"}, 17.510).set("#game .f5", {display:"inline"}, 17.510);
+tl.set("#game .f5", {display:"none"}, 17.760).set("#game .f6", {display:"inline"}, 17.760);
+tl.set("#game .f6", {display:"none"}, 18.010).set("#game .f7", {display:"inline"}, 18.010);
+tl.set("#game .f7", {display:"none"}, 18.260).set("#game .f8", {display:"inline"}, 18.260);
+tl.set("#game .f8", {display:"none"}, 18.510).set("#game .f9", {display:"inline"}, 18.510);
+tl.set("#game .f9", {display:"none"}, 18.760).set("#game .f10", {display:"inline"}, 18.760);
+tl.set("#game .f10", {display:"none"}, 19.010).set("#game .f11", {display:"inline"}, 19.010);
+tl.set("#game .f11", {display:"none"}, 19.260).set("#game .f12", {display:"inline"}, 19.260);
+tl.set("#game .f12", {display:"none"}, 19.510).set("#game .f13", {display:"inline"}, 19.510);
+tl.set("#game .f13", {display:"none"}, 19.760).set("#game .f14", {display:"inline"}, 19.760);
+tl.set("#game .f14", {display:"none"}, 20.010).set("#game .f15", {display:"inline"}, 20.010);
+tl.set("#game .f15", {display:"none"}, 20.260).set("#game .f16", {display:"inline"}, 20.260);
+
+tl.fromTo("#cta .flood", {clipPath:"circle(0% at 50% 100%)"}, {clipPath:"circle(150% at 50% 100%)", duration:.6, ease:"power2.in"}, 20.33)
+  .fromTo("#cta .c0", {opacity:0}, {opacity:1, duration:.3}, 20.68)
+  .fromTo("#cta .c1", {scale:.4, opacity:0, rotation:-8}, {scale:1, opacity:1, rotation:0, duration:.5, ease:"back.out(2.4)"}, 20.729999999999997)
+  .fromTo("#cta .chips span", {y:40, opacity:0}, {y:0, opacity:1, duration:.3, ease:"back.out(2.4)", stagger:.15}, 21.08)
+  .fromTo("#cta .c3", {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.4, ease:"back.out(2.4)"}, 22.761)
+  .to("#cta .c3", {scale:1.07, duration:.3, yoyo:true, repeat:5, ease:"sine.inOut"}, 23.211)
+  .fromTo("#cta .c4", {opacity:0, y:20}, {opacity:1, y:0, duration:.3}, 22.961);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>

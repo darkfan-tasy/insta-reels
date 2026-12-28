@@ -1,0 +1,4 @@
+Whole take 28 Dec 2026 (eleven_v3, Manav). Whisper: L1 "SQL" heard as "Equal", L5 "COUNT(*) > 100" garbled.
+vo01 = re-roll b, text "SQL interview ka favourite sawaal: WHERE aur HAVING mein farak kya hai?" (Whisper: "SQL Interview ka favorite sawaal")
+vo05 = re-roll a, text "... HAVING COUNT star, greater than hundred." (Whisper: "Having count, star greater than hundred")
+Re-rolls gain-matched to the take line they replace. Then ALL lines atempo 1.07 (keeps the reel under 30 s).

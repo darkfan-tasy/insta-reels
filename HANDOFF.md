@@ -359,3 +359,29 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   p4-touchstone-pte-pause, p5-analytixlabs-where-having, p6-coderu-loop, p7-xcellent-discuss. DM/email drafts in PROSPECTS.md.
 - Open: [POST] (a specific post per brand) and P7's colours need the browser (phone unlocked) before the Wednesday approval batch.
 - Reel to Hire reel09 was NOT posted at 10:00 (phone locked; row still `approved`). ig_post.py now waits for unlock and STOPs with a clear reason.
+
+## 28 Dec 2026 (cloud, Studio) — ExplainFrame P3-P7 personalised prospect reels made (private, nothing sent)
+- build.py written for all five (shared agency/frame.py; own CSS/SVG; brand colours from each script.py docstring; plain-text
+  wordmarks; no ExplainFrame/Reel to Hire branding). Five different looks: P3 moving poster (Inter Display, navy/red/amber, line graph
+  draws soared / climbed steadily / peaked at), P4 clean PTE test-screen UI (Nunito, 3-second silence ring, waveforms), P5 dark data/dev
+  (Space Grotesk + JetBrains Mono, table -> groups -> bars, code cards), P6 kids' block-code (Fredoka, SVG robot claps 10x with a chest
+  counter, repeat block, mini game), P7 whiteboard marker (Kalam, sticky-note captions). Captions/visuals kept in y 290-1410, CTA
+  captions hidden (the CTA screen shows the same words). Frames checked per line from the snapshots AND from the final mp4s.
+| Reel | Length | LUFS / peak | Re-rolls (picked) |
+|---|---|---|---|
+| P3 Dolphin Head Hunters | 24.2 s | -15.5 / -2.2 | none kept (L3 "Soared" = "Sword" to Whisper, same sound; 2 re-rolls identical) |
+| P4 Touchstone Educationals | 22.6 s | -15.5 / -2.5 | none, Whisper clean |
+| P5 AnalytixLabs | 29.4 s | -15.6 / -3.3 | L1 rb "SQL" (take said "Equal"), L5 ra "COUNT star, greater than hundred"; all lines atempo 1.07 to stay < 30 s |
+| P6 CoderU | 26.1 s | -15.6 / -2.7 | L6 ra "Coder You" (take: "Coda U") |
+| P7 Xcellent Academy | 20.6 s | -15.7 / -2.7 | L3 rb "Sahi hai" (take heard "Say it") |
+- Picks + reasons in each voice/PICKS.txt; replaced take lines kept in voice/_orig/. Re-rolls gain-matched to the line they replace.
+- P5 caption: COUNT(*) shown as COUNT(∗) (U+2217): a plain * is caption accent markup and got eaten.
+- P4 build.py patches frame.chunks with an even split (no lone last word); frame.py itself unchanged.
+- P7 = INTERIM look (saffron/green/red heart; their site was down): check their Instagram colours, change SA/GR/RD in build.py, re-render.
+- Covers (from the mp4s): P3 4.7 s (SAME WORD x4 stamp), P4 7.95 s (3-s ring + Mic off), P5 4.85 s (WHERE vs HAVING), P6 1.8 s (title +
+  robot), P7 8.55 s (strike + correction). Files: <folder>/out/ (gitignored), Drive Reel to Hire/agency/prospects/<folder>/, branch
+  results-explainframe results/pN-<brand>.mp4 + -cover.jpg. PROSPECTS.md rows -> `reel`.
+- ElevenLabs: ~2,300 characters (5 whole takes ~1,840 + 9 re-rolls); 84,411 left. Two of five parallel takes hit HTTP 429 (concurrency
+  limit 3): run at most 3 takes at once.
+- Whisper prefetch at session start failed ("Name or service not known" on the CDN); a plain retry of the same snapshot_download worked.
+- Still open before the Wednesday batch: [POST] per brand (browser), P7 real colours. Nothing was sent, DMed, emailed or posted.
