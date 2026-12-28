@@ -385,3 +385,12 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   limit 3): run at most 3 takes at once.
 - Whisper prefetch at session start failed ("Name or service not known" on the CDN); a plain retry of the same snapshot_download worked.
 - Still open before the Wednesday batch: [POST] per brand (browser), P7 real colours. Nothing was sent, DMed, emailed or posted.
+
+## 28 Dec 2026 — batch 1 approved; reel 09 not posted yet (phone locked)
+- Anupam approved reels 10-15 as one batch; QUEUE rows -> `approved` (Tue 29 Dec - Sun 3 Jan), paths = results-reels branch layout.
+  14 Retry storm (44.7 s) and 15 Vertical vs Horizontal (42.7 s) checked on their check sheets; all 6 captions ASCII.
+- Reel 09 (due Mon 28 Dec 10:00) NOT posted: the phone was locked (ig_post never bypasses the lock). Once Anupam unlocked it,
+  run 1 stopped on Instagram's own "Continue editing your draft?" dialog (nameless window read as "another app"); fixed in ig_post.py
+  (focus() resolves a popup's owner package; taps "Start new video"). Run 2: the screen timed out + locked again during the 3-min idle wait.
+- Open: unattended morning posting needs the phone unlocked at ~10:00 (no screen lock, or a longer screen timeout).
+  Insight read 28 Dec skipped: browser couldn't open with the phone locked; nothing was posted on 27 Dec or 21 Dec anyway.

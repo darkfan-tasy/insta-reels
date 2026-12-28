@@ -64,8 +64,15 @@ def idle_ms():
     m = re.search(r"lastUserActivityTime=\d+ \((\d+) ms ago\)", sh("dumpsys", "power"))
     return int(m.group(1)) if m else 0
 def focus():
-    m = re.search(r"mCurrentFocus=Window\{\S+ \S+ ([\w.]+)/([\w.$]+)\}", sh("dumpsys", "window"))
-    return (m.group(1), m.group(2)) if m else None
+    w = sh("dumpsys", "window")
+    m = re.search(r"mCurrentFocus=Window\{\S+ \S+ ([\w.]+)/([\w.$]+)\}", w)
+    if m: return (m.group(1), m.group(2))
+    # Popups/dialogs (e.g. "Continue editing your draft?") have no activity name: "Window{id u0 .}". Use its owner package.
+    m = re.search(r"mCurrentFocus=Window\{(\S+) ", w)
+    if m:
+        o = re.search(re.escape(m.group(1)) + r" [^}]*\}:.*?package=([\w.]+)", sh("dumpsys", "window", "windows"), re.S)
+        if o: return (o.group(1), "popup")
+    return None
 ABANDON_MIN = 10
 def screen_hash():
     """Hash of the screen without the status bar (clock) and the navigation bar; None if it can't be read."""
@@ -166,6 +173,7 @@ try:
     push_newest(a.mp4, f"/sdcard/Movies/ReelToHire/{stem}.mp4")
     push_newest(a.cover, f"/sdcard/Pictures/ReelToHire/{stem}-cover.png")
     tap_create(); tap("REEL", wait=4)
+    tap("Start new video", wait=3, required=False)  # leftover draft dialog (old draft stays saved in Drafts)
     v = next(((x, y) for t, d, x, y in nodes() if "Video thumbnail" in d), None)
     if not v: sys.exit("STOP: no video in the reel picker")
     mine(); sh("input", "tap", str(v[0]), str(v[1])); time.sleep(6)
