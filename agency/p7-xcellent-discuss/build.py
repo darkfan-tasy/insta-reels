@@ -1,8 +1,8 @@
 """P7 — Xcellent Academy "'discuss about' wali galti" (personalised, sent privately). python3 build.py -> index.html
 Render: npx --yes hyperframes@0.8.162 render --fps=30 --quality=high --output=out/p7-xcellent.mp4
-Look (INTERIM, colours not yet checked on their Instagram; site was down 28 Dec): saffron #FF9933 + green #138808 accents with a red
-heart, from their bio's flag + hearts. A classroom whiteboard in marker (Kalam), sticky-note captions. "Xcellent Academy" plain text.
-When their real colours are known, change SA/GR/RD below and rebuild; nothing else depends on them."""
+Look (their IG profile picture, checked 30 Dec): bright yellow #FFE01B + red #D7141F + black. Wordmark = black "Xcellent" + red
+"Academy" on a yellow block (never yellow text on white). Classroom whiteboard in marker (Kalam): wrong phrase in black ink, struck +
+crossed in red; corrected phrase black on a yellow highlighter swipe + green tick. Captions on yellow notes; {ok} = yellow on black."""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
@@ -11,10 +11,10 @@ from frame import Reel, H       # noqa: E402
 
 R = Reel(HERE, LINES, lead=.2, gap=.45, tail=1.8, maxc=34)
 S, E, at, d = R.S, R.E, R.at, R.durs
-SA, SAD, GR, RD, BLU, INK, WALL = "#FF9933", "#E07A10", "#138808", "#D7263D", "#1F4FB5", "#22252B", "#F7F1E6"
+YEL, RD, INK, TICK, WALL = "#FFE01B", "#D7141F", "#141414", "#1E9E3A", "#FBF8EF"
 
 R.clip("top", 0, S[5], '<div class="top"><div class="wm"><b>Xcellent</b> <i>Academy</i></div><div class="tg">Spoken English ❤️</div>'
-       '<div class="tri"><span></span><span></span><span></span></div></div>', track=1)
+       '</div>', track=1)
 
 scr = lambda cls: (f'<svg class="scr {cls}" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M5 60 L60 30 L90 70 L150 25 L190 72 L250 28 L295 62" '
                    f'pathLength="1"/></svg>')
@@ -76,48 +76,47 @@ CSS = f"""
 @font-face {{ font-family: KL; src: url(assets/fonts/kalam-latin-400-normal.woff2); font-weight: 400; }}
 body {{ background:{WALL}; font-family: KL, 'Noto Color Emoji', sans-serif; color:{INK}; font-weight:700; }}
 #root {{ background: repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 3px, transparent 3px 90px), {WALL}; }}
-.top .wm {{ position:absolute; left:64px; top:142px; font-size:60px; line-height:1; }}
-.top .wm b {{ color:{SAD}; }} .top .wm i {{ font-style:normal; color:{GR}; }}
-.top .tg {{ position:absolute; right:64px; top:156px; font-size:34px; color:{INK}; background:#fff; border:3px solid {INK}; border-radius:30px; padding:4px 20px 0; }}
-.top .tri {{ position:absolute; left:66px; top:222px; width:330px; height:10px; display:flex; border-radius:5px; overflow:hidden; }}
-.top .tri span {{ flex:1; }} .top .tri span:nth-child(1) {{ background:{SA}; }} .top .tri span:nth-child(2) {{ background:#fff; border:1px solid #ddd; }}
-.top .tri span:nth-child(3) {{ background:{GR}; }}
+.top .wm {{ position:absolute; left:50px; top:136px; font-size:58px; line-height:1; background:{YEL}; color:{INK}; padding:16px 30px 6px;
+           border-radius:44px; box-shadow: 5px 6px 0 {INK}; border:4px solid {INK}; }}
+.top .wm b {{ color:{INK}; }} .top .wm i {{ font-style:normal; color:{RD}; }}
+.top .tg {{ position:absolute; right:56px; top:156px; font-size:34px; color:{RD}; background:#fff; border:3px solid {INK}; border-radius:30px; padding:4px 20px 0; }}
 .cap p {{ position:absolute; bottom:{H-1410}px; left:80px; right:80px; margin:0 auto; width:fit-content; max-width:880px; text-align:center;
-         background:#FFE58A; color:{INK}; font-weight:700; font-size:50px; line-height:1.2; padding:18px 32px 10px; transform:rotate(-1deg);
+         background:{YEL}; color:{INK}; font-weight:700; font-size:50px; line-height:1.2; padding:18px 32px 10px; transform:rotate(-1deg);
          box-shadow: 6px 8px 0 rgba(0,0,0,.12); }}
-.hl {{ color:{RD}; }} .ok {{ color:{GR}; }}
-#board .bd {{ position:absolute; left:50px; right:50px; top:290px; height:900px; background:#fff; border:18px solid #C9CED6; border-radius:14px;
-             box-shadow: inset 0 0 40px rgba(0,0,0,.06), 0 14px 0 #A9AFB9; overflow:hidden; }}
+.hl {{ color:{RD}; }} .ok {{ color:{YEL}; background:{INK}; padding:0 12px; border-radius:8px; }}
+#board .bd {{ position:absolute; left:50px; right:50px; top:290px; height:900px; background:#fff; border:18px solid {INK}; border-radius:14px;
+             box-shadow: inset 0 0 40px rgba(0,0,0,.06), 0 14px 0 {YEL}; overflow:hidden; }}
 #board .tray {{ position:absolute; left:40px; bottom:14px; }}
 #board .tray i {{ display:inline-block; width:90px; height:22px; border-radius:11px; margin-right:14px; }}
-#board .m1 {{ background:{BLU}; }} #board .m2 {{ background:{RD}; }} #board .m3 {{ background:{GR}; }}
-#board .lbl {{ position:absolute; left:46px; top:26px; font-size:44px; color:{SAD}; font-weight:700; }}
+#board .m1 {{ background:{INK}; }} #board .m2 {{ background:{RD}; }} #board .m3 {{ background:{YEL}; border:2px solid {INK}; }}
+#board .lbl {{ position:absolute; left:46px; top:26px; font-size:44px; color:{RD}; font-weight:700; }}
 #board .l2 {{ top:446px; }}
 #board .ln {{ position:absolute; left:46px; font-size:80px; line-height:1.15; white-space:nowrap; }}
 #board .ln .w {{ display:inline-block; }}
-#board .a {{ top:96px; color:{BLU}; }} #board .b {{ top:250px; color:{GR}; }}
-#board .c {{ top:520px; color:{BLU}; }} #board .e {{ top:670px; color:{GR}; }}
+#board .a {{ top:96px; color:{INK}; }} #board .b {{ top:250px; color:{INK}; }}
+#board .c {{ top:520px; color:{INK}; }} #board .e {{ top:670px; color:{INK}; }}
+#board .b .w, #board .e .w {{ background: linear-gradient(transparent 18%, {YEL} 18%, {YEL} 88%, transparent 88%); padding:0 14px; border-radius:6px; }}
 #board .ab {{ position:relative; display:inline-block; }}
 #board .scr {{ position:absolute; left:-10px; top:-6px; width:calc(100% + 20px); height:110%; overflow:visible; }}
 #board .scr path {{ fill:none; stroke:{RD}; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; vector-effect:non-scaling-stroke; }}
 #board .x {{ position:absolute; font-size:120px; color:{RD}; line-height:1; }}
 #board .x1 {{ left:845px; top:92px; }} #board .x2 {{ left:500px; top:505px; }}
 #board .tk {{ display:inline-block; width:96px; height:96px; vertical-align:middle; margin-left:24px; }}
-#board .tk path {{ fill:none; stroke:{GR}; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; }}
-#board .to {{ position:relative; display:inline-block; color:{SAD}; }}
-#board .to i {{ position:absolute; left:18px; top:70px; font-style:normal; font-size:70px; color:{SAD}; }}
+#board .tk path {{ fill:none; stroke:{TICK}; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; }}
+#board .to {{ position:relative; display:inline-block; color:{RD}; }}
+#board .to i {{ position:absolute; left:18px; top:70px; font-style:normal; font-size:70px; color:{RD}; }}
 #board .er {{ position:absolute; left:0; top:0; width:900px; height:100%; background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent); }}
 #board .imp {{ position:absolute; inset:0; opacity:0; }}
-#board .sm {{ position:absolute; left:0; right:0; top:120px; text-align:center; font-size:84px; color:{BLU}; }}
+#board .sm {{ position:absolute; left:0; right:0; top:120px; text-align:center; font-size:84px; color:{INK}; }}
 #board .bg {{ position:absolute; left:0; right:0; top:270px; text-align:center; font-size:132px; line-height:1.05; color:{RD}; }}
 #board .kid {{ position:absolute; left:380px; top:500px; font-size:200px; }}
 #board .st {{ position:absolute; left:140px; top:520px; font-size:110px; }} #board .s2 {{ left:690px; top:560px; }}
 #cta .flood {{ position:absolute; inset:0; display:flex; flex-direction:column; }}
 #cta .flood span {{ flex:1; transform-origin:0 50%; }}
-#cta .flood span:nth-child(1) {{ background:{SA}; }} #cta .flood span:nth-child(2) {{ background:#fff; }} #cta .flood span:nth-child(3) {{ background:{GR}; }}
+#cta .flood span {{ background:{YEL}; }}
 #cta > div:not(.flood) {{ position:absolute; left:0; right:0; text-align:center; }}
-#cta .c0 {{ top:440px; font-size:66px; color:#fff; }}
-#cta .c1 {{ top:675px; font-size:150px; line-height:.95; }} #cta .c1 b {{ color:{SAD}; }} #cta .c1 i {{ font-style:normal; color:{GR}; }}
+#cta .c0 {{ top:440px; font-size:66px; color:{INK}; }}
+#cta .c1 {{ top:675px; font-size:150px; line-height:.95; }} #cta .c1 b {{ color:{INK}; }} #cta .c1 i {{ font-style:normal; color:{RD}; }}
 #cta .heart {{ top:540px; font-size:90px; left:830px !important; right:auto !important; }}
 #cta .c3 {{ top:1030px; left:320px !important; right:320px !important; font-size:70px; color:#fff; background:{RD}; padding:14px 0 4px; border-radius:50px; }}
 #cta .c4 {{ top:1165px; font-size:56px; color:{INK}; }}

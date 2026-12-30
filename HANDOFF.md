@@ -404,3 +404,7 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   (phone session down) → S3 Bandora missed, moved to Sat 2 Jan. ig_post: Share can appear without Next; inbox read relaunches the app,
   closes one-time promos with Back; new --inbox-only. Inbox 30 Dec: only a Meta AI chat, no prospect replies.
 - 30 Dec: PROSPECTS.md posts to mention filled from the browser (all 5 DM drafts complete). P7 Xcellent's real look = yellow + red Hindi lettering + black → script.py LOOK updated; cloud re-render started.
+- 30 Dec: P7 Xcellent re-styled to their real look and re-rendered (same voice, no ElevenLabs calls): yellow #FFE01B + red #D7141F + black;
+  wordmark = black "Xcellent" + red "Academy" on a yellow pill; board ink black, wrong phrase struck + crossed in red, corrected phrase on a yellow
+  highlighter swipe + green tick; captions on yellow notes, {ok} = yellow on black; CTA yellow flood. 20.6 s, -15.7 LUFS / -2.7 dBTP.
+  Cover = 8.55 s (strike + correction). Drive agency/prospects/p7-xcellent-discuss + results-explainframe replaced. PROSPECTS P7 -> `reel`.
