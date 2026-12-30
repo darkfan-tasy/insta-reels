@@ -403,3 +403,4 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - 30 Dec: ExplainFrame S6 Botbuddy POSTED ~19:53 IST (https://www.instagram.com/explainframestudio/reel/Dhk1N_-PNrO/). 29 Dec jobs never ran
   (phone session down) → S3 Bandora missed, moved to Sat 2 Jan. ig_post: Share can appear without Next; inbox read relaunches the app,
   closes one-time promos with Back; new --inbox-only. Inbox 30 Dec: only a Meta AI chat, no prospect replies.
+- 30 Dec: PROSPECTS.md posts to mention filled from the browser (all 5 DM drafts complete). P7 Xcellent's real look = yellow + red Hindi lettering + black → script.py LOOK updated; cloud re-render started.

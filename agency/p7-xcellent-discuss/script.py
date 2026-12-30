@@ -1,8 +1,8 @@
 """ExplainFrame Studio — P7, personalised reel for Xcellent Academy (@xcellentacademy, 22.6K, spoken English, Hindi-first audience).
 Sent privately to them only, never posted. ~22 s, Hinglish. caption = exactly what the voice says.
-LOOK: TO CHECK on their Instagram before the build (site xcellentacademy.com was down on 28 Dec). Until then: their bio uses the
-Indian flag + red hearts, so saffron #FF9933 / green #138808 accents on white with a red heart detail. "Xcellent Academy" plain-text
-wordmark. Visual idea: a classroom whiteboard; the wrong phrase gets struck out and corrected.
+LOOK (their Instagram profile picture, checked 30 Dec): bright yellow (~#FFE01B) circle with RED Hindi lettering
+("इंग्लिश बोलना सीखें") and black text; highlights are Hindi text cards ("Fun with English", "Quiz hi Quiz"). Use yellow + red +
+black (no saffron/green tricolour). "Xcellent Academy" plain-text wordmark. Visual idea: a classroom whiteboard; the wrong phrase gets struck out and corrected.
 Markup: *accent*, {green}. "v" = visual note (not spoken)."""
 BRAND = {"name": "Xcellent Academy", "handle": "@xcellentacademy"}
 VOICE = {"id": "iae6jJUCSBOtTkBXKD65",  # Ruhaan (Hinglish explainer), as S2
