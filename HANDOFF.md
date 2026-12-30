@@ -400,3 +400,6 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
 - 28 Dec ~19:57 IST: ExplainFrame S2 Rankora POSTED (https://www.instagram.com/explainframestudio/reel/DhftlAxx_lQ/). First tries stopped safely
   (cover screen slow; then Next hit the open keyboard). ig_post: buttons retry twice, caption closed with its OK, extra Next before Share,
   on-screen labels saved to /tmp/ig-stop-screen.txt on any STOP.
+- 30 Dec: ExplainFrame S6 Botbuddy POSTED ~19:53 IST (https://www.instagram.com/explainframestudio/reel/Dhk1N_-PNrO/). 29 Dec jobs never ran
+  (phone session down) → S3 Bandora missed, moved to Sat 2 Jan. ig_post: Share can appear without Next; inbox read relaunches the app,
+  closes one-time promos with Back; new --inbox-only. Inbox 30 Dec: only a Meta AI chat, no prospect replies.

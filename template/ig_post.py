@@ -40,7 +40,10 @@ def read_inbox(account):
     """READ ONLY: after a post, open the app's Messages tab and save the visible chats (and Requests count) to
     /tmp/ig-inbox-<account>.txt, so the daily job can tell Anupam about replies. Never opens or answers a chat."""
     try:
-        time.sleep(8); tap_where("the Messages tab", lambda t, d, y: y > 1800 and d.startswith("Message"), wait=5)
+        time.sleep(15); relaunch()  # after Share the app shows the upload/reel view, which has no tab bar
+        tap_where("the Messages tab", lambda t, d, y: y > 1800 and d.startswith("Message"), wait=5)
+        if not find("Primary"):  # a one-time promo sheet on top (30 Dec: "Introducing the Instagram map"): Back closes it
+            sh("input", "keyevent", "KEYCODE_BACK"); time.sleep(3)
         rows = [f"{t}\t{d}" for t, d, x, y in nodes() if (t or d) and 250 < y < 2150]
         pathlib.Path(f"/tmp/ig-inbox-{account}.txt").write_text("\n".join(rows))
         print(f"INBOX saved: /tmp/ig-inbox-{account}.txt ({len(rows)} labels)")
@@ -173,7 +176,9 @@ ap = argparse.ArgumentParser(); ap.add_argument("mp4", nargs="?"); ap.add_argume
 ap.add_argument("--share", action="store_true")
 ap.add_argument("--account", default="reeltohire", help="IG handle to post as; the app is switched to it if needed")
 ap.add_argument("--switch-only", action="store_true", help="only switch the app to --account (test), post nothing")
+ap.add_argument("--inbox-only", action="store_true", help="only switch to --account and save a read-only inbox snapshot")
 a = ap.parse_args()
+if a.inbox_only: a.switch_only = True
 if not a.switch_only and not (a.mp4 and a.cover and a.caption): ap.error("mp4, cover and caption are needed")
 cap = "" if a.switch_only else pathlib.Path(a.caption).read_text().strip()
 type_check = [c for c in cap if ord(c) > 126]
@@ -183,7 +188,9 @@ try:
     sh("input", "keyevent", "KEYCODE_WAKEUP")
     sh("am", "force-stop", PKG); sh("monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(7)
     ensure_account(a.account)
-    if a.switch_only: sys.exit(0)
+    if a.switch_only:
+        if a.inbox_only: read_inbox(a.account)
+        sys.exit(0)
     stem = pathlib.Path(a.mp4).stem
     sh("mkdir", "-p", "/sdcard/Movies/ReelToHire", "/sdcard/Pictures/ReelToHire")
     push_newest(a.mp4, f"/sdcard/Movies/ReelToHire/{stem}.mp4")
@@ -207,7 +214,7 @@ try:
     subprocess.run(ADB + ["pull", "/sdcard/Pictures/ig_post_check.png", f"/tmp/{stem}-ig-check.png"], capture_output=True)
     print(f"READY on the last screen. Check /tmp/{stem}-ig-check.png")
     if a.share:
-        tap("Next", wait=6)
+        if not find("Share"): tap("Next", wait=6)  # 30 Dec: closing the caption with OK can land straight on the Share page
         ok = tap("Share", wait=6, required=False)
         if not ok and find("Next"):  # still on the caption page: one more Next, then Share
             tap("Next", wait=6); ok = tap("Share", wait=6, required=False)
