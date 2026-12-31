@@ -408,3 +408,4 @@ LEGACY (Mac-only, kept for history): `.command` launchers, `Keep Mac awake.comma
   wordmark = black "Xcellent" + red "Academy" on a yellow pill; board ink black, wrong phrase struck + crossed in red, corrected phrase on a yellow
   highlighter swipe + green tick; captions on yellow notes, {ok} = yellow on black; CTA yellow flood. 20.6 s, -15.7 LUFS / -2.7 dBTP.
   Cover = 8.55 s (strike + correction). Drive agency/prospects/p7-xcellent-discuss + results-explainframe replaced. PROSPECTS P7 -> `reel`.
+- 31 Dec ~19:32 IST: ExplainFrame S4 Skillzaro POSTED (https://www.instagram.com/explainframestudio/reel/DhnZCRnBjHF/), first try. Inbox: nothing new.
